@@ -29,7 +29,7 @@ FMT = f"--format={SEP}%H%x1f%ct%x1f%cs%x1f%s%x1f%b%x1f"
 
 
 def git(root: str, *args: str, timeout: int = 60) -> str:
-    r = subprocess.run(GIT + ["-C", root, *args], capture_output=True, text=True, errors="replace",
+    r = subprocess.run(GIT + ["-C", root, *args], capture_output=True, encoding="utf-8", errors="replace",
                        timeout=timeout, stdin=subprocess.DEVNULL)
     if r.returncode:
         raise RuntimeError(r.stderr.strip().splitlines()[0] if r.stderr.strip() else "git failed")

@@ -1,0 +1,2954 @@
+{
+ "total": {
+  "n": 82,
+  "projects": 21,
+  "top1": 53,
+  "top3": 70,
+  "top5": 74,
+  "strong": 42,
+  "strong_right": 33,
+  "blame": 14,
+  "blame_new": 14,
+  "last": 28,
+  "newest": 5
+ },
+ "rows": [
+  {
+   "project": "RestrictedPython",
+   "kind": "attribute renamed",
+   "file": "src/RestrictedPython/transformer.py",
+   "behind": 19,
+   "test": "tests/test_Guards.py::test_Guards__safe_builtins__iterating[bytes]",
+   "origin": "c108b140a1",
+   "secs": 0.8,
+   "rank": 5,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/RestrictedPython/transformer.py:625",
+   "message": "'RestrictingNodeTransformer' object has no attribute 'used_names'",
+   "pick": [
+    [
+     "Type Annotations for RestrictedPython (#317)",
+     3.1,
+     [
+      "edited the line that failed",
+      "changed generic_visit() in src/RestrictedPython/transformer.py"
+     ]
+    ],
+    [
+     "Security audit of the Python 3.15 changes (#328)",
+     0.94,
+     [
+      "is the latest change to src/RestrictedPython/transformer.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "RestrictedPython",
+   "kind": "default removed",
+   "file": "src/RestrictedPython/PrintCollector.py",
+   "behind": 0,
+   "test": "tests/test_compile_restricted_function.py::test_compile_restricted_function",
+   "origin": "06a56755c5",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": false,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": true,
+   "error": "KeyError",
+   "at": "src/RestrictedPython/PrintCollector.py:29",
+   "message": "'file'",
+   "pick": [
+    [
+     "Back to development: 9.1",
+     2.8,
+     [
+      "edited the line that failed",
+      "is the latest change to src/RestrictedPython/PrintCollector.py"
+     ]
+    ],
+    [
+     "Type Annotations for RestrictedPython (#317)",
+     1.26,
+     [
+      "changed src/RestrictedPython/PrintCollector.py:29",
+      "is a recent change to src/RestrictedPython/PrintCollector.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "RestrictedPython",
+   "kind": "return lost",
+   "file": "src/RestrictedPython/Guards.py",
+   "behind": 9,
+   "test": "tests/test_Guards.py::test_Guards__write_wrapper__1",
+   "origin": "592060ef7c",
+   "secs": 0.6,
+   "rank": 4,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/RestrictedPython/Guards.py:229",
+   "message": "'NoneType' object has no attribute 'my_attr' and no __dict__ for setting new attributes",
+   "pick": [
+    [
+     "Type Annotations for RestrictedPython (#317)",
+     4.07,
+     [
+      "changed what eval() in src/RestrictedPython/Eval.py returns",
+      "changed what prepRestrictedCode() in src/RestrictedPython/Eval.py returns"
+     ]
+    ],
+    [
+     "Remove builtins which iterate without calling `_ge",
+     1.0,
+     [
+      "is the latest change to src/RestrictedPython/Guards.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "RestrictedPython",
+   "kind": "attribute renamed",
+   "file": "src/RestrictedPython/transformer.py",
+   "behind": 6,
+   "test": "tests/test_Guards.py::test_Guards__safe_builtins__iterating[bytes]",
+   "origin": "5c3d9fb798",
+   "secs": 0.4,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/RestrictedPython/transformer.py:625",
+   "message": "'RestrictingNodeTransformer' object has no attribute 'used_names'",
+   "pick": [
+    [
+     "Type Annotations for RestrictedPython (#317)",
+     2.95,
+     [
+      "edited the line that failed",
+      "changed generic_visit() in src/RestrictedPython/transformer.py"
+     ]
+    ],
+    [
+     "Add a 'Security considerations' documentation page",
+     0.95,
+     [
+      "is the latest change to src/RestrictedPython/transformer.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "arrow",
+   "kind": "attribute renamed",
+   "file": "arrow/parser.py",
+   "behind": 12,
+   "test": "tests/test_factory.py::TestGet::test_timestamp_one_arg_no_arg",
+   "origin": "30f4f7b8d3",
+   "secs": 1.4,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "arrow/parser.py:221",
+   "message": "'DateTimeParser' object has no attribute '_input_re_map'. Did you mean: '_input_re_map_list'?",
+   "pick": [
+    [
+     "Bump version and add changelog (#1228)",
+     6.52,
+     [
+      "removed or renamed _input_re_map",
+      "changed the code around _input_re_map"
+     ]
+    ],
+    [
+     "Migrate Arrow to use ZoneInfo for timezones (#1217",
+     1.02,
+     [
+      "changed parse() in arrow/parser.py",
+      "changed arrow/factory.py:285"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "arrow",
+   "kind": "attribute renamed",
+   "file": "arrow/formatter.py",
+   "behind": 7,
+   "test": "tests/test_arrow.py::TestTestArrowRepresentation::test_format",
+   "origin": "d5b3c9a56f",
+   "secs": 0.8,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "arrow/formatter.py:48",
+   "message": "'DateTimeFormatter' object has no attribute 'locale'",
+   "pick": [
+    [
+     "Migrate Arrow to use ZoneInfo for timezones (#1217",
+     1.46,
+     [
+      "changed arrow/formatter.py:48",
+      "is a recent change to arrow/formatter.py"
+     ]
+    ],
+    [
+     "Fix linting (#1239)",
+     0.9,
+     [
+      "is the latest change to arrow/formatter.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "arrow",
+   "kind": "default removed",
+   "file": "arrow/parser.py",
+   "behind": 0,
+   "test": "tests/test_factory.py::TestGet::test_two_args_str_str",
+   "origin": "c675c3729d",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": true,
+   "error": "KeyError",
+   "at": "arrow/parser.py:784",
+   "message": "'hour'",
+   "pick": [
+    [
+     "Revert \"Fix humanize reporting \"a month\" for 16-da",
+     5.8,
+     [
+      "removed a check that was there before",
+      "is the latest change to arrow/parser.py"
+     ]
+    ],
+    [
+     "Migrate Arrow to use ZoneInfo for timezones (#1217",
+     1.02,
+     [
+      "changed arrow/parser.py:784",
+      "changed arrow/factory.py:285"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "arrow",
+   "kind": "default removed",
+   "file": "arrow/parser.py",
+   "behind": 8,
+   "test": "tests/test_parser.py::TestDateTimeParserParse::test_parse_HH_24",
+   "origin": "2b4470cba6",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": false,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": false,
+   "error": "KeyError",
+   "at": "arrow/parser.py:795",
+   "message": "'second'",
+   "pick": [
+    [
+     "Fix linting",
+     2.52,
+     [
+      "edited the line that failed",
+      "is the latest change to arrow/parser.py"
+     ]
+    ],
+    [
+     "Migrate Arrow to use ZoneInfo for timezones (#1217",
+     1.0,
+     [
+      "changed arrow/parser.py:795",
+      "is a recent change to arrow/parser.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "astroid",
+   "kind": "argument added",
+   "file": "astroid/helpers.py",
+   "behind": 12,
+   "test": "tests/brain/test_brain.py::RandomSampleTest::test_no_crash_on_classdef_clone",
+   "origin": "db04bb2a1d",
+   "secs": 3.6,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "astroid/helpers.py:251",
+   "message": "_type_check() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "build(deps): bump the github-actions group with 3 ",
+     4.24,
+     [
+      "changed _type_check() in astroid/helpers.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Annotate the function signatures that need no othe",
+     3.77,
+     [
+      "changed _type_check() in astroid/helpers.py",
+      "changed astroid/helpers.py:251"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "astroid",
+   "kind": "attribute renamed",
+   "file": "astroid/bases.py",
+   "behind": 12,
+   "test": "tests/test_inference.py::InferenceTest::test_inferring_async_with_decorated_context_managers",
+   "origin": "b62f9a979f",
+   "secs": 2.7,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "astroid/bases.py:160",
+   "message": "'ClassDef' object has no attribute '_call_context'",
+   "pick": [
+    [
+     "build(deps): bump the github-actions group with 3 ",
+     4.7,
+     [
+      "removed or renamed _call_context",
+      "is a recent change to astroid/bases.py"
+     ]
+    ],
+    [
+     "Fix cache invalidation when preferring stubs (#343",
+     4.2,
+     [
+      "removed or renamed ClassDef"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "astroid",
+   "kind": "attribute renamed",
+   "file": "astroid/bases.py",
+   "behind": 5,
+   "test": "tests/test_inference.py::InferenceTest::test_inferring_async_with_decorated_context_managers",
+   "origin": "1f2630f872",
+   "secs": 2.7,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "astroid/bases.py:160",
+   "message": "'ClassDef' object has no attribute '_call_context'",
+   "pick": [
+    [
+     "Annotate the special method lookup",
+     4.73,
+     [
+      "removed or renamed _call_context",
+      "is a recent change to astroid/bases.py"
+     ]
+    ],
+    [
+     "Fix cache invalidation when preferring stubs (#343",
+     4.2,
+     [
+      "removed or renamed ClassDef"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "astroid",
+   "kind": "check removed",
+   "file": "astroid/modutils.py",
+   "behind": 13,
+   "test": "tests/test_manager.py::PreferStubsCacheTest::test_dependent_inference_follows_prefer_stubs",
+   "origin": "b1661d7f21",
+   "secs": 0.8,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "TypeError",
+   "at": "astroid/modutils.py:535",
+   "message": "expected str, bytes or os.PathLike object, not NoneType",
+   "pick": [
+    [
+     "Fix __doc__ and __annotations__ of lambdas in the ",
+     5.58,
+     [
+      "removed a check that was there before",
+      "is the latest change to astroid/modutils.py"
+     ]
+    ],
+    [
+     "Move docstring types to annotations outside nodes",
+     2.19,
+     [
+      "changed PY_SOURCE_EXTS in astroid/modutils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "attrs",
+   "kind": "check removed",
+   "file": "src/attr/validators.py",
+   "behind": 13,
+   "test": "tests/test_validators.py::TestIn_::test_is_hashable",
+   "origin": "de5c2d95b5",
+   "secs": 0.2,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/attr/filters.py:42",
+   "message": "unhashable type: 'set'",
+   "pick": [
+    [
+     "Optimize asdict/astuple fast paths (#1691)",
+     2.64,
+     [
+      "changed how filter is set",
+      "is the latest change to src/attr/_funcs.py"
+     ]
+    ],
+    [
+     "docs: make API docs in the attrs namespace the can",
+     2.5,
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "attrs",
+   "kind": "argument added",
+   "file": "src/attr/_make.py",
+   "behind": 2,
+   "test": "tests/test_make.py::TestClassBuilder::test_no_references_to_original_when_using_cached_property",
+   "origin": "e10c4aad19",
+   "secs": 1.5,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/attr/_make.py:1034",
+   "message": "_make_cached_property_getattr() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "typing: add test for attr.ib's type argument",
+     4.58,
+     [
+      "changed _make_cached_property_getattr() in src/attr/_make.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Add support for cached_properties to slotted attrs",
+     2.44,
+     [
+      "wrote the line that failed",
+      "added _make_cached_property_getattr"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "attrs",
+   "kind": "check removed",
+   "file": "src/attr/validators.py",
+   "behind": 0,
+   "test": "tests/test_validators.py::TestIn_::test_is_hashable",
+   "origin": "74d60f17ce",
+   "secs": 0.2,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": true,
+   "error": "TypeError",
+   "at": "src/attr/filters.py:42",
+   "message": "unhashable type: 'set'",
+   "pick": [
+    [
+     "Optimize asdict/astuple fast paths (#1691)",
+     2.64,
+     [
+      "changed how filter is set",
+      "is the latest change to src/attr/_funcs.py"
+     ]
+    ],
+    [
+     "docs: make API docs in the attrs namespace the can",
+     2.5,
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "attrs",
+   "kind": "check removed",
+   "file": "src/attr/_make.py",
+   "behind": 10,
+   "test": "tests/test_functional.py::TestReplace::test_replaces",
+   "origin": "0c163b48f0",
+   "secs": 0.4,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/attr/_make.py:734",
+   "message": "C1.__init__() missing 1 required positional argument: 'x'",
+   "pick": [
+    [
+     "Improve astuple weakref.proxy support (#1690)",
+     4.59,
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "docs: make API docs in the attrs namespace the can",
+     4.17,
+     [
+      "removed or renamed __init__"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "autopep8",
+   "kind": "argument added",
+   "file": "autopep8.py",
+   "behind": 4,
+   "test": "test/test_autopep8.py::UnitTests::test_fix_code",
+   "origin": "18dcbe48ee",
+   "secs": 2.5,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "autopep8.py:3773",
+   "message": "normalize_line_endings() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "version 2.4.0",
+     4.07,
+     [
+      "changed normalize_line_endings() in autopep8.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Merge pull request #892 from hhatto/fix/toml-globa",
+     1.0,
+     [
+      "is the latest change to autopep8.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "autopep8",
+   "kind": "argument added",
+   "file": "autopep8.py",
+   "behind": 19,
+   "test": "test/test_autopep8.py::UnitTests::test_shorten_line_candidates_are_valid",
+   "origin": "30d6aaf2b5",
+   "secs": 2.1,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "autopep8.py:2350",
+   "message": "ReformattedLines._split_after_delimiter() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Merge pull request #840 from longint2/fix/preserve",
+     4.06,
+     [
+      "changed _split_after_delimiter() in autopep8.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Merge pull request #892 from hhatto/fix/toml-globa",
+     1.0,
+     [
+      "is the latest change to autopep8.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "autopep8",
+   "kind": "function renamed",
+   "file": "autopep8.py",
+   "behind": 15,
+   "test": "test/test_autopep8.py::UnitTests::test_main_reads_standard_in_through_read_stdin_source",
+   "origin": "2f67d2bc84",
+   "secs": 1.5,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "NameError",
+   "at": "autopep8.py:4090",
+   "message": "name 'read_config' is not defined",
+   "pick": [
+    [
+     "Merge pull request #844 from mdemrc/skip-e731-nest",
+     4.18,
+     [
+      "removed or renamed read_config"
+     ]
+    ],
+    [
+     "Merge pull request #865 from umrndem/fix/global-co",
+     3.8,
+     [
+      "changed how parser is set",
+      "is a recent change to autopep8.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "autopep8",
+   "kind": "default removed",
+   "file": "autopep8.py",
+   "behind": 12,
+   "test": "test/test_autopep8.py::UnitTests::test_reindenter_should_leave_stray_comment_alone",
+   "origin": "94d49098b6",
+   "secs": 0.8,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "KeyError",
+   "at": "autopep8.py:3304",
+   "message": "2",
+   "pick": [
+    [
+     "Merge pull request #869 from hhatto/security/harde",
+     4.78,
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "avoid lib2to3",
+     1.45,
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bidict",
+   "kind": "attribute renamed",
+   "file": "bidict/_orderedbase.py",
+   "behind": 7,
+   "test": "tests/test_bidict.py::BidictStateMachineTest::runTest",
+   "origin": "a661414d6d",
+   "secs": 0.9,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bidict/_orderedbase.py:85",
+   "message": "'SentinelNode' object has no attribute 'prv_list' and no __dict__ for setting new attributes",
+   "pick": [
+    [
+     "Declare BidictBase.__reversed__ as a method for ty",
+     6.34,
+     [
+      "wrote the line that failed",
+      "added prv_list"
+     ]
+    ],
+    [
+     "Refactor for better performance, code quality, and",
+     1.05,
+     [
+      "removed or renamed SentinelNode"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bidict",
+   "kind": "attribute renamed",
+   "file": "bidict/_orderedbase.py",
+   "behind": 12,
+   "test": "tests/test_bidict.py::BidictStateMachineTest::runTest",
+   "origin": "343fb1e444",
+   "secs": 1.2,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bidict/_orderedbase.py:135",
+   "message": "'SentinelNode' object has no attribute 'inv_version_list' and no __dict__ for setting new attributes",
+   "pick": [
+    [
+     "Show a values view's bidict, not its inverse, in i",
+     9.58,
+     [
+      "wrote the line that failed",
+      "removed or renamed inv_version"
+     ]
+    ],
+    [
+     "Detect keys replaced in place while iterating an o",
+     2.47,
+     [
+      "changed the code around inv_version",
+      "added inv_version"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bidict",
+   "kind": "attribute renamed",
+   "file": "bidict/_orderedbase.py",
+   "behind": 8,
+   "test": "tests/test_bidict.py::BidictStateMachineTest::runTest",
+   "origin": "f5dc206e2d",
+   "secs": 0.8,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bidict/_orderedbase.py:57",
+   "message": "'WeakAttr' object has no attribute 'slot'",
+   "pick": [
+    [
+     "flake8, pylint -> ruff, check-json5",
+     1.53,
+     [
+      "removed or renamed WeakAttr",
+      "removed or renamed slot"
+     ]
+    ],
+    [
+     "Minor improvements to code and type hints.",
+     1.23,
+     [
+      "changed the code around slot",
+      "added WeakAttr"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bidict",
+   "kind": "check removed",
+   "file": "bidict/_orderedbase.py",
+   "behind": 12,
+   "test": "tests/test_bidict.py::test_orderedbidict_weakattr_class_access",
+   "origin": "17c2a060f5",
+   "secs": 0.5,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bidict/_orderedbase.py:64",
+   "message": "'NoneType' object has no attribute '_prv_weak'",
+   "pick": [
+    [
+     "Show a values view's bidict, not its inverse, in i",
+     4.43,
+     [
+      "removed a check that was there before",
+      "is a recent change to bidict/_orderedbase.py"
+     ]
+    ],
+    [
+     "Switch to ty for type checking",
+     3.85,
+     [
+      "wrote the line that failed"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bleach",
+   "kind": "argument added",
+   "file": "bleach/sanitizer.py",
+   "behind": 5,
+   "test": "tests/test_clean.py::test_clean_idempotent[a < b]",
+   "origin": "69d7d0bdc2",
+   "secs": 0.5,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "bleach/__init__.py:82",
+   "message": "Cleaner.clean() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "fix: rework pip caching",
+     2.49,
+     [
+      "changed clean() in bleach/sanitizer.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Remove scripts/run_tests.sh since we don't use it ",
+     1.54,
+     [
+      "removed or renamed mode"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "bleach",
+   "kind": "argument added",
+   "file": "bleach/sanitizer.py",
+   "behind": 19,
+   "test": "tests/test_clean.py::test_clean_idempotent[a < b]",
+   "origin": "8876d377b7",
+   "secs": 0.4,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "bleach/sanitizer.py:323",
+   "message": "BleachSanitizerFilter.sanitize_token() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "chore: update wheel to 0.46.3",
+     2.57,
+     [
+      "changed sanitize_token() in bleach/sanitizer.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Remove scripts/run_tests.sh since we don't use it ",
+     1.54,
+     [
+      "removed or renamed mode"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "bleach",
+   "kind": "function renamed",
+   "file": "bleach/sanitizer.py",
+   "behind": 14,
+   "test": "tests/test_clean.py::test_clean_idempotent[<a href=\"http://example.com?foo=bar&bar=foo&amp;biz=bash\">]",
+   "origin": "488d209976",
+   "secs": 0.5,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bleach/_vendor/html5lib/filters/base.py:12",
+   "message": "'TreeWalker' object has no attribute 'sanitize_uri_value'",
+   "pick": [
+    [
+     "fix: switch to pypy 3.11 (#764)",
+     4.22,
+     [
+      "removed or renamed sanitize_uri_value",
+      "is a recent change to bleach/sanitizer.py"
+     ]
+    ],
+    [
+     "fix: xss bypass in allowed protocol test using uni",
+     1.2,
+     [
+      "is the latest change to bleach/sanitizer.py",
+      "added sanitize_uri_value"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "bleach",
+   "kind": "attribute renamed",
+   "file": "bleach/sanitizer.py",
+   "behind": 11,
+   "test": "tests/test_clean.py::test_clean_idempotent[a < b]",
+   "origin": "5e772484c1",
+   "secs": 0.3,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "bleach/sanitizer.py:195",
+   "message": "'Cleaner' object has no attribute 'attributes'",
+   "pick": [
+    [
+     "fix: xss bypass in allowed protocol test using uni",
+     1.0,
+     [
+      "is the latest change to bleach/sanitizer.py"
+     ]
+    ],
+    [
+     "chore: bleach 6.4.0 and final release",
+     0.6,
+     [
+      "is the latest change to bleach/__init__.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "boltons",
+   "kind": "default removed",
+   "file": "boltons/dictutils.py",
+   "behind": 11,
+   "test": "tests/test_dictutils.py::test_addlist_iterator",
+   "origin": "27608fe70b",
+   "secs": 1.0,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "boltons/dictutils.py:246",
+   "message": "'super' object is not subscriptable",
+   "pick": [
+    [
+     "jsonutils: accept explicit end-of-file relative se",
+     4.94,
+     [
+      "removed a check that was there before",
+      "is a recent change to boltons/dictutils.py"
+     ]
+    ],
+    [
+     "Merge pull request #610 from mahmoud/pr-sweep-oct2",
+     1.04,
+     [
+      "is the latest change to boltons/dictutils.py",
+      "is the latest change to boltons/urlutils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "boltons",
+   "kind": "default removed",
+   "file": "boltons/formatutils.py",
+   "behind": 13,
+   "test": "tests/test_formatutils.py::test_get_fstr_args",
+   "origin": "4acaf115e2",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": false,
+   "error": "KeyError",
+   "at": "boltons/formatutils.py:170",
+   "message": "''",
+   "pick": [
+    [
+     "listutils: normalize forward and reverse slice bou",
+     6.06,
+     [
+      "removed a check that was there before",
+      "is the latest change to boltons/formatutils.py"
+     ]
+    ],
+    [
+     "Upgrade Python syntax with pyupgrade --py37-plus",
+     1.0,
+     [
+      "changed infer_positional_format_args() in boltons/formatutils.py",
+      "is a recent change to boltons/formatutils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "boltons",
+   "kind": "argument added",
+   "file": "boltons/dictutils.py",
+   "behind": 4,
+   "test": "tests/test_dictutils.py::test_dict_init",
+   "origin": "61c5a1e2a4",
+   "secs": 0.4,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "boltons/dictutils.py:335",
+   "message": "OrderedMultiDict.add() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Merge pull request #610 from mahmoud/pr-sweep-oct2",
+     2.46,
+     [
+      "changed boltons/dictutils.py:335",
+      "is the latest change to boltons/dictutils.py"
+     ]
+    ],
+    [
+     "bump version to 26.2.1dev",
+     0.9,
+     [
+      "added mode",
+      "is a recent change to boltons/dictutils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "boltons",
+   "kind": "function renamed",
+   "file": "boltons/setutils.py",
+   "behind": 1,
+   "test": "tests/test_setutils.py::test_indexed_set_mutate",
+   "origin": "d08a8fec90",
+   "secs": 1.1,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "boltons/setutils.py:418",
+   "message": "'IndexedSet' object has no attribute 'intersection_update'. Did you mean: 'intersection_update_value",
+   "pick": [
+    [
+     "Merge pull request #609 from mahmoud/pr-sweep-oct2",
+     5.32,
+     [
+      "removed or renamed intersection_update",
+      "changed intersection_update_value() in boltons/setutils.py"
+     ]
+    ],
+    [
+     "setutils, listutils: streamline bulk removal and f",
+     2.37,
+     [
+      "changed intersection_update_value() in boltons/setutils.py",
+      "is a recent change to boltons/setutils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "construct",
+   "kind": "function renamed",
+   "file": "construct/core.py",
+   "behind": 18,
+   "test": "tests/deprecated_gallery/test_formats.py::test_png",
+   "origin": "9d7853e06b",
+   "secs": 0.8,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "construct/core.py:2230",
+   "message": "AttributeError",
+   "pick": [
+    [
+     "Merge pull request #1113 from Wer-Wolf/substream_f",
+     1.0,
+     [
+      "is the latest change to construct/core.py"
+     ]
+    ],
+    [
+     "Merge pull request #1049 from kohlrabi/ordered_dic",
+     0.58,
+     [
+      "changed construct/core.py:453",
+      "is a recent change to construct/core.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "construct",
+   "kind": "argument added",
+   "file": "gallery/ut_index.py",
+   "behind": 10,
+   "test": "tests/gallery/test_gallery.py::test_utindex",
+   "origin": "bfcbe3ba9e",
+   "secs": 1.5,
+   "rank": 5,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "construct/core.py:465",
+   "message": "UTIndex._build() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Sequence class fixed, uses next(obj) instead of zi",
+     1.31,
+     [
+      "removed or renamed _build"
+     ]
+    ],
+    [
+     "Merge pull request #1113 from Wer-Wolf/substream_f",
+     1.0,
+     [
+      "is the latest change to construct/core.py"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "construct",
+   "kind": "attribute renamed",
+   "file": "construct/core.py",
+   "behind": 1,
+   "test": "tests/deprecated_gallery/test_protocols.py::test_dns",
+   "origin": "3816bca0cb",
+   "secs": 2.3,
+   "rank": 3,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "construct/core.py:4895",
+   "message": "'Prefixed' object has no attribute 'lengthfield'. Did you mean: 'lengthfield_list'?",
+   "pick": [
+    [
+     "super() updated in all classes, ExprSymmetricAdapt",
+     1.3,
+     [
+      "removed or renamed Prefixed"
+     ]
+    ],
+    [
+     "Merge pull request #1113 from Wer-Wolf/substream_f",
+     1.0,
+     [
+      "is the latest change to construct/core.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "construct",
+   "kind": "attribute renamed",
+   "file": "construct/core.py",
+   "behind": 0,
+   "test": "tests/deprecated_gallery/test_formats.py::test_png",
+   "origin": "4f5ec09d69",
+   "secs": 1.6,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": true,
+   "error": "AttributeError",
+   "at": "construct/core.py:1160",
+   "message": "'FormatField' object has no attribute 'length'",
+   "pick": [
+    [
+     "FormatField updated: removed struct.Struct for pic",
+     1.64,
+     [
+      "removed or renamed FormatField",
+      "changed construct/core.py:1160"
+     ]
+    ],
+    [
+     "Merge pull request #1113 from Wer-Wolf/substream_f",
+     1.0,
+     [
+      "is the latest change to construct/core.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "flake8",
+   "kind": "attribute renamed",
+   "file": "src/flake8/checker.py",
+   "behind": 11,
+   "test": "tests/integration/test_checker.py::test_report_order[results0-expected_order0]",
+   "origin": "f8acd90769",
+   "secs": 0.7,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flake8/checker.py:187",
+   "message": "'Manager' object has no attribute 'style_guide'. Did you mean: 'style_guide_list'?",
+   "pick": [
+    [
+     "[pre-commit.ci] pre-commit autoupdate",
+     1.5,
+     [
+      "is the latest change to src/flake8/checker.py",
+      "added style_guide_list"
+     ]
+    ],
+    [
+     "use type hints instead of :type and :rtype",
+     1.17,
+     [
+      "removed or renamed style_guide",
+      "changed src/flake8/checker.py:187"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "flake8",
+   "kind": "attribute renamed",
+   "file": "src/flake8/style_guide.py",
+   "behind": 4,
+   "test": "tests/unit/test_style_guide.py::test_style_guide_manager_pre_file_ignores[ignores0-F401-first_file.py-1]",
+   "origin": "c3e93d7aad",
+   "secs": 1.5,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flake8/style_guide.py:289",
+   "message": "'StyleGuideManager' object has no attribute 'style_guide_for'. Did you mean: 'style_guides'?",
+   "pick": [
+    [
+     "Release 7.5.0",
+     4.96,
+     [
+      "removed or renamed style_guide_for",
+      "is the latest change to src/flake8/style_guide.py"
+     ]
+    ],
+    [
+     "remove --diff option",
+     2.23,
+     [
+      "removed or renamed style_guides",
+      "changed the code around style_guides"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "flake8",
+   "kind": "default removed",
+   "file": "src/flake8/plugins/finder.py",
+   "behind": 6,
+   "test": "tests/integration/test_main.py::test_bug_report_successful",
+   "origin": "39baca5bef",
+   "secs": 0.3,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AssertionError",
+   "at": "src/flake8/utils.py:38",
+   "message": "<Section: flake8>",
+   "pick": [
+    [
+     "Merge pull request #2068 from PyCQA/pre-commit-ci-",
+     2.99,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/flake8/plugins/finder.py"
+     ]
+    ],
+    [
+     "com2ann",
+     0.47,
+     [
+      "changed how value is set",
+      "changed src/flake8/main/application.py:165"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "flake8",
+   "kind": "function renamed",
+   "file": "src/flake8/style_guide.py",
+   "behind": 7,
+   "test": "tests/unit/test_decision_engine.py::test_decision_for[select_list0-ignore_list0-None-E111-Decision.Selected]",
+   "origin": "b0216aae34",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flake8/style_guide.py:196",
+   "message": "'DecisionEngine' object has no attribute 'make_decision'",
+   "pick": [
+    [
+     "Merge pull request #2064 from PyCQA/py311",
+     4.88,
+     [
+      "removed or renamed make_decision",
+      "is the latest change to src/flake8/style_guide.py"
+     ]
+    ],
+    [
+     "Pull decision making out of decision_for",
+     0.55,
+     [
+      "removed a check that was there before",
+      "added make_decision"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "flask",
+   "kind": "function renamed",
+   "file": "src/flask/sansio/app.py",
+   "behind": 5,
+   "test": "tests/test_blueprints.py::test_template_test",
+   "origin": "8185cb9b0f",
+   "secs": 2.9,
+   "rank": 2,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flask/sansio/blueprints.py:551",
+   "message": "'Flask' object has no attribute 'add_template_test'. Did you mean: 'template_test'?",
+   "pick": [
+    [
+     "rewrite docs, clean up typing for template decorat",
+     6.69,
+     [
+      "removed a check that was there before",
+      "is a recent change to src/flask/sansio/blueprints.py"
+     ]
+    ],
+    [
+     "fix link",
+     4.27,
+     [
+      "removed or renamed add_template_test",
+      "is a recent change to src/flask/sansio/app.py"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "flask",
+   "kind": "return lost",
+   "file": "src/flask/ctx.py",
+   "behind": 6,
+   "test": "tests/test_appctx.py::test_app_tearing_down_with_handled_exception_by_app_handler",
+   "origin": "cf94b14585",
+   "secs": 1.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flask/sessions.py:349",
+   "message": "'NoneType' object has no attribute 'accessed'",
+   "pick": [
+    [
+     "drop support for Python 3.10 (#6168)",
+     4.78,
+     [
+      "changed what _get_session() in src/flask/ctx.py returns",
+      "is the latest change to src/flask/sessions.py"
+     ]
+    ],
+    [
+     "add back opening session on context push",
+     3.28,
+     [
+      "changed _get_session() in src/flask/ctx.py",
+      "added session"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "flask",
+   "kind": "attribute renamed",
+   "file": "src/flask/cli.py",
+   "behind": 15,
+   "test": "tests/test_cli.py::test_scriptinfo",
+   "origin": "7ac8e45470",
+   "secs": 3.6,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/flask/cli.py:344",
+   "message": "'ScriptInfo' object has no attribute 'app_import_path'. Did you mean: 'app_import_path_list'?",
+   "pick": [
+    [
+     "Merge branch 'stable'",
+     1.8,
+     [
+      "changed create_app() in examples/celery/src/task_app/__init__.py",
+      "added app_import_path_list"
+     ]
+    ],
+    [
+     "Abort if the instance folder cannot be created",
+     1.53,
+     [
+      "removed a check that was there before",
+      "is the latest change to examples/tutorial/flaskr/__init__.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "flask",
+   "kind": "default removed",
+   "file": "src/flask/sessions.py",
+   "behind": 19,
+   "test": "tests/test_basic.py::test_session_accessed",
+   "origin": "8a54849766",
+   "secs": 1.4,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "KeyError",
+   "at": "src/flask/sessions.py:30",
+   "message": "'_permanent'",
+   "pick": [
+    [
+     "remove leftover setuptools",
+     4.6,
+     [
+      "removed a check that was there before",
+      "is a recent change to src/flask/sessions.py"
+     ]
+    ],
+    [
+     "drop support for Python 3.10 (#6168)",
+     1.75,
+     [
+      "is the latest change to src/flask/sessions.py",
+      "changed src/flask/sessions.py:229"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "glom",
+   "kind": "attribute renamed",
+   "file": "glom/streaming.py",
+   "behind": 3,
+   "test": "glom/test/test_basic.py::test_ref",
+   "origin": "61f1f0a4d2",
+   "secs": 0.0,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false
+  },
+  {
+   "project": "glom",
+   "kind": "default removed",
+   "file": "glom/core.py",
+   "behind": 11,
+   "test": "glom/test/test_spec.py::test_spec",
+   "origin": "7180010467",
+   "secs": 0.7,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "KeyError",
+   "at": "glom/core.py:813",
+   "message": "'scope'",
+   "pick": [
+    [
+     "bump docs to 25.0",
+     4.2,
+     [
+      "removed a check that was there before",
+      "is a recent change to glom/core.py"
+     ]
+    ],
+    [
+     "making arg mode work with self recursive specs",
+     1.1,
+     [
+      "removed or renamed scope"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "glom",
+   "kind": "default removed",
+   "file": "glom/grouping.py",
+   "behind": 13,
+   "test": "glom/test/test_grouping.py::test_bucketing",
+   "origin": "adece395d2",
+   "secs": 0.0,
+   "rank": 0,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false
+  },
+  {
+   "project": "glom",
+   "kind": "function renamed",
+   "file": "glom/matching.py",
+   "behind": 0,
+   "test": "glom/test/test_check.py::test_check_basic",
+   "origin": "96167526aa",
+   "secs": 0.7,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": true,
+   "error": "NameError",
+   "at": "glom/matching.py:931",
+   "message": "name '_get_arg_val' is not defined",
+   "pick": [
+    [
+     "add PR template asking for contributor motivation ",
+     8.0,
+     [
+      "removed or renamed _get_arg_val",
+      "changed the code around _get_arg_val"
+     ]
+    ],
+    [
+     "Add Python 3.12 (#285)",
+     0.38,
+     [
+      "changed glom() in glom/core.py",
+      "is a recent change to glom/matching.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "itemloaders",
+   "kind": "default removed",
+   "file": "itemloaders/__init__.py",
+   "behind": 7,
+   "test": "tests/test_base_loader.py::TestItemLoaderBasic::test_load_item_using_default_loader",
+   "origin": "e92f7d1c9a",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "KeyError",
+   "at": "itemloaders/__init__.py:374",
+   "message": "'input_processor'",
+   "pick": [
+    [
+     "Release notes for 1.5.0 (#129)",
+     5.04,
+     [
+      "removed a check that was there before",
+      "is a recent change to itemloaders/__init__.py"
+     ]
+    ],
+    [
+     "Migrate to ruff (#96)",
+     1.17,
+     [
+      "changed how proc is set",
+      "changed itemloaders/__init__.py:377"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "itemloaders",
+   "kind": "default removed",
+   "file": "itemloaders/__init__.py",
+   "behind": 18,
+   "test": "tests/test_base_loader.py::TestItemLoaderBasic::test_load_item_using_default_loader",
+   "origin": "ae89948935",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "error": "KeyError",
+   "at": "itemloaders/__init__.py:374",
+   "message": "'input_processor'",
+   "pick": [
+    [
+     "Accept any iterator or set in arg_to_iter (#120)",
+     4.39,
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "Migrate to ruff (#96)",
+     1.17,
+     [
+      "changed how proc is set",
+      "changed itemloaders/__init__.py:377"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "itemloaders",
+   "kind": "return lost",
+   "file": "itemloaders/__init__.py",
+   "behind": 18,
+   "test": "tests/test_base_loader.py::TestItemLoaderBasic::test_load_item_using_default_loader",
+   "origin": "84be78a61d",
+   "secs": 0.1,
+   "rank": 0,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "itemloaders/utils.py:74",
+   "message": "func must be callable, got 'NoneType'",
+   "pick": [
+    [
+     "Preserve unbound argument names in partial process",
+     3.1,
+     [
+      "removed a check that was there before",
+      "is the latest change to itemloaders/utils.py"
+     ]
+    ],
+    [
+     "Add typing.",
+     1.35,
+     [
+      "changed _takes_loader_context() in itemloaders/common.py",
+      "changed itemloaders/common.py:28"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "itemloaders",
+   "kind": "argument added",
+   "file": "itemloaders/__init__.py",
+   "behind": 17,
+   "test": "tests/test_base_loader.py::TestItemLoaderBasic::test_load_item_using_default_loader",
+   "origin": "00eb240ecb",
+   "secs": 0.3,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "itemloaders/__init__.py:377",
+   "message": "ItemLoader.get_input_processor() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Cache whether a processor takes loader_context (#1",
+     3.74,
+     [
+      "changed get_input_processor() in itemloaders/__init__.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Accept any iterator or set in arg_to_iter (#120)",
+     3.22,
+     [
+      "removed a check that was there before",
+      "is a recent change to itemloaders/utils.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "jinja",
+   "kind": "check removed",
+   "file": "src/jinja2/filters.py",
+   "behind": 3,
+   "test": "tests/test_filters.py::TestFilter::test_filtertag",
+   "origin": "e7e39cf582",
+   "secs": 0.4,
+   "rank": 2,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/jinja2/filters.py:198",
+   "message": "'NoneType' object cannot be interpreted as an integer",
+   "pick": [
+    [
+     "fix ruff pyupgrade findings",
+     5.28,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/debug.py"
+     ]
+    ],
+    [
+     "Merge branch 'stable'",
+     3.61,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/filters.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "jinja",
+   "kind": "attribute renamed",
+   "file": "src/jinja2/compiler.py",
+   "behind": 19,
+   "test": "tests/test_api.py::TestExtendedAPI::test_item_and_attribute",
+   "origin": "3098008293",
+   "secs": 1.2,
+   "rank": 0,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/jinja2/compiler.py:280",
+   "message": "'UndeclaredNameVisitor' object has no attribute 'names'",
+   "pick": [
+    [
+     "drop end of life python versions (#2096)",
+     4.37,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/compiler.py"
+     ]
+    ],
+    [
+     "update project files (#5457)",
+     1.95,
+     [
+      "removed or renamed names"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "jinja",
+   "kind": "attribute renamed",
+   "file": "src/jinja2/compiler.py",
+   "behind": 11,
+   "test": "tests/test_api.py::TestExtendedAPI::test_item_and_attribute",
+   "origin": "bae4dea7a1",
+   "secs": 2.1,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/jinja2/compiler.py:456",
+   "message": "'CodeGenerator' object has no attribute 'code_lineno'. Did you mean: 'code_lineno_list'?",
+   "pick": [
+    [
+     "drop end of life python versions (#2096)",
+     2.69,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/compiler.py"
+     ]
+    ],
+    [
+     "Merge branch 'stable'",
+     1.56,
+     [
+      "removed or renamed code_lineno",
+      "added code_lineno_list"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "jinja",
+   "kind": "check removed",
+   "file": "src/jinja2/filters.py",
+   "behind": 2,
+   "test": "tests/test_filters.py::TestFilter::test_sum_attributes",
+   "origin": "0b965f5934",
+   "secs": 0.5,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/jinja2/filters.py:1330",
+   "message": "unsupported operand type(s) for +: 'int' and 'dict'",
+   "pick": [
+    [
+     "fix ruff pyupgrade findings",
+     2.89,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/async_utils.py"
+     ]
+    ],
+    [
+     "Merge branch 'stable'",
+     2.32,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/jinja2/filters.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "lark",
+   "kind": "check removed",
+   "file": "lark/parsers/lalr_parser.py",
+   "behind": 11,
+   "test": "tests/__main__.py::TestGrammar::test_find_grammar_errors",
+   "origin": "28be1c72f1",
+   "secs": 0.3,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "UnexpectedCharacters",
+   "at": "lark/parsers/lalr_parser.py:54",
+   "message": "lark.exceptions.UnexpectedCharacters: No terminal matches '@' in the current parser context, at line",
+   "pick": [
+    [
+     "Add template support to Reconstructor (#1613)",
+     3.57,
+     [
+      "removed a check that was there before",
+      "is the latest change to lark/parsers/lalr_parser.py"
+     ]
+    ],
+    [
+     "Bugfix: Restore support for custom input, alongsid",
+     2.2,
+     [
+      "removed a check that was there before",
+      "changed _verify_start() in lark/parser_frontends.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "lark",
+   "kind": "attribute renamed",
+   "file": "lark/tree_templates.py",
+   "behind": 18,
+   "test": "tests/__main__.py::TestTreeTemplatesTemplateTranslator::test_translate__one_translations__same_tree",
+   "origin": "fd624cede1",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "lark/tree_templates.py:108",
+   "message": "'_ReplaceVars' object has no attribute 'var'",
+   "pick": [
+    [
+     "Tiny fix",
+     6.42,
+     [
+      "removed a check that was there before",
+      "is a recent change to lark/tree_templates.py"
+     ]
+    ],
+    [
+     "Merge pull request #1737 from lark-parser/pr-1663",
+     1.0,
+     [
+      "is the latest change to lark/tree_templates.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "lark",
+   "kind": "attribute renamed",
+   "file": "lark/exceptions.py",
+   "behind": 7,
+   "test": "tests/__main__.py::TestCache::test_error_message",
+   "origin": "e76e26450c",
+   "secs": 0.5,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "lark/exceptions.py:256",
+   "message": "'UnexpectedToken' object has no attribute 'token'",
+   "pick": [
+    [
+     "Fix docstrings a bit more",
+     2.2,
+     [
+      "removed or renamed UnexpectedToken"
+     ]
+    ],
+    [
+     "Merge pull request #1632 from Sanjays2402/fix/temp",
+     0.92,
+     [
+      "is the latest change to lark/exceptions.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "lark",
+   "kind": "return lost",
+   "file": "lark/tree.py",
+   "behind": 1,
+   "test": "tests/__main__.py::TestCache::test_reconstruct",
+   "origin": "3ebc448898",
+   "secs": 0.8,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "lark/tree_matcher.py:25",
+   "message": "'NoneType' object has no attribute 'match_tree' and no __dict__ for setting new attributes",
+   "pick": [
+    [
+     "Merge pull request #1727 from jakezwang/fix/embedd",
+     4.58,
+     [
+      "changed what meta() in lark/tree.py returns",
+      "is the latest change to lark/tree.py"
+     ]
+    ],
+    [
+     "tweaks to address build errors",
+     3.98,
+     [
+      "removed or renamed meta",
+      "is a recent change to lark/tree.py"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "mako",
+   "kind": "function renamed",
+   "file": "mako/runtime.py",
+   "behind": 13,
+   "test": "test/test_block.py::BlockTest::test_anonymous_block_in_call",
+   "origin": "76ebe3dd31",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "mako/template.py:454",
+   "message": "module 'mako.runtime' has no attribute '_render'",
+   "pick": [
+    [
+     "Version 1.4.1 placeholder",
+     3.82,
+     [
+      "removed or renamed _render"
+     ]
+    ],
+    [
+     "Fix path traversal via drive designator URI on Win",
+     0.95,
+     [
+      "is the latest change to mako/template.py"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "mako",
+   "kind": "default removed",
+   "file": "mako/parsetree.py",
+   "behind": 14,
+   "test": "test/test_def.py::ScopeTest::test_scope_nine",
+   "origin": "da00780154",
+   "secs": 0.3,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": false,
+   "error": "KeyError",
+   "at": "mako/parsetree.py:386",
+   "message": "'args'",
+   "pick": [
+    [
+     "- 1.4.0",
+     5.28,
+     [
+      "removed a check that was there before",
+      "is the latest change to mako/parsetree.py"
+     ]
+    ],
+    [
+     "Re-land 1.4 modernization; complete pyproject migr",
+     2.29,
+     [
+      "removed or renamed args"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mako",
+   "kind": "function renamed",
+   "file": "mako/runtime.py",
+   "behind": 3,
+   "test": "test/test_namespace.py::NamespaceTest::test_import",
+   "origin": "c9d5b471be",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "NameError",
+   "at": "mako/runtime.py:624",
+   "message": "name 'get' is not defined",
+   "pick": [
+    [
+     "Skip posix path traversal test rows on a Windows f",
+     2.25,
+     [
+      "changed mako/runtime.py:624",
+      "is the latest change to mako/runtime.py"
+     ]
+    ],
+    [
+     "Bump Python versions, remove conditional imports",
+     0.13,
+     [
+      "changed mako/runtime.py:624",
+      "changed _get_star() in mako/runtime.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mako",
+   "kind": "function renamed",
+   "file": "mako/runtime.py",
+   "behind": 16,
+   "test": "test/test_loop.py::TestLoop::test_loop_demo",
+   "origin": "c5f4c6ff3c",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "RuntimeException",
+   "at": "mako/runtime.py:274",
+   "message": "No loop context is established",
+   "pick": [
+    [
+     "add noxfile + deps to sdist; mention python 3.15",
+     0.91,
+     [
+      "is the latest change to mako/runtime.py"
+     ]
+    ],
+    [
+     "Fix path traversal via drive designator URI on Win",
+     0.19,
+     [
+      "is the latest change to mako/template.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "markupsafe",
+   "kind": "function renamed",
+   "file": "src/markupsafe/__init__.py",
+   "behind": 13,
+   "test": "tests/test_markupsafe.py::test_adding[markupsafe._native]",
+   "origin": "0d7b60c271",
+   "secs": 0.4,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/markupsafe/__init__.py:144",
+   "message": "'Markup' object has no attribute 'escape'. Did you mean: 'unescape'?",
+   "pick": [
+    [
+     "Revert \"delete CONTRIBUTING.rst\"",
+     2.4,
+     [
+      "removed or renamed escape"
+     ]
+    ],
+    [
+     "simplify speedups implementation",
+     2.37,
+     [
+      "removed or renamed Markup",
+      "removed or renamed escape"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "markupsafe",
+   "kind": "function renamed",
+   "file": "src/markupsafe/__init__.py",
+   "behind": 16,
+   "test": "tests/test_markupsafe.py::test_adding[markupsafe._native]",
+   "origin": "fbb922fe39",
+   "secs": 0.4,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/markupsafe/__init__.py:144",
+   "message": "'Markup' object has no attribute 'escape'. Did you mean: 'unescape'?",
+   "pick": [
+    [
+     "delete CONTRIBUTING.rst",
+     2.4,
+     [
+      "removed or renamed escape"
+     ]
+    ],
+    [
+     "simplify speedups implementation",
+     2.37,
+     [
+      "removed or renamed Markup",
+      "removed or renamed escape"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "marshmallow",
+   "kind": "argument added",
+   "file": "src/marshmallow/fields.py",
+   "behind": 14,
+   "test": "tests/test_context.py::TestContext::test_nested_fields_inherit_context",
+   "origin": "48ddefcf29",
+   "secs": 1.3,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/marshmallow/fields.py:614",
+   "message": "Nested.schema() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Improve TimeDelta error handling (overflow, boolea",
+     4.48,
+     [
+      "changed schema() in src/marshmallow/fields.py",
+      "added mode"
+     ]
+    ],
+    [
+     "Remove incorrect documentaion of field_name param ",
+     2.86,
+     [
+      "removed or renamed schema"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "marshmallow",
+   "kind": "argument added",
+   "file": "src/marshmallow/fields.py",
+   "behind": 11,
+   "test": "tests/test_deserialization.py::TestFieldDeserialization::test_uuid_field_deserialization",
+   "origin": "22e80e1799",
+   "secs": 1.0,
+   "rank": 3,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/marshmallow/fields.py:933",
+   "message": "UUID._validated() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Rework Integer._validated",
+     1.22,
+     [
+      "removed or renamed _validated"
+     ]
+    ],
+    [
+     "Add support for all precisions when (de)serializin",
+     1.13,
+     [
+      "removed or renamed mode"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "marshmallow",
+   "kind": "default removed",
+   "file": "src/marshmallow/schema.py",
+   "behind": 12,
+   "test": "tests/test_decorators.py::TestValidatesDecorator::test_validates_decorator",
+   "origin": "2d585c9b3f",
+   "secs": 0.4,
+   "rank": 1,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": false,
+   "error": "KeyError",
+   "at": "src/marshmallow/schema.py:651",
+   "message": "'foo'",
+   "pick": [
+    [
+     "Lock file maintenance (#3130)",
+     5.67,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/marshmallow/schema.py"
+     ]
+    ],
+    [
+     "Simplify use of self.opts.index_errors in _deseria",
+     1.74,
+     [
+      "removed a check that was there before",
+      "is a recent change to src/marshmallow/schema.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "marshmallow",
+   "kind": "attribute renamed",
+   "file": "src/marshmallow/validate.py",
+   "behind": 6,
+   "test": "tests/test_validate.py::test_predicate",
+   "origin": "cd8bc8721b",
+   "secs": 1.4,
+   "rank": 2,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/marshmallow/validate.py:552",
+   "message": "'Predicate' object has no attribute 'kwargs'",
+   "pick": [
+    [
+     "Fix Constant field with required=True raising Valu",
+     3.37,
+     [
+      "removed or renamed kwargs"
+     ]
+    ],
+    [
+     "Update dependency soupsieve to v4 [SECURITY]",
+     0.99,
+     [
+      "is the latest change to src/marshmallow/validate.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mistune",
+   "kind": "argument added",
+   "file": "src/mistune/_inline/emphasis.py",
+   "behind": 19,
+   "test": "tests/test_cli.py::TestCliMessage::test_command_line_001",
+   "origin": "5d2c9bdc15",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/mistune/_inline/emphasis.py:54",
+   "message": "_DelimiterIndex._find() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Merge pull request #506 from AryanRG/fix/indented-",
+     4.57,
+     [
+      "changed _find() in src/mistune/_inline/emphasis.py",
+      "added mode"
+     ]
+    ],
+    [
+     "perf: streamline inline parsing and unify nesting ",
+     3.1,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/mistune/_inline/emphasis.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mistune",
+   "kind": "check removed",
+   "file": "src/mistune/plugins/table.py",
+   "behind": 5,
+   "test": "tests/test_plugins.py::TestPlugin1_table::test_invalid_table_002",
+   "origin": "e3e62f44b1",
+   "secs": 0.2,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "IndexError",
+   "at": "src/mistune/plugins/table.py:126",
+   "message": "list index out of range",
+   "pick": [
+    [
+     "chore: release 3.4.0",
+     5.58,
+     [
+      "removed a check that was there before",
+      "is the latest change to src/mistune/plugins/table.py"
+     ]
+    ],
+    [
+     "refactor: refactor on parser, support all commonma",
+     1.75,
+     [
+      "edited the line that failed",
+      "changed src/mistune/plugins/table.py:126"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mistune",
+   "kind": "attribute renamed",
+   "file": "src/mistune/directives/toc.py",
+   "behind": 8,
+   "test": "tests/test_directives.py::TestDirective_rst_toc::test_collapse_toc_001",
+   "origin": "9354598a87",
+   "secs": 0.9,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "src/mistune/directives/toc.py:42",
+   "message": "'TableOfContents' object has no attribute 'max_level'. Did you mean: 'min_level'?",
+   "pick": [
+    [
+     "Refactor TableOfContents to support min and max le",
+     2.88,
+     [
+      "removed a check that was there before",
+      "added max_level"
+     ]
+    ],
+    [
+     "Merge pull request #481 from BetterAndBetterII/fix",
+     1.0,
+     [
+      "is the latest change to src/mistune/directives/toc.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "mistune",
+   "kind": "argument added",
+   "file": "src/mistune/plugins/footnotes.py",
+   "behind": 12,
+   "test": "tests/test_plugins.py::TestPlugin1_footnotes::test_footnotes_001",
+   "origin": "2b30bcd1e2",
+   "secs": 0.6,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "src/mistune/core.py:229",
+   "message": "parse_inline_footnote() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Merge pull request #490 from CrossNox/fix/referenc",
+     4.92,
+     [
+      "changed parse_inline_footnote() in src/mistune/plugins/footnotes.py",
+      "is the latest change to src/mistune/plugins/footnotes.py"
+     ]
+    ],
+    [
+     "fix: avoid quadratic inline footnote membership ch",
+     2.39,
+     [
+      "changed parse_inline_footnote() in src/mistune/plugins/footnotes.py",
+      "is a recent change to src/mistune/plugins/footnotes.py"
+     ]
+    ]
+   ],
+   "same_file": false
+  },
+  {
+   "project": "more-itertools",
+   "kind": "attribute renamed",
+   "file": "more_itertools/more.py",
+   "behind": 19,
+   "test": "tests/test_more.py::BucketTests::test_basic",
+   "origin": "1838e54ec1",
+   "secs": 1.2,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "more_itertools/more.py:1234",
+   "message": "'bucket' object has no attribute '_key'",
+   "pick": [
+    [
+     "Merge pull request #1311 from dualfroz/fix/all-uni",
+     4.07,
+     [
+      "removed or renamed _key"
+     ]
+    ],
+    [
+     "Issue #1287: Less aggressive fix for issue #1284",
+     1.2,
+     [
+      "changed more_itertools/more.py:1234"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "more-itertools",
+   "kind": "attribute renamed",
+   "file": "more_itertools/more.py",
+   "behind": 9,
+   "test": "tests/test_more.py::NumericRangeTests::test_bad_key",
+   "origin": "86578c9071",
+   "secs": 1.1,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "more_itertools/more.py:2352",
+   "message": "'numeric_range' object has no attribute '_zero'",
+   "pick": [
+    [
+     "Merge pull request #1395 from rhettinger/agents",
+     6.9,
+     [
+      "removed or renamed _zero",
+      "changed the code around _zero"
+     ]
+    ],
+    [
+     "Preserve numeric_range values during reverse itera",
+     3.86,
+     [
+      "removed or renamed numeric_range"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "more-itertools",
+   "kind": "attribute renamed",
+   "file": "more_itertools/more.py",
+   "behind": 9,
+   "test": "tests/test_more.py::SeekableTest::test_elements",
+   "origin": "53a672c479",
+   "secs": 2.2,
+   "rank": 2,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "more_itertools/more.py:3005",
+   "message": "'SequenceView' object has no attribute '_target'",
+   "pick": [
+    [
+     "Revert \"Issue 1374: Support slicing for more types",
+     7.19,
+     [
+      "removed a check that was there before",
+      "removed or renamed _target"
+     ]
+    ],
+    [
+     "Merge pull request #1395 from rhettinger/agents",
+     4.14,
+     [
+      "removed or renamed _target"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "more-itertools",
+   "kind": "function renamed",
+   "file": "more_itertools/more.py",
+   "behind": 14,
+   "test": "tests/test_more.py::PeekableTests::test_prepend_slicing",
+   "origin": "32eb40232c",
+   "secs": 1.5,
+   "rank": 1,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "more_itertools/more.py:490",
+   "message": "'peekable' object has no attribute '_get_slice'",
+   "pick": [
+    [
+     "Merge branch 'arin30-fix-random-product-repeat-3'",
+     4.11,
+     [
+      "removed or renamed _get_slice"
+     ]
+    ],
+    [
+     "Annotate `return self` with `typing.Self`",
+     3.6,
+     [
+      "removed or renamed peekable"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "nbformat",
+   "kind": "function renamed",
+   "file": "nbformat/v3/nbpy.py",
+   "behind": 5,
+   "test": "tests/v3/test_nbpy.py::TestPy::test_read_file",
+   "origin": "8eb68a33e8",
+   "secs": 0.5,
+   "rank": 1,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "AttributeError",
+   "at": "nbformat/v3/nbpy.py:70",
+   "message": "'PyReader' object has no attribute 'new_cell'",
+   "pick": [
+    [
+     "Bump github/codeql-action from 4.37.3 to 4.37.5 in",
+     7.64,
+     [
+      "removed or renamed new_cell",
+      "changed the code around new_cell"
+     ]
+    ],
+    [
+     "Update ruff and typings (#388)",
+     0.67,
+     [
+      "removed a check that was there before",
+      "changed nbformat/v3/nbpy.py:50"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "nbformat",
+   "kind": "argument added",
+   "file": "nbformat/sign.py",
+   "behind": 16,
+   "test": "tests/test_sign.py::TestNotary::test_algorithms",
+   "origin": "87fb03e490",
+   "secs": 0.4,
+   "rank": 2,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "error": "TypeError",
+   "at": "nbformat/sign.py:344",
+   "message": "yield_everything() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Extract the store-free signing logic into module-l",
+     4.79,
+     [
+      "changed how digestmod is set",
+      "wrote the line that failed"
+     ]
+    ],
+    [
+     "Add zizmor GitHub Actions auditing and fix its fin",
+     4.16,
+     [
+      "changed yield_everything() in nbformat/sign.py",
+      "added mode"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "nbformat",
+   "kind": "argument added",
+   "file": "nbformat/sign.py",
+   "behind": 1,
+   "test": "tests/test_sign.py::TestNotary::test_algorithms",
+   "origin": "12451ecde4",
+   "secs": 0.4,
+   "rank": 2,
+   "strong": true,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "TypeError",
+   "at": "nbformat/sign.py:603",
+   "message": "_compute_signature() missing 1 required positional argument: 'mode'",
+   "pick": [
+    [
+     "Extract the store-free signing logic into module-l",
+     8.5,
+     [
+      "changed how digestmod is set",
+      "added _compute_signature"
+     ]
+    ],
+    [
+     "style: pre-commit fixes",
+     4.88,
+     [
+      "changed _compute_signature() in nbformat/sign.py",
+      "is the latest change to nbformat/sign.py"
+     ]
+    ]
+   ],
+   "same_file": true
+  },
+  {
+   "project": "nbformat",
+   "kind": "check removed",
+   "file": "nbformat/validator.py",
+   "behind": 7,
+   "test": "tests/test_validator.py::test_relax_add_props_does_not_leak_into_strict_validation[fastjsonschema]",
+   "origin": "9fa8b6fd64",
+   "secs": 0.3,
+   "rank": 4,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": false,
+   "error": "NotebookValidationError",
+   "at": "nbformat/validator.py:482",
+   "message": "Additional properties are not allowed ('not_a_real_property' was unexpected)",
+   "pick": [
+    [
+     "Remove deprecated repair_duplicate_cell_ids/strip_",
+     3.57,
+     [
+      "removed a check that was there before",
+      "is a recent change to nbformat/validator.py"
+     ]
+    ],
+    [
+     "Stop paying the deprecated-kwarg sleep penalty on ",
+     2.7,
+     [
+      "removed a check that was there before",
+      "added nbformat/validator.py:482"
+     ]
+    ]
+   ],
+   "same_file": true
+  }
+ ]
+}

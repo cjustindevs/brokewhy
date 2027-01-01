@@ -42,7 +42,7 @@
    "subject": "Fix AssertionError when inferring a property consisting of a partial function. (#2458)",
    "behind": 53,
    "kind": "AssertionError",
-   "secs": 2.58,
+   "secs": 2.78,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -54,6 +54,7 @@
    "newest": false,
    "file": "tests/test_inference.py:4434",
    "message": "assert not True",
+   "rank": 0,
    "picks": [
     [
      "e5f7488f93",
@@ -87,7 +88,7 @@
    "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
    "behind": 80,
    "kind": "AssertionError",
-   "secs": 0.29,
+   "secs": 0.34,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -99,6 +100,7 @@
    "newest": false,
    "file": "tests/test_shell_completion.py:372",
    "message": "assert 'plain\\na\\n_\\nplain\\nb\\nbee\\n' == 'plain,a\\nplain,b\\tbee\\n'",
+   "rank": 0,
    "picks": [
     [
      "a3321c9ca1",
@@ -132,7 +134,7 @@
    "subject": "Raise an exception on end of input in CliRunner",
    "behind": 8,
    "kind": "AssertionError",
-   "secs": 1.45,
+   "secs": 1.64,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -144,6 +146,7 @@
    "newest": false,
    "file": "tests/test_chain.py:166",
    "message": "assert not SystemExit(1)",
+   "rank": 0,
    "picks": [
     [
      "ec258fef82",
@@ -178,7 +181,7 @@
    "subject": "Skip progressbar rendering when `is_hidden` is True",
    "behind": 826,
    "kind": "AssertionError",
-   "secs": 0.7,
+   "secs": 0.74,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -190,6 +193,7 @@
    "newest": false,
    "file": "tests/test_termui.py:88",
    "message": "assert '' == 'working\\n'",
+   "rank": 0,
    "picks": [
     [
      "c4659126f7",
@@ -223,7 +227,7 @@
    "subject": "Support passing custom filters with the same name as built-in flags",
    "behind": 3,
    "kind": "AssertionError",
-   "secs": 0.66,
+   "secs": 0.79,
    "crash": true,
    "top1": false,
    "top3": true,
@@ -235,6 +239,7 @@
    "newest": false,
    "file": "mako/testing/assertions.py:8",
    "message": "{'__DEFAULT_ESCAPE_x', 'context'} != {'context', 'x'}",
+   "rank": 3,
    "picks": [
     [
      "8c4ce94b7d",
@@ -269,7 +274,7 @@
    "subject": "More HTML fixes",
    "behind": 1,
    "kind": "AssertionError",
-   "secs": 1.48,
+   "secs": 1.45,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -281,6 +286,7 @@
    "newest": false,
    "file": "markdown/test_tools.py:77",
    "message": "'<tab[14 chars]so]>-->\\n<td>foo</td>\\n</table>' != '<tab[14 chars]so]>-->\\n<td>foo</td>\\n<!--<!endif",
+   "rank": 0,
    "picks": [
     [
      "07cbf0a053",
@@ -316,7 +322,7 @@
    "subject": "Additional cleanups of some dead code.",
    "behind": 2,
    "kind": "AssertionError",
-   "secs": 0.4,
+   "secs": 0.48,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -328,6 +334,7 @@
    "newest": false,
    "file": "tests/fields.py:526",
    "message": "unexpectedly identical: ['%Y-%m-%d %H:%M:%S.%f', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M:%S.%f%z', '%Y-",
+   "rank": 0,
    "picks": [
     [
      "eb77d18db6",
@@ -361,7 +368,7 @@
    "subject": "2256 as ratio (#2268)",
    "behind": 12,
    "kind": "AssertionError",
-   "secs": 1.38,
+   "secs": 1.77,
    "crash": false,
    "top1": false,
    "top3": true,
@@ -373,6 +380,7 @@
    "newest": false,
    "file": "pint/testsuite/test_formatting.py:67",
    "message": "assert '1 m' == '1 <formatted unit>'",
+   "rank": 2,
    "picks": [
     [
      "bdf7d7bb10",
@@ -409,7 +417,7 @@
    "subject": "Discover hooks via inspect.getattr_static instead of getattr",
    "behind": 2,
    "kind": "AssertionError",
-   "secs": 0.54,
+   "secs": 0.56,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -421,6 +429,7 @@
    "newest": false,
    "file": "testing/test_pluginmanager.py:226",
    "message": "assert [[<test_plugi...fa0769b9400>]] == [[1]]",
+   "rank": 1,
    "picks": [
     [
      "c1c39fee94",
@@ -468,6 +477,7 @@
    "newest": false,
    "file": "tests/test_filter.py:76",
    "message": "assert Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)&Cond",
+   "rank": 0,
    "picks": [
     [
      "7bed17255e",
@@ -501,7 +511,7 @@
    "subject": "Implemented a generic FuzzyCompleter that wraps around any other Completer.",
    "behind": 7,
    "kind": "AssertionError",
-   "secs": 1.77,
+   "secs": 2.13,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -513,6 +523,7 @@
    "newest": false,
    "file": "tests/test_completion.py:270",
    "message": "assert [] == ['abc', 'def', 'aaa']",
+   "rank": 0,
    "picks": [
     [
      "3d944a46ee",
@@ -546,7 +557,7 @@
    "subject": "Use `reversed` instead of `[::-1]` to reverse in chop_cells",
    "behind": 940,
    "kind": "AssertionError",
-   "secs": 8.39,
+   "secs": 10.3,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -558,6 +569,7 @@
    "newest": false,
    "file": "tests/test_cells.py:49",
    "message": "assert ['kji', 'hgf', 'edc', 'ba'] == ['abc', 'def', 'ghi', 'jk']",
+   "rank": 0,
    "picks": [
     [
      "7dc5f95f68",
@@ -591,7 +603,7 @@
    "subject": "iostream: Report errors to a pending read_until_close",
    "behind": 6,
    "kind": "StreamClosedError",
-   "secs": 3.19,
+   "secs": 5.42,
    "crash": true,
    "top1": false,
    "top3": true,
@@ -603,6 +615,7 @@
    "newest": false,
    "file": "tornado/gen.py:767",
    "message": "Stream is closed",
+   "rank": 3,
    "picks": [
     [
      "b55dd46749",
@@ -638,7 +651,7 @@
    "subject": "Allow error reporting on keys (#479)",
    "behind": 24,
    "kind": "MultipleInvalid",
-   "secs": 0.18,
+   "secs": 0.3,
    "crash": true,
    "top1": false,
    "top3": false,
@@ -650,6 +663,7 @@
    "newest": false,
    "file": "voluptuous/schema_builder.py:458",
    "message": "voluptuous.error.MultipleInvalid: Key starts with . @ data['.remove']",
+   "rank": 4,
    "picks": [
     [
      "c5189d2b6f",
@@ -684,7 +698,7 @@
    "subject": "Fix base URL extraction after script end tags",
    "behind": 1,
    "kind": "AssertionError",
-   "secs": 0.24,
+   "secs": 0.29,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -696,6 +710,7 @@
    "newest": false,
    "file": "tests/test_html.py:1474",
    "message": "assert 'http://example.org/found' == 'https://example.org/'",
+   "rank": 0,
    "picks": [
     [
      "df9d423327",
@@ -729,7 +744,7 @@
    "subject": "Bugfixes for zero-width characters (#91)",
    "behind": 55,
    "kind": "AssertionError",
-   "secs": 0.34,
+   "secs": 0.75,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -741,6 +756,7 @@
    "newest": false,
    "file": "tests/test_core.py:408",
    "message": "assert 0 == 1",
+   "rank": 1,
    "picks": [
     [
      "04d6d90ca4",

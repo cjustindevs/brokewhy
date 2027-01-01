@@ -163,3 +163,11 @@ def test_separator_characters_inside_files_do_no_harm(proj):
     proj.write("a.py", "S = '\x1e\x1f'\ndef f(u):\n    return u.name  # \x1e\x1f\n"); proj.commit("one")
     p = cli.analyze(parse(py_trace("a.py", 3, "f", "AttributeError: 'NoneType' object has no attribute 'name'")), proj.root)[0]
     assert p.verdict.suspects
+
+
+def test_attribute_renamed_where_it_is_set(proj):
+    proj.write("a.py", "class A:\n    def __init__(self, tags):\n        self.tags = tags\n\n    def show(self):\n        return self.tags\n"); proj.commit("Add A")
+    proj.write("a.py", "class A:\n    def __init__(self, tags):\n        self.tags_list = tags\n\n    def show(self):\n        return self.tags\n"); bad = proj.commit("Cleanup")
+    proj.write("a.py", "class A:\n    def __init__(self, tags):\n        self.tags_list = tags\n\n    def show(self):\n        # all tags\n        return self.tags\n"); proj.commit("Comment")
+    p = cli.analyze(parse(py_trace("a.py", 7, "show", "AttributeError: 'A' object has no attribute 'tags'")), proj.root)[0]
+    assert p.verdict.suspects[0].commit.sha == bad

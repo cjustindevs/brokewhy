@@ -102,7 +102,7 @@ RUBY = "ARGV.each { |f| begin; RubyVM::InstructionSequence.compile(File.read(f),
 
 def _run(cmd: List[str], seconds: int = 120) -> str:
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=seconds, stdin=subprocess.DEVNULL)
+        r = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=seconds, stdin=subprocess.DEVNULL)
         return r.stdout + "\n" + r.stderr
     except (OSError, subprocess.TimeoutExpired):
         return ""

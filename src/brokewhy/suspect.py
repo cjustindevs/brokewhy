@@ -415,8 +415,8 @@ def rank(ev: Event, repo: Repo, limit: int = 25) -> Verdict:
                 if SKIP.search(f) or TEST.search(f):
                     continue
                 minus, plus = _split(part)
-                a = sum(bool(pat.search(x)) for x in minus)
-                b = sum(bool(pat.search(x)) for x in plus)
+                a = sum(len(pat.findall(x)) for x in minus)
+                b = sum(len(pat.findall(x)) for x in plus)
                 if a > b and not where:
                     where = f
                 lost += a

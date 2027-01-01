@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import glob
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -109,6 +110,8 @@ def main(argv=None) -> int:
         x.add_argument("--no-history", action="store_true", help="do not look at Git")
         x.add_argument("--all", action="store_true", help="also list errors that are likely fixed or outside the project")
     r.add_argument("command", nargs=argparse.REMAINDER, help="for example: brokewhy run -- pytest")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")              # old Windows terminals lack some characters
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] not in ("scan", "run") and os.path.isdir(argv[0]):
         argv = ["scan", "--open", *argv]                  # "brokewhy ." works like "code ."
@@ -128,7 +131,7 @@ def main(argv=None) -> int:
             print("brokewhy: give a command after --, for example: brokewhy run -- pytest", file=sys.stderr)
             return 2
         try:
-            p = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+            p = subprocess.run([shutil.which(cmd[0]) or cmd[0], *cmd[1:]], cwd=base, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
         except OSError as e:
             print(f"brokewhy: cannot run {cmd[0]}: {e.strerror}", file=sys.stderr)
             return 2

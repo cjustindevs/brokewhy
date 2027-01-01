@@ -42,7 +42,7 @@
    "subject": "Drop Python 3.9 (#1603)",
    "behind": 78,
    "kind": "TypeError",
-   "secs": 0.68,
+   "secs": 0.47,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -54,6 +54,7 @@
    "newest": false,
    "file": "src/attr/converters.py:52",
    "message": "unsupported operand type(s) for |: 'str' and 'NoneType'",
+   "rank": 1,
    "picks": [
     [
      "9b98a730bf",
@@ -74,12 +75,12 @@
      ]
     ],
     [
-     "44b6c98f80",
-     1.12,
-     "docs: fix typos",
+     "656ce11bc2",
+     0.93,
+     "Deduplicate annotation extraction (#912)",
      [
-      "is the latest change to src/attr/converters.py",
-      "is the latest change to src/attr/_compat.py"
+      "removed a check that was there before",
+      "added get_first_param_type() in src/attr/_compat.py"
      ]
     ]
    ]
@@ -90,7 +91,7 @@
    "subject": "Perform attr order checks after field transformer. (#1401)",
    "behind": 11,
    "kind": "AssertionError",
-   "secs": 0.54,
+   "secs": 0.52,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -102,6 +103,7 @@
    "newest": false,
    "file": "tests/test_hooks.py:234",
    "message": "assert ['x'] == []",
+   "rank": 0,
    "picks": [
     [
      "8a8cd91bdf",
@@ -120,11 +122,12 @@
      ]
     ],
     [
-     "a5cbd51fd9",
-     0.44,
-     "Tighten linting (#1175)",
+     "4fcd15bddb",
+     0.36,
+     "First pass over generics (#1079)",
      [
-      "changed fields() in src/attr/_make.py"
+      "changed fields() in src/attr/_make.py",
+      "added get_generic_base() in src/attr/_compat.py"
      ]
     ]
    ]
@@ -135,7 +138,7 @@
    "subject": "Recursively evolve nested attrs classes (#759)",
    "behind": 48,
    "kind": "TypeError",
-   "secs": 0.55,
+   "secs": 0.54,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -147,6 +150,7 @@
    "newest": false,
    "file": "src/attr/_funcs.py:347",
    "message": "attr._funcs.evolve() argument after ** must be a mapping, not Cls2",
+   "rank": 1,
    "picks": [
     [
      "fe6eb31200",
@@ -182,7 +186,7 @@
    "subject": "Let a subclass regain reversibility from its own backing mappings",
    "behind": 95,
    "kind": "AssertionError",
-   "secs": 0.99,
+   "secs": 0.95,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -194,6 +198,7 @@
    "newest": false,
    "file": "tests/test_bidict.py:1188",
    "message": "assert (<class 'sort...ortedSet([1])) == (<class 'set'>, {1})",
+   "rank": 0,
    "picks": [
     [
      "e83c2aca09",
@@ -230,7 +235,7 @@
    "subject": "Bound zlib decompression against decompression-bomb DoS",
    "behind": 31,
    "kind": "error",
-   "secs": 0.81,
+   "secs": 0.83,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -242,6 +247,7 @@
    "newest": false,
    "file": "dulwich/objects.py:509",
    "message": "zlib.error: object header exceeds maximum size",
+   "rank": 1,
    "picks": [
     [
      "43dfeb5ec0",
@@ -278,7 +284,7 @@
    "subject": "[refactor] Add BuildStep, remove AttributeBuilder",
    "behind": 4,
    "kind": "AssertionError",
-   "secs": 0.24,
+   "secs": 0.26,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -290,6 +296,7 @@
    "newest": false,
    "file": "factory/declarations.py:559",
    "message": "<factory.builder.BuildStep object at 0x7f0d63ecc980> is not false",
+   "rank": 1,
    "picks": [
     [
      "6f202077a5",
@@ -326,7 +333,7 @@
    "subject": "Properly handle non numerical ordering operators",
    "behind": 4,
    "kind": "AssertionError",
-   "secs": 0.19,
+   "secs": 0.21,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -338,6 +345,7 @@
    "newest": false,
    "file": "tests/test_search.py:45",
    "message": "None is not true",
+   "rank": 0,
    "picks": [
     [
      "6be33c4fdb",
@@ -374,7 +382,7 @@
    "subject": "Fix a regression with RefResolver-based resolution in newly created drafts",
    "behind": 0,
    "kind": "KeyError",
-   "secs": 1.45,
+   "secs": 1.57,
    "crash": true,
    "top1": false,
    "top3": false,
@@ -386,6 +394,7 @@
    "newest": true,
    "file": "jsonschema/validators.py:1092",
    "message": "b''",
+   "rank": 5,
    "picks": [
     [
      "19bdf6191a",
@@ -420,7 +429,7 @@
    "subject": "Added VisitError for transformers",
    "behind": 83,
    "kind": "Discard",
-   "secs": 0.14,
+   "secs": 0.15,
    "crash": true,
    "top1": false,
    "top3": true,
@@ -432,6 +441,7 @@
    "newest": false,
    "file": "lark/visitors.py:46",
    "message": "lark.visitors.Discard",
+   "rank": 3,
    "picks": [
     [
      "6a6dd97c52",
@@ -468,7 +478,7 @@
    "subject": "ENH: adds ISMAGS support for directed and multigraph with tests and refactor (#8274)",
    "behind": 241,
    "kind": "AssertionError",
-   "secs": 5.1,
+   "secs": 4.65,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -480,6 +490,7 @@
    "newest": false,
    "file": "networkx/algorithms/isomorphism/tests/test_ismags.py:288",
    "message": "assert set() == {frozenset({(...set({(1, 0)})}",
+   "rank": 1,
    "picks": [
     [
      "3a7f729bfb",
@@ -515,7 +526,7 @@
    "subject": "BUG: Fix k_components losing or truncating k-components (#8734)",
    "behind": 14,
    "kind": "AssertionError",
-   "secs": 1.85,
+   "secs": 1.58,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -527,6 +538,7 @@
    "newest": false,
    "file": "networkx/algorithms/connectivity/tests/test_kcomponents.py:395",
    "message": "assert [{1, 2, 3, 4,...4, 9, 10, 11}] == [{1, 2, 3, 4, 5, 6, ...}]",
+   "rank": 1,
    "picks": [
     [
      "d8081795e1",
@@ -548,7 +560,7 @@
     ],
     [
      "5fcf01b9a4",
-     0.49,
+     0.29,
      "Lint using Ruff (#6371)",
      [
       "changed _reconstruct_k_components() in networkx/algorithms/connectivity/kcomponents.py"
@@ -562,7 +574,7 @@
    "subject": "Floyd Warshall: Adding support for weight parameter as a callable (#8386)",
    "behind": 0,
    "kind": "AssertionError",
-   "secs": 3.18,
+   "secs": 2.92,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -574,6 +586,7 @@
    "newest": true,
    "file": "networkx/algorithms/shortest_paths/tests/test_dense.py:195",
    "message": "assert 3 == 0",
+   "rank": 0,
    "picks": [
     [
      "0d3fe6ac99",
@@ -592,11 +605,11 @@
      ]
     ],
     [
-     "b22d6b36ce",
-     0.33,
-     "Format w/ black",
+     "a39401d576",
+     0.26,
+     "Dispatch classes such as `nx.Graph(backend=...)` (#7760)",
      [
-      "changed add_weighted_edges_from() in networkx/classes/graph.py"
+      "is a recent change to networkx/classes/graph.py"
      ]
     ]
    ]
@@ -607,7 +620,7 @@
    "subject": "fix: make Requirements/Markers pickle-safe (#1171)",
    "behind": 30,
    "kind": "AssertionError",
-   "secs": 0.17,
+   "secs": 0.16,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -619,6 +632,7 @@
    "newest": false,
    "file": "tests/test_requirements.py:740",
    "message": "assert None == True",
+   "rank": 1,
    "picks": [
     [
      "48a8a06980",
@@ -636,7 +650,7 @@
    "subject": "Make left- and center-aligned search consume up to next space",
    "behind": 10,
    "kind": "TypeError",
-   "secs": 0.3,
+   "secs": 0.31,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -648,6 +662,7 @@
    "newest": false,
    "file": "test_parse.py:881",
    "message": "'NoneType' object is not subscriptable",
+   "rank": 1,
    "picks": [
     [
      "55467d28c2",
@@ -684,7 +699,7 @@
    "subject": "more explicitly define escape sequencies in JsonLexer (fix #1065) (#1528)",
    "behind": 32,
    "kind": "AssertionError",
-   "secs": 3.31,
+   "secs": 3.16,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -696,23 +711,15 @@
    "newest": false,
    "file": "tests/test_data.py:62",
    "message": "assert [(Token.Punct...on, ','), ...] == [(Token.Punct...on, ','), ...]",
+   "rank": 0,
    "picks": [
     [
      "9f5672672b",
-     1.18,
+     0.71,
      "all: remove \"u\" string prefix (#1536)",
      [
       "changed get_tokens() in pygments/lexer.py",
       "changed how fragment is set"
-     ]
-    ],
-    [
-     "35544e2fc6",
-     0.9,
-     "Remove Python 2 compatibility (#1348)",
-     [
-      "changed get_tokens() in pygments/lexers/special.py",
-      "changed get_tokens() in pygments/lexer.py"
      ]
     ],
     [
@@ -723,6 +730,15 @@
       "changed get_tokens() in pygments/lexer.py",
       "is a recent change to pygments/lexer.py"
      ]
+    ],
+    [
+     "35544e2fc6",
+     0.54,
+     "Remove Python 2 compatibility (#1348)",
+     [
+      "changed get_tokens() in pygments/lexers/special.py",
+      "changed get_tokens() in pygments/lexer.py"
+     ]
     ]
    ]
   },
@@ -732,7 +748,7 @@
    "subject": "Speed up duplicate-code checker with rolling hash and caching",
    "behind": 319,
    "kind": "IndexError",
-   "secs": 1.49,
+   "secs": 1.68,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -744,6 +760,7 @@
    "newest": false,
    "file": "pylint/checkers/symilar.py:211",
    "message": "list index out of range",
+   "rank": 1,
    "picks": [
     [
      "dd073057ea",
@@ -779,7 +796,7 @@
    "subject": "Reworked internal recursive implementations to use local stack vars or iterative implementation",
    "behind": 4,
    "kind": "ParseException",
-   "secs": 2.28,
+   "secs": 2.25,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -791,6 +808,7 @@
    "newest": false,
    "file": "pyparsing/helpers.py:686",
    "message": "Expected ']', found ' '  (at char 6), (line:1, col:7)",
+   "rank": 1,
    "picks": [
     [
      "e266043733",
@@ -802,20 +820,20 @@
      ]
     ],
     [
-     "906c74a3a2",
-     1.53,
-     "Update all examples to use PEP8 names; added railroad diagra",
-     [
-      "changed _parse() in examples/bigquery_view_parser.py",
-      "is the latest change to examples/bigquery_view_parser.py"
-     ]
-    ],
-    [
      "ebe7bb9b6e",
      1.0,
      "Revert 3.3.3 changes to infix_notation, add tests for cases ",
      [
       "is the latest change to pyparsing/helpers.py"
+     ]
+    ],
+    [
+     "906c74a3a2",
+     0.92,
+     "Update all examples to use PEP8 names; added railroad diagra",
+     [
+      "changed _parse() in examples/bigquery_view_parser.py",
+      "is the latest change to examples/bigquery_view_parser.py"
      ]
     ]
    ]
@@ -826,7 +844,7 @@
    "subject": "SEC: Make file identifiers non-deterministic (#4366)",
    "behind": 102,
    "kind": "AssertionError",
-   "secs": 22.99,
+   "secs": 16.62,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -838,10 +856,11 @@
    "newest": false,
    "file": "tests/test_encryption.py:359",
    "message": "assert b'Do' in [b'q', b'q', b'cm', b'BT', b'Tf', b'Td', ...]",
+   "rank": 0,
    "picks": [
     [
      "4f06fa048d",
-     4.05,
+     2.43,
      "DEP: Drop support for Python 3.9 (#4292)",
      [
       "removed a check that was there before",
@@ -858,11 +877,12 @@
      ]
     ],
     [
-     "a8c4dd9604",
-     1.42,
-     "DEV: Use /n line endings everywhere (#1027)",
+     "eb3e22d104",
+     1.39,
+     "DEP: Remove deprecated code (#2367)",
      [
-      "removed a check that was there before"
+      "removed a check that was there before",
+      "changed merge_transformed_page() in pypdf/_page.py"
      ]
     ]
    ]
