@@ -1,4 +1,4 @@
-# Push a tag such as v0.1.0 and GitHub builds the Windows installer and attaches it to the release.
+# Push a tag such as v0.3.1. GitHub builds the Windows installer, installs it, tries it, and adds it to the release.
 name: windows installer
 on:
   push: { tags: ["v*"] }
@@ -13,15 +13,31 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install . pyinstaller
       - run: pyinstaller --noconfirm --onedir --console --name brokewhy --distpath dist installer/start.py
-      - run: choco install innosetup --no-progress -y
-      - run: dist\brokewhy\brokewhy.exe --version
-      - shell: bash
+      - name: Build the installer
+        shell: pwsh
         run: |
-          v=$(python -c "import brokewhy; print(brokewhy.__version__)")
-          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "//DVersion=$v" installer/brokewhy.iss
+          choco install innosetup --no-progress -y | Select-Object -Last 3
+          $iscc = Get-ChildItem "C:\Program Files*\Inno Setup*\ISCC.exe" | Select-Object -First 1
+          $v = python -c "import brokewhy; print(brokewhy.__version__)"
+          & $iscc.FullName "/DVersion=$v" installer\brokewhy.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Install it and try it
+        shell: pwsh
+        run: |
+          Start-Process dist\brokewhy-setup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          $path = [Environment]::GetEnvironmentVariable("Path", "User")
+          if ($path -notlike "*Programs\brokewhy*") { Write-Error "not on the path: $path"; exit 1 }
+          $env:Path = "C:\Windows\System32;C:\Program Files\Git\cmd;" + $path     # as a new terminal, without Python
+          mkdir try | Out-Null; cd try; git init -q; git config user.name a; git config user.email a@b.c
+          Set-Content a.py "x = [1]"; git add -A; git commit -qm "Good"
+          Set-Content a.py "x = [1"; git commit -qam "Oops"
+          $out = brokewhy scan | Out-String; Write-Host $out
+          brokewhy --version
+          if ($out -notmatch "Oops") { Write-Error "the origin was not found"; exit 1 }
+          exit 0
       - uses: actions/upload-artifact@v4
         with: { name: brokewhy-setup, path: dist/brokewhy-setup.exe }
       - if: startsWith(github.ref, 'refs/tags/')
         env: { GH_TOKEN: "${{ github.token }}" }
         shell: bash
-        run: gh release create "$GITHUB_REF_NAME" dist/brokewhy-setup.exe --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/brokewhy-setup.exe --title "brokewhy ${GITHUB_REF_NAME#v}" --notes "Windows installer. Download brokewhy-setup.exe, run it, open a new terminal in your project folder, and type \`brokewhy .\`. Git must be installed. Windows may warn about an unknown publisher, because the file is not signed."
