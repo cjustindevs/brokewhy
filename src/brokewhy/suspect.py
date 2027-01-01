@@ -34,11 +34,12 @@ GUARD = re.compile(r"(?<![\w$])(if|unless|isset|empty|is_null|try|catch|except|r
                    r"|\?\?|\?->|\?\.|&\.|\|\||!==? ?(?:null|undefined|nil)|!= ?nil|is not None|\bor\b|\.get\(|\.fetch\(")
 NULLISH = re.compile(r"NoneType|\bnull\b|\bundefined\b|\bnil\b|NullPointer|NullReference|None\b|nil map|nil pointer", re.I)
 FILE_POINTS = 1.0         # for a recent change to the same file
+WIDE = 30                 # files in one commit before its score is lowered
 SECONDS = 15              # time limit for reading the history behind one error
 AGE = 0.75                # what is left of a score for every year of age
 RETURN = re.compile(r"\breturn\b|=>|^\s*else\b", re.M)
 EMPTY = re.compile(r"return\s*(None|null|nil|undefined)?\s*;?\s*$|=> ?null|\bnull\b|\bNone\b|\bnil\b", re.M)
-SKIP = re.compile(r"(^|/)(vendor|node_modules|dist|build|public/build)/|\.(lock|min\.js|map|svg|png|jpg|log|md|txt)$|package-lock\.json$")
+SKIP = re.compile(r"(^|/)(vendor|node_modules|dist|build|public/build|docs?)/|\.(lock|min\.js|map|svg|png|jpg|log|md|txt|rst)$|package-lock\.json$")
 TEST = re.compile(r"(^|/)(tests?|spec|specs|__tests__)/|(^|/)(test_[^/]*|[^/]*_test|conftest)\.\w+$|\.(test|spec)\.\w+$|Test\.(php|java|cs)$", re.I)
 HEADER = re.compile(r"^\s*(?:(?:export|default|public|private|protected|internal|static|final|abstract|async|override|virtual|"
                     r"suspend|synchronized|open|pub)\s+)*(?:def|function\*?|func|fn|sub)\b"
@@ -131,6 +132,8 @@ def words(s: str) -> set:
 
 def message_names(ev: Event) -> List[str]:
     """Names that the error itself mentions, such as the missing method or key."""
+    if ev.kind in ("AssertionError", "AssertionFailedError", "ExpectationNotMetError"):
+        return []                                         # these messages show data, not names from the code
     m = re.sub(r"(/[\w.-]+)+", " ", ev.message)
     m = re.sub(r"\(SQL: .*|\(Connection: .*", "", m)
     found = re.findall(r"['\"`\[]([A-Za-z_$][\w$.\\:-]*)['\"`\]]", m)
@@ -430,6 +433,12 @@ def rank(ev: Event, repo: Repo, limit: int = 25) -> Verdict:
         now = 0
     for c in board.values():                              # code that worked for years is a weaker suspect
         c.score *= AGE ** (max(0, now - c.commit.when) / 31_557_600)
+    for c in sorted(board.values(), key=lambda s: -s.score)[:12]:    # a commit in very many files is mostly style
+        try:
+            if len(git(repo.root, "show", "--format=", "--name-only", c.commit.sha).split()) > WIDE:
+                c.score *= 0.6
+        except (RuntimeError, subprocess.TimeoutExpired):
+            pass
     ranked = sorted(board.values(), key=lambda s: (-s.score, -s.commit.when))
     v.suspects = ranked[:5]
     if ranked:
