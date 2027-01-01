@@ -1,0 +1,776 @@
+{
+ "all": {
+  "top1": 8,
+  "top3": 10,
+  "top5": 10,
+  "blame": 3,
+  "blame_new": 3,
+  "last": 1,
+  "newest": 2,
+  "strong": 3,
+  "n": 16,
+  "strong_right": 3
+ },
+ "crash": {
+  "top1": 4,
+  "top3": 6,
+  "top5": 6,
+  "blame": 3,
+  "blame_new": 3,
+  "last": 1,
+  "newest": 1,
+  "strong": 3,
+  "n": 6,
+  "strong_right": 3
+ },
+ "test_only": {
+  "top1": 4,
+  "top3": 4,
+  "top5": 4,
+  "blame": 0,
+  "blame_new": 0,
+  "last": 0,
+  "newest": 1,
+  "strong": 0,
+  "n": 10,
+  "strong_right": 0
+ },
+ "rows": [
+  {
+   "project": "attrs",
+   "origin": "9b98a730bf",
+   "subject": "Drop Python 3.9 (#1603)",
+   "behind": 78,
+   "kind": "TypeError",
+   "secs": 1.05,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "file": "src/attr/converters.py:52",
+   "message": "unsupported operand type(s) for |: 'str' and 'NoneType'",
+   "picks": [
+    [
+     "9b98a730bf",
+     4.74,
+     "Drop Python 3.9 (#1603)",
+     [
+      "removed a check that was there before",
+      "is a recent change to src/attr/converters.py"
+     ]
+    ],
+    [
+     "44b6c98f80",
+     1.12,
+     "docs: fix typos",
+     [
+      "is the latest change to src/attr/converters.py",
+      "is the latest change to src/attr/_compat.py"
+     ]
+    ],
+    [
+     "e21793e90a",
+     1.01,
+     "Allow converter.optional to take a Converter such as convert",
+     [
+      "changed src/attr/converters.py:52",
+      "is a recent change to src/attr/converters.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "attrs",
+   "origin": "e048efcb39",
+   "subject": "Perform attr order checks after field transformer. (#1401)",
+   "behind": 11,
+   "kind": "AssertionError",
+   "secs": 1.33,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_hooks.py:234",
+   "message": "assert ['x'] == []",
+   "picks": [
+    [
+     "8a8cd91bdf",
+     0.66,
+     "Switch docstrings to Napoleon style (#1308)",
+     [
+      "changed fields() in src/attr/_make.py"
+     ]
+    ],
+    [
+     "06dc279098",
+     0.58,
+     "Tweak stubs for better VS Code import (#1234)",
+     [
+      "changed fields() in src/attr/__init__.pyi"
+     ]
+    ],
+    [
+     "a5cbd51fd9",
+     0.44,
+     "Tighten linting (#1175)",
+     [
+      "changed fields() in src/attr/_make.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "attrs",
+   "origin": "fe6eb31200",
+   "subject": "Recursively evolve nested attrs classes (#759)",
+   "behind": 48,
+   "kind": "TypeError",
+   "secs": 1.11,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "file": "src/attr/_funcs.py:347",
+   "message": "attr._funcs.evolve() argument after ** must be a mapping, not Cls2",
+   "picks": [
+    [
+     "fe6eb31200",
+     6.22,
+     "Recursively evolve nested attrs classes (#759)",
+     [
+      "wrote the line that failed",
+      "added evolve"
+     ]
+    ],
+    [
+     "ce8bb4ffa9",
+     2.19,
+     "Add attribs to resolve_types and fix test_hooks (#774)",
+     [
+      "changed src/attr/_funcs.py:347",
+      "is the latest change to src/attr/_funcs.py"
+     ]
+    ],
+    [
+     "b79a49e9a4",
+     1.28,
+     "Fix evolve (cont) (#182)",
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "bidict",
+   "origin": "77ade420ab",
+   "subject": "Let a subclass regain reversibility from its own backing mappings",
+   "behind": 95,
+   "kind": "AssertionError",
+   "secs": 2.17,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_bidict.py:1188",
+   "message": "assert (<class 'sort...ortedSet([1])) == (<class 'set'>, {1})",
+   "picks": [
+    [
+     "e83c2aca09",
+     2.12,
+     "Make every view of a reversible bidict reversible #410",
+     [
+      "removed a check that was there before",
+      "changed values() in bidict/_base.py"
+     ]
+    ],
+    [
+     "164b5494e9",
+     1.29,
+     "Keep an opted-out ordered bidict's views from claiming rever",
+     [
+      "changed values() in bidict/_orderedbase.py",
+      "changed items() in bidict/_orderedbase.py"
+     ]
+    ],
+    [
+     "1e026c09b1",
+     1.01,
+     "Give a bidict not backed by dicts bidict's own views, revers",
+     [
+      "changed items() in bidict/_base.py",
+      "changed keys() in bidict/_base.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "factory_boy",
+   "origin": "6f202077a5",
+   "subject": "[refactor] Add BuildStep, remove AttributeBuilder",
+   "behind": 4,
+   "kind": "AssertionError",
+   "secs": 0.53,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "factory/declarations.py:559",
+   "message": "<factory.builder.BuildStep object at 0x7f0d63ecc980> is not false",
+   "picks": [
+    [
+     "6f202077a5",
+     1.91,
+     "[refactor] Add BuildStep, remove AttributeBuilder",
+     [
+      "wrote the line that failed",
+      "changed factory/declarations.py:559"
+     ]
+    ],
+    [
+     "e44766245e",
+     1.45,
+     "[refactor] Move instantiation to class Meta",
+     [
+      "removed a check that was there before",
+      "edited the line that failed"
+     ]
+    ],
+    [
+     "8dadbe20e8",
+     1.09,
+     "[refactor] Handle post-gen context in builder",
+     [
+      "changed factory/builder.py:256",
+      "is the latest change to factory/builder.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "jmespath.py",
+   "origin": "abdb6ec10a",
+   "subject": "Properly handle non numerical ordering operators",
+   "behind": 4,
+   "kind": "AssertionError",
+   "secs": 0.48,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_search.py:45",
+   "message": "None is not true",
+   "picks": [
+    [
+     "6be33c4fdb",
+     1.53,
+     "Add support for using an ordered dictionary",
+     [
+      "changed what search() in jmespath/__init__.py returns",
+      "changed what search() in jmespath/parser.py returns"
+     ]
+    ],
+    [
+     "0835c1eba4",
+     0.83,
+     "Switch to hand written lexer/parser",
+     [
+      "changed what search() in jmespath/__init__.py returns",
+      "changed parse() in jmespath/parser.py"
+     ]
+    ],
+    [
+     "45bd666bd4",
+     0.81,
+     "Initial commit that switches to an simpler AST",
+     [
+      "changed what search() in jmespath/parser.py returns",
+      "added visit() in jmespath/visitor.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "jsonschema",
+   "origin": "90ea779619",
+   "subject": "Fix a regression with RefResolver-based resolution in newly created drafts",
+   "behind": 0,
+   "kind": "KeyError",
+   "secs": 2.71,
+   "crash": true,
+   "top1": false,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": true,
+   "newest": true,
+   "file": "jsonschema/validators.py:1092",
+   "message": "b''",
+   "picks": [
+    [
+     "19bdf6191a",
+     2.51,
+     "Three more exception-related deprecations.",
+     [
+      "edited the line that failed"
+     ]
+    ],
+    [
+     "9da55dfa02",
+     1.32,
+     "Move reference resolution to a (private) Validator method.",
+     [
+      "removed a check that was there before",
+      "added jsonschema/validators.py:452"
+     ]
+    ],
+    [
+     "90ea779619",
+     1.0,
+     "Fix a regression with RefResolver-based resolution in newly ",
+     [
+      "is the latest change to jsonschema/validators.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "lark",
+   "origin": "8e7c05a8f6",
+   "subject": "Added VisitError for transformers",
+   "behind": 83,
+   "kind": "Discard",
+   "secs": 0.32,
+   "crash": true,
+   "top1": false,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "lark/visitors.py:46",
+   "message": "lark.visitors.Discard",
+   "picks": [
+    [
+     "6a6dd97c52",
+     2.72,
+     "VisitError now allows explicit access to previous exception ",
+     [
+      "edited the line that failed",
+      "is the latest change to lark/visitors.py"
+     ]
+    ],
+    [
+     "8e7c05a8f6",
+     1.89,
+     "Added VisitError for transformers",
+     [
+      "changed lark/visitors.py:46",
+      "is a recent change to lark/visitors.py"
+     ]
+    ],
+    [
+     "6bfc27c11d",
+     1.76,
+     "New transformers near completion",
+     [
+      "removed a check that was there before",
+      "changed lark/visitors.py:57"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "networkx",
+   "origin": "3a7f729bfb",
+   "subject": "ENH: adds ISMAGS support for directed and multigraph with tests and refactor (#8274)",
+   "behind": 241,
+   "kind": "AssertionError",
+   "secs": 10.73,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "networkx/algorithms/isomorphism/tests/test_ismags.py:288",
+   "message": "assert set() == {frozenset({(...set({(1, 0)})}",
+   "picks": [
+    [
+     "3a7f729bfb",
+     3.24,
+     "ENH: adds ISMAGS support for directed and multigraph with te",
+     [
+      "removed a check that was there before",
+      "changed items() in networkx/algorithms/isomorphism/ismags.py"
+     ]
+    ],
+    [
+     "b3148fa6ec",
+     0.79,
+     "BUG: fix ISMAGS self-loops error (#8519)",
+     [
+      "changed _get_node_color_candidate_sets() in networkx/algorithms/isomorphism/ismags.py",
+      "is a recent change to networkx/algorithms/isomorphism/ismags.py"
+     ]
+    ],
+    [
+     "d07f12b591",
+     0.51,
+     "MAINT: remove unused imports and dead helpers (#8627)",
+     [
+      "is the latest change to networkx/algorithms/isomorphism/ismags.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "networkx",
+   "origin": "d8081795e1",
+   "subject": "BUG: Fix k_components losing or truncating k-components (#8734)",
+   "behind": 14,
+   "kind": "AssertionError",
+   "secs": 4.36,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "networkx/algorithms/connectivity/tests/test_kcomponents.py:395",
+   "message": "assert [{1, 2, 3, 4,...4, 9, 10, 11}] == [{1, 2, 3, 4, 5, 6, ...}]",
+   "picks": [
+    [
+     "d8081795e1",
+     2.12,
+     "BUG: Fix k_components losing or truncating k-components (#87",
+     [
+      "changed _reconstruct_k_components() in networkx/algorithms/connectivity/kcomponents.py",
+      "is the latest change to networkx/algorithms/connectivity/kcomponents.py"
+     ]
+    ],
+    [
+     "973aac1735",
+     1.28,
+     "MAINT/TST: increase non-`slow` coverage in `k_components` (#",
+     [
+      "changed _reconstruct_k_components() in networkx/algorithms/connectivity/kcomponents.py",
+      "is a recent change to networkx/algorithms/connectivity/kcomponents.py"
+     ]
+    ],
+    [
+     "5fcf01b9a4",
+     0.49,
+     "Lint using Ruff (#6371)",
+     [
+      "changed _reconstruct_k_components() in networkx/algorithms/connectivity/kcomponents.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "networkx",
+   "origin": "dba6e0fade",
+   "subject": "Floyd Warshall: Adding support for weight parameter as a callable (#8386)",
+   "behind": 0,
+   "kind": "AssertionError",
+   "secs": 7.56,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": true,
+   "file": "networkx/algorithms/shortest_paths/tests/test_dense.py:195",
+   "message": "assert 3 == 0",
+   "picks": [
+    [
+     "75bdd737ca",
+     0.54,
+     "Fix: allow graph subclasses to have additional arguments (#8",
+     [
+      "is the latest change to networkx/classes/graph.py"
+     ]
+    ],
+    [
+     "0d3fe6ac99",
+     0.42,
+     "Adding the Tree Optimization in Floyd Warshall (#8361)",
+     [
+      "edited the line that failed"
+     ]
+    ],
+    [
+     "b22d6b36ce",
+     0.33,
+     "Format w/ black",
+     [
+      "changed add_weighted_edges_from() in networkx/classes/graph.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "packaging",
+   "origin": "48a8a06980",
+   "subject": "fix: make Requirements/Markers pickle-safe (#1171)",
+   "behind": 30,
+   "kind": "AssertionError",
+   "secs": 0.43,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_requirements.py:740",
+   "message": "assert None == True",
+   "picks": [
+    [
+     "48a8a06980",
+     0.06,
+     "fix: make Requirements/Markers pickle-safe (#1171)",
+     [
+      "added tests/test_requirements.py:731"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "parse",
+   "origin": "55467d28c2",
+   "subject": "Make left- and center-aligned search consume up to next space",
+   "behind": 10,
+   "kind": "TypeError",
+   "secs": 0.67,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "test_parse.py:881",
+   "message": "'NoneType' object is not subscriptable",
+   "picks": [
+    [
+     "55467d28c2",
+     1.8,
+     "Make left- and center-aligned search consume up to next spac",
+     [
+      "changed what search() in parse.py returns",
+      "changed parse() in parse.py"
+     ]
+    ],
+    [
+     "f4a30ffe30",
+     0.82,
+     "Add ability to parse case sensitively",
+     [
+      "changed what parse() in parse.py returns",
+      "changed what search() in parse.py returns"
+     ]
+    ],
+    [
+     "3297a7c375",
+     0.79,
+     "Support 'evaluate_result' flag on parse(), search() and find",
+     [
+      "changed what parse() in parse.py returns",
+      "changed what search() in parse.py returns"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "pygments",
+   "origin": "9514e794e0",
+   "subject": "more explicitly define escape sequencies in JsonLexer (fix #1065) (#1528)",
+   "behind": 32,
+   "kind": "AssertionError",
+   "secs": 9.29,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_data.py:62",
+   "message": "assert [(Token.Punct...on, ','), ...] == [(Token.Punct...on, ','), ...]",
+   "picks": [
+    [
+     "9f5672672b",
+     1.14,
+     "all: remove \"u\" string prefix (#1536)",
+     [
+      "changed get_tokens() in pygments/lexer.py",
+      "is the latest change to pygments/lexer.py"
+     ]
+    ],
+    [
+     "35544e2fc6",
+     0.9,
+     "Remove Python 2 compatibility (#1348)",
+     [
+      "changed get_tokens() in pygments/lexers/special.py",
+      "changed get_tokens() in pygments/lexer.py"
+     ]
+    ],
+    [
+     "d5dbc4c886",
+     0.7,
+     "Fix exception causes in lexer.py",
+     [
+      "changed get_tokens() in pygments/lexer.py",
+      "is a recent change to pygments/lexer.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "pyparsing",
+   "origin": "e266043733",
+   "subject": "Reworked internal recursive implementations to use local stack vars or iterative implementation",
+   "behind": 4,
+   "kind": "ParseException",
+   "secs": 3.67,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "file": "pyparsing/helpers.py:686",
+   "message": "Expected ']', found ' '  (at char 6), (line:1, col:7)",
+   "picks": [
+    [
+     "e266043733",
+     5.02,
+     "Reworked internal recursive implementations to use local sta",
+     [
+      "wrote the line that failed",
+      "is the latest change to pyparsing/core.py"
+     ]
+    ],
+    [
+     "906c74a3a2",
+     1.53,
+     "Update all examples to use PEP8 names; added railroad diagra",
+     [
+      "changed _parse() in examples/bigquery_view_parser.py",
+      "is the latest change to examples/bigquery_view_parser.py"
+     ]
+    ],
+    [
+     "ebe7bb9b6e",
+     1.0,
+     "Revert 3.3.3 changes to infix_notation, add tests for cases ",
+     [
+      "is the latest change to pyparsing/helpers.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "pypdf",
+   "origin": "8cd1b7948f",
+   "subject": "SEC: Make file identifiers non-deterministic (#4366)",
+   "behind": 102,
+   "kind": "AssertionError",
+   "secs": 41.42,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_encryption.py:359",
+   "message": "assert b'Do' in [b'q', b'q', b'cm', b'BT', b'Tf', b'Td', ...]",
+   "picks": [
+    [
+     "4f06fa048d",
+     4.05,
+     "DEP: Drop support for Python 3.9 (#4292)",
+     [
+      "removed a check that was there before",
+      "changed merge_transformed_page() in pypdf/_page.py"
+     ]
+    ],
+    [
+     "48d9b82ecc",
+     1.77,
+     "MAINT: Use full class names for pypdf.constants imports (#44",
+     [
+      "changed extract_text() in pypdf/_page.py",
+      "changed _merge_page() in pypdf/_page.py"
+     ]
+    ],
+    [
+     "a8c4dd9604",
+     1.42,
+     "DEV: Use /n line endings everywhere (#1027)",
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+[
+ {
+  "project": "BookStack",
+  "commit": "173fd868bc",
+  "files": 2246,
+  "secs": 4.2,
+  "notes": [],
+  "found": [
+   {
+    "file": "resources/js/wysiwyg/lexical/yjs/types.ts",
+    "line": 9,
+    "kind": "MissingFile",
+    "message": "Cannot find module './src/CollabDecoratorNode'"
+   },
+   {
+    "file": "resources/js/wysiwyg/lexical/yjs/types.ts",
+    "line": 10,
+    "kind": "MissingFile",
+    "message": "Cannot find module './src/CollabElementNode'"
+   },
+   {
+    "file": "resources/js/wysiwyg/lexical/yjs/types.ts",
+    "line": 11,
+    "kind": "MissingFile",
+    "message": "Cannot find module './src/CollabLineBreakNode'"
+   },
+   {
+    "file": "resources/js/wysiwyg/lexical/yjs/types.ts",
+    "line": 12,
+    "kind": "MissingFile",
+    "message": "Cannot find module './src/CollabTextNode'"
+   }
+  ]
+ },
+ {
+  "project": "axios",
+  "commit": "5fbffd90be",
+  "files": 304,
+  "secs": 10.4,
+  "notes": [],
+  "found": [
+   {
+    "file": "tests/module/esm/tests/helpers/declaration-consumer.ts",
+    "line": 2,
+    "kind": "MissingFile",
+    "message": "Cannot find module './declarations/index.js'"
+   }
+  ]
+ },
+ {
+  "project": "express",
+  "commit": "2b40687138",
+  "files": 148,
+  "secs": 6.6,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "firefly-iii",
+  "commit": "37a3ffe413",
+  "files": 2020,
+  "secs": 8.5,
+  "notes": [
+   "PHP files were not checked: the project asks for PHP 8.5, and this computer has 8.3."
+  ],
+  "found": [
+   {
+    "file": "app/Http/Controllers/DebugController.php",
+    "line": 83,
+    "kind": "MissingFile",
+    "message": "View 'test.api-test' not found"
+   }
+  ]
+ },
+ {
+  "project": "jekyll",
+  "commit": "97c3bdc822",
+  "files": 168,
+  "secs": 0.4,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "koel",
+  "commit": "f832b9539d",
+  "files": 2936,
+  "secs": 1.6,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "lodash",
+  "commit": "2b5e6f7399",
+  "files": 55,
+  "secs": 1.0,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "mastodon",
+  "commit": "aa681189f3",
+  "files": 4293,
+  "secs": 4.3,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "monica",
+  "commit": "f617381880",
+  "files": 5095,
+  "secs": 7.9,
+  "notes": [
+   "PHP files were not checked: the project asks for PHP 8.4, and this computer has 8.3."
+  ],
+  "found": []
+ },
+ {
+  "project": "pixelfed",
+  "commit": "e31e226b46",
+  "files": 4136,
+  "secs": 1.7,
+  "notes": [
+   "PHP files were not checked: the project asks for PHP 8.4, and this computer has 8.3."
+  ],
+  "found": [
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 33,
+    "kind": "MissingFile",
+    "message": "View 'settings.accessibility' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 63,
+    "kind": "MissingFile",
+    "message": "View 'settings.notifications' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 68,
+    "kind": "MissingFile",
+    "message": "View 'settings.applications' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 73,
+    "kind": "MissingFile",
+    "message": "View 'settings.import.home' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 157,
+    "kind": "MissingFile",
+    "message": "View 'settings.export.show' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 187,
+    "kind": "MissingFile",
+    "message": "View 'settings.sponsor' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 258,
+    "kind": "MissingFile",
+    "message": "View 'settings.timeline' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 298,
+    "kind": "MissingFile",
+    "message": "View 'settings.media' not found"
+   },
+   {
+    "file": "app/Http/Controllers/SettingsController.php",
+    "line": 359,
+    "kind": "MissingFile",
+    "message": "View 'settings.filters.home' not found"
+   }
+  ]
+ },
+ {
+  "project": "quart",
+  "commit": "f60ff61dfa",
+  "files": 72,
+  "secs": 0.3,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "sinatra",
+  "commit": "2e3f791391",
+  "files": 147,
+  "secs": 0.4,
+  "notes": [],
+  "found": []
+ },
+ {
+  "project": "snipe-it",
+  "commit": "03b1e0b2fa",
+  "files": 9965,
+  "secs": 7.8,
+  "notes": [],
+  "found": [
+   {
+    "file": "routes/web.php",
+    "line": 671,
+    "kind": "MissingMethod",
+    "message": "Method ProfileController::displaySig() does not exist"
+   }
+  ]
+ },
+ {
+  "project": "spree",
+  "commit": "282736dfba",
+  "files": 8660,
+  "secs": 5.1,
+  "notes": [],
+  "found": [
+   {
+    "file": "packages/sdk-core/packages/sdk/src/zod/index.ts",
+    "line": 1,
+    "kind": "MissingFile",
+    "message": "Cannot find module './generated'"
+   }
+  ]
+ }
+]

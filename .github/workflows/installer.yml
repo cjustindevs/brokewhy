@@ -1,0 +1,27 @@
+# Push a tag such as v0.1.0 and GitHub builds the Windows installer and attaches it to the release.
+name: windows installer
+on:
+  push: { tags: ["v*"] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install . pyinstaller
+      - run: pyinstaller --noconfirm --onedir --console --name brokewhy --distpath dist installer/start.py
+      - run: choco install innosetup --no-progress -y
+      - run: dist\brokewhy\brokewhy.exe --version
+      - shell: bash
+        run: |
+          v=$(python -c "import brokewhy; print(brokewhy.__version__)")
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "//DVersion=$v" installer/brokewhy.iss
+      - uses: actions/upload-artifact@v4
+        with: { name: brokewhy-setup, path: dist/brokewhy-setup.exe }
+      - if: startsWith(github.ref, 'refs/tags/')
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" dist/brokewhy-setup.exe --generate-notes

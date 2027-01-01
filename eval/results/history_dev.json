@@ -1,0 +1,226 @@
+{
+ "set": "DEV",
+ "n": 12,
+ "read": 12,
+ "top1": 12,
+ "top3": 12,
+ "blame": 2,
+ "last": 0,
+ "newest": 0,
+ "strong": 8,
+ "strong_right": 8,
+ "rows": [
+  {
+   "case": "guard removed",
+   "lang": "py",
+   "truth": 2,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:5",
+   "pick": 2,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.py"
+   ]
+  },
+  {
+   "case": "helper returns None",
+   "lang": "py",
+   "truth": 2,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:7",
+   "pick": 2,
+   "why": [
+    "changed what price() in prices.py returns",
+    "is the latest change to prices.py"
+   ]
+  },
+  {
+   "case": "method renamed elsewhere",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:7",
+   "pick": 1,
+   "why": [
+    "removed or renamed total"
+   ]
+  },
+  {
+   "case": "key renamed in producer",
+   "lang": "py",
+   "truth": 2,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:6",
+   "pick": 2,
+   "why": [
+    "removed or renamed grade"
+   ]
+  },
+  {
+   "case": "config value removed",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:5",
+   "pick": 1,
+   "why": [
+    "removed or renamed port"
+   ]
+  },
+  {
+   "case": "wrong line written",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": true,
+   "last": false,
+   "newest": false,
+   "file": "main.py:8",
+   "pick": 1,
+   "why": [
+    "wrote the line that failed",
+    "is a recent change to main.py"
+   ]
+  },
+  {
+   "case": "reformat after the bug",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:5",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.py"
+   ]
+  },
+  {
+   "case": "new argument needed",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:4",
+   "pick": 1,
+   "why": [
+    "changed greet() in lib.py",
+    "is the latest change to lib.py"
+   ]
+  },
+  {
+   "case": "optional chaining removed",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:4",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.js"
+   ]
+  },
+  {
+   "case": "export renamed",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:3",
+   "pick": 1,
+   "why": [
+    "removed or renamed sum"
+   ]
+  },
+  {
+   "case": "api shape changed",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:4",
+   "pick": 1,
+   "why": [
+    "changed what load() in api.js returns",
+    "is the latest change to api.js"
+   ]
+  },
+  {
+   "case": "guard merged into other edit",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": true,
+   "last": false,
+   "newest": false,
+   "file": "main.js:3",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "removed or renamed off"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "python/none": {
+  "text": "Traceback (most recent call last):\n  File \"/tmp/tmp9wjmo298/main.py\", line 8, in <module>\n    show(3)\n    ~~~~^^^\n  File \"/tmp/tmp9wjmo298/main.py\", line 6, in show\n    return u.name\n           ^^^^^^\nAttributeError: 'NoneType' object has no attribute 'name'\n",
+  "kind": "AttributeError",
+  "file": "main.py",
+  "line": 6,
+  "real": true
+ },
+ "python/key": {
+  "text": "Traceback (most recent call last):\n  File \"/tmp/tmpfble75fw/main.py\", line 4, in <module>\n    print(port({}))\n          ~~~~^^^^\n  File \"/tmp/tmpfble75fw/main.py\", line 2, in port\n    return c['port']\n           ~^^^^^^^^\nKeyError: 'port'\n",
+  "kind": "KeyError",
+  "file": "main.py",
+  "line": 2,
+  "real": true
+ },
+ "python/chain": {
+  "text": "Traceback (most recent call last):\n  File \"/tmp/tmp253vtgzx/main.py\", line 6, in run\n    load('x')\n    ~~~~^^^^^\n  File \"/tmp/tmp253vtgzx/main.py\", line 2, in load\n    return int(s)\nValueError: invalid literal for int() with base 10: 'x'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/tmp253vtgzx/main.py\", line 10, in <module>\n    run()\n    ~~~^^\n  File \"/tmp/tmp253vtgzx/main.py\", line 8, in run\n    raise RuntimeError('bad config') from e\nRuntimeError: bad config\n",
+  "kind": "ValueError",
+  "file": "main.py",
+  "line": 2,
+  "real": true
+ },
+ "python/syntax": {
+  "text": "  File \"/tmp/tmpi0t83e0s/main.py\", line 2\n    x = (1,\n        ^\nSyntaxError: '(' was never closed\n",
+  "kind": "SyntaxError",
+  "file": "main.py",
+  "line": 2,
+  "real": true
+ },
+ "python/import": {
+  "text": "Traceback (most recent call last):\n  File \"/tmp/tmpq_ekswcz/main.py\", line 1, in <module>\n    import not_here_at_all\nModuleNotFoundError: No module named 'not_here_at_all'\n",
+  "kind": "ModuleNotFoundError",
+  "file": "main.py",
+  "line": 1,
+  "real": true
+ },
+ "python/pytest": {
+  "text": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert total([{'m': 1}]) == 1\n               ^^^^^^^^^^^^^^^^^\n\ntest_a.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_a.py:2: in total\n    return sum(i['n'] for i in x)\n           ^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7fc51fc928f0>\n\n>   return sum(i['n'] for i in x)\n               ^^^^^^\nE   KeyError: 'n'\n\ntest_a.py:2: KeyError\n=========================== short test summary info ============================\nFAILED test_a.py::test_a - KeyError: 'n'\n1 failed in 0.01s\n",
+  "kind": "KeyError",
+  "file": "test_a.py",
+  "line": 2,
+  "real": true
+ },
+ "python/logging": {
+  "text": "2027-01-01 20:46:49,885 ERROR failed\nTraceback (most recent call last):\n  File \"/tmp/tmp4j9s6p8f/main.py\", line 6, in <module>\n    f(0)\n    ~^^^\n  File \"/tmp/tmp4j9s6p8f/main.py\", line 4, in f\n    return 1 / a\n           ~~^~~\nZeroDivisionError: division by zero\n",
+  "kind": "ZeroDivisionError",
+  "file": "main.py",
+  "line": 4,
+  "real": true
+ },
+ "python/custom": {
+  "text": "Traceback (most recent call last):\n  File \"/tmp/tmpfu6lvmn1/main.py\", line 5, in <module>\n    buy()\n    ~~~^^\n  File \"/tmp/tmpfu6lvmn1/main.py\", line 4, in buy\n    raise OutOfStock('no pens left')\nOutOfStock: no pens left\n",
+  "kind": "OutOfStock",
+  "file": "main.py",
+  "line": 4,
+  "real": true
+ },
+ "javascript/undefined": {
+  "text": "/tmp/tmp09bit4ij/main.js:2\n  return u.name;\n           ^\n\nTypeError: Cannot read properties of undefined (reading 'name')\n    at name (/tmp/tmp09bit4ij/main.js:2:12)\n    at Object.<anonymous> (/tmp/tmp09bit4ij/main.js:4:13)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0\n",
+  "kind": "TypeError",
+  "file": "main.js",
+  "line": 2,
+  "real": true
+ },
+ "javascript/async": {
+  "text": "/tmp/tmpi10vxwm3/main.js:3\n  return r.items;\n           ^\n\nTypeError: Cannot read properties of null (reading 'items')\n    at load (/tmp/tmpi10vxwm3/main.js:3:12)\n\nNode.js v22.24.0\n",
+  "kind": "TypeError",
+  "file": "main.js",
+  "line": 3,
+  "real": true
+ },
+ "javascript/syntax": {
+  "text": "/tmp/tmp9247t5y0/main.js:2\nconst b = [1, 2;\n               ^\n\nSyntaxError: Unexpected token ';'\n    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\n    at Module._compile (node:internal/modules/cjs/loader:1755:20)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0\n",
+  "kind": "SyntaxError",
+  "file": "main.js",
+  "line": 2,
+  "real": true
+ },
+ "javascript/module": {
+  "text": "node:internal/modules/cjs/loader:1433\n  throw err;\n  ^\n\nError: Cannot find module './gone'\nRequire stack:\n- /tmp/tmpha5x9ky3/main.js\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at Object.<anonymous> (/tmp/tmpha5x9ky3/main.js:2:11)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [ '/tmp/tmpha5x9ky3/main.js' ]\n}\n\nNode.js v22.24.0\n",
+  "kind": "Error",
+  "file": "main.js",
+  "line": 2,
+  "real": true
+ },
+ "javascript/caught": {
+  "text": "Request failed: ReferenceError: missing is not defined\n    at f (/tmp/tmp570svjx1/main.js:2:3)\n    at Object.<anonymous> (/tmp/tmp570svjx1/main.js:4:7)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n",
+  "kind": "ReferenceError",
+  "file": "main.js",
+  "line": 2,
+  "real": true
+ },
+ "javascript/custom": {
+  "text": "/tmp/tmphw34h5mz/main.js:5\n  throw new StockError('no pens');\n  ^\n\nStockError: no pens\n    at buy (/tmp/tmphw34h5mz/main.js:5:9)\n    at Object.<anonymous> (/tmp/tmphw34h5mz/main.js:7:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0\n",
+  "kind": "StockError",
+  "file": "main.js",
+  "line": 5,
+  "real": true
+ },
+ "typescript/undefined": {
+  "text": "/tmp/tmpihr9dnx4/main.ts:3\n  return u.name.toUpperCase();\n                ^\n\nTypeError: Cannot read properties of undefined (reading 'toUpperCase')\n    at up (/tmp/tmpihr9dnx4/main.ts:3:17)\n    at Object.<anonymous> (/tmp/tmpihr9dnx4/main.ts:5:13)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0\n",
+  "kind": "TypeError",
+  "file": "main.ts",
+  "line": 3,
+  "real": true
+ },
+ "typescript/range": {
+  "text": "/tmp/tmp6ojxraeo/main.ts:2\n  return 'x'.repeat(n);\n             ^\n\nRangeError: Invalid count value: -1\n    at String.repeat (<anonymous>)\n    at rep (/tmp/tmp6ojxraeo/main.ts:2:14)\n    at Object.<anonymous> (/tmp/tmp6ojxraeo/main.ts:4:13)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.24.0\n",
+  "kind": "RangeError",
+  "file": "main.ts",
+  "line": 2,
+  "real": true
+ },
+ "php/null": {
+  "text": "PHP Fatal error:  Uncaught Error: Call to a member function name() on null in /tmp/tmpx06gifwu/main.php:5\nStack trace:\n#0 /tmp/tmpx06gifwu/main.php(7): show()\n#1 {main}\n  thrown in /tmp/tmpx06gifwu/main.php on line 5\n",
+  "kind": "Error",
+  "file": "main.php",
+  "line": 5,
+  "real": true
+ },
+ "php/arguments": {
+  "text": "PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function add(), 1 passed in /tmp/tmp3knt47nr/main.php on line 5 and exactly 2 expected in /tmp/tmp3knt47nr/main.php:2\nStack trace:\n#0 /tmp/tmp3knt47nr/main.php(5): add()\n#1 {main}\n  thrown in /tmp/tmp3knt47nr/main.php on line 2\n",
+  "kind": "ArgumentCountError",
+  "file": "main.php",
+  "line": 2,
+  "real": true
+ },
+ "php/parse": {
+  "text": "PHP Parse error:  syntax error, unexpected token \";\", expecting \"]\" in /tmp/tmp3rgnvtu8/main.php on line 2\n",
+  "kind": "Parse error",
+  "file": "main.php",
+  "line": 2,
+  "real": true
+ },
+ "php/warning": {
+  "text": "PHP Warning:  Undefined array key \"y\" in /tmp/tmpsx8zipd0/main.php on line 3\n",
+  "kind": "Warning",
+  "file": "main.php",
+  "line": 3,
+  "real": true
+ },
+ "php/type": {
+  "text": "PHP Fatal error:  Uncaught DivisionByZeroError: Division by zero in /tmp/tmpum8ax549/main.php:4\nStack trace:\n#0 /tmp/tmpum8ax549/main.php(4): intdiv()\n#1 /tmp/tmpum8ax549/main.php(6): half()\n#2 {main}\n  thrown in /tmp/tmpum8ax549/main.php on line 4\n",
+  "kind": "DivisionByZeroError",
+  "file": "main.php",
+  "line": 4,
+  "real": true
+ },
+ "php/wrapped": {
+  "text": "PHP Fatal error:  Uncaught InvalidArgumentException: bad id in /tmp/tmptpoatz66/main.php:2\nStack trace:\n#0 /tmp/tmptpoatz66/main.php(4): a()\n#1 /tmp/tmptpoatz66/main.php(6): b()\n#2 {main}\n\nNext RuntimeException: cannot load in /tmp/tmptpoatz66/main.php:4\nStack trace:\n#0 /tmp/tmptpoatz66/main.php(6): b()\n#1 {main}\n  thrown in /tmp/tmptpoatz66/main.php on line 4\n",
+  "kind": "InvalidArgumentException",
+  "file": "main.php",
+  "line": 2,
+  "real": true
+ },
+ "ruby/nil": {
+  "text": "main.rb:6:in `show': undefined method `name' for nil (NoMethodError)\n\n  u.name\n   ^^^^^\n\tfrom main.rb:8:in `<main>'\n",
+  "kind": "NoMethodError",
+  "file": "main.rb",
+  "line": 6,
+  "real": true
+ },
+ "ruby/arguments": {
+  "text": "main.rb:1:in `add': wrong number of arguments (given 1, expected 2) (ArgumentError)\n\tfrom main.rb:4:in `<main>'\n",
+  "kind": "ArgumentError",
+  "file": "main.rb",
+  "line": 1,
+  "real": true
+ },
+ "ruby/raise": {
+  "text": "main.rb:3:in `buy': no pens left (OutOfStock)\n\tfrom main.rb:5:in `<main>'\n",
+  "kind": "OutOfStock",
+  "file": "main.rb",
+  "line": 3,
+  "real": true
+ },
+ "ruby/name": {
+  "text": "main.rb:2:in `go': undefined local variable or method `total' for main (NameError)\n\n  total + 1\n  ^^^^^\n\tfrom main.rb:4:in `<main>'\n",
+  "kind": "NameError",
+  "file": "main.rb",
+  "line": 2,
+  "real": true
+ },
+ "go/nil": {
+  "text": "panic: runtime error: invalid memory address or nil pointer dereference\n[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x47db70]\n\ngoroutine 1 [running]:\nmain.main()\n\t/tmp/tmpdnogd5rl/main.go:9 +0x10\nexit status 2\n",
+  "kind": "panic",
+  "file": "main.go",
+  "line": 9,
+  "real": true
+ },
+ "go/index": {
+  "text": "panic: runtime error: index out of range [-1]\n\ngoroutine 1 [running]:\nmain.last(...)\n\t/tmp/tmpozsog3k9/main.go:4\nmain.main()\n\t/tmp/tmpozsog3k9/main.go:8 +0x11\nexit status 2\n",
+  "kind": "panic",
+  "file": "main.go",
+  "line": 4,
+  "real": true
+ },
+ "go/build": {
+  "text": "# command-line-arguments\n./main.go:4:10: undefined: missing\n",
+  "kind": "CompileError",
+  "file": "main.go",
+  "line": 4,
+  "real": true
+ },
+ "go/custom": {
+  "text": "panic: no pens left\n\ngoroutine 1 [running]:\nmain.buy(...)\n\t/tmp/tmp82q0fuyl/main.go:6\nmain.main()\n\t/tmp/tmp82q0fuyl/main.go:10 +0x46\nexit status 2\n",
+  "kind": "panic",
+  "file": "main.go",
+  "line": 6,
+  "real": true
+ },
+ "java/null": {
+  "text": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33243 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\nException in thread \"main\" java.lang.NullPointerException: Cannot invoke \"String.length()\" because \"<local1>\" is null\n\tat Main.size(Main.java:5)\n\tat Main.main(Main.java:8)\n",
+  "kind": "NullPointerException",
+  "file": "Main.java",
+  "line": 5,
+  "real": true
+ },
+ "java/cause": {
+  "text": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33243 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\nException in thread \"main\" java.lang.RuntimeException: bad config\n\tat Main.run(Main.java:6)\n\tat Main.main(Main.java:8)\nCaused by: java.lang.NumberFormatException: For input string: \"x\"\n\tat java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:662)\n\tat java.base/java.lang.Integer.parseInt(Integer.java:778)\n\tat Main.num(Main.java:3)\n\tat Main.run(Main.java:6)\n\tat Main.main(Main.java:8)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\n\tat jdk.compiler/com.sun.tools.javac.launcher.Main.execute(Main.java:484)\n\tat jdk.compiler/com.sun.tools.javac.launcher.Main.run(Main.java:208)\n\tat jdk.compiler/com.sun.tools.javac.launcher.Main.main(Main.java:135)\n",
+  "kind": "NumberFormatException",
+  "file": "Main.java",
+  "line": 3,
+  "real": true
+ },
+ "java/index": {
+  "text": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33243 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\nException in thread \"main\" java.lang.ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2\n\tat Main.last(Main.java:3)\n\tat Main.main(Main.java:5)\n",
+  "kind": "ArrayIndexOutOfBoundsException",
+  "file": "Main.java",
+  "line": 3,
+  "real": true
+ },
+ "java/build": {
+  "text": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33243 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=\nPicked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock\nMain.java:3: error: cannot find symbol\n    missing();\n    ^\n  symbol:   method missing()\n  location: class Main\n1 error\n",
+  "kind": "CompileError",
+  "file": "Main.java",
+  "line": 3,
+  "real": true
+ },
+ "csharp/null": {
+  "text": "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object.\n   at Shop.Cart.Total(Order o) in /src/Shop/Cart.cs:line 12\n   at Shop.Program.Main(String[] args) in /src/Shop/Program.cs:line 7\n",
+  "kind": "NullReferenceException",
+  "file": "Cart.cs",
+  "line": 12,
+  "real": false
+ },
+ "csharp/inner": {
+  "text": "Unhandled exception. System.InvalidOperationException: Cannot load\n ---> System.FormatException: The input string 'x' was not in a correct format.\n   at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)\n   at Shop.Config.Port() in /src/Shop/Config.cs:line 9\n   --- End of inner exception stack trace ---\n   at Shop.Config.Load() in /src/Shop/Config.cs:line 14\n",
+  "kind": "FormatException",
+  "file": "Config.cs",
+  "line": 9,
+  "real": false
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "n": 36,
+ "ok": 36,
+ "rows": [
+  {
+   "case": "python/none",
+   "ok": true
+  },
+  {
+   "case": "python/key",
+   "ok": true
+  },
+  {
+   "case": "python/chain",
+   "ok": true
+  },
+  {
+   "case": "python/syntax",
+   "ok": true
+  },
+  {
+   "case": "python/import",
+   "ok": true
+  },
+  {
+   "case": "python/pytest",
+   "ok": true
+  },
+  {
+   "case": "python/logging",
+   "ok": true
+  },
+  {
+   "case": "python/custom",
+   "ok": true
+  },
+  {
+   "case": "javascript/undefined",
+   "ok": true
+  },
+  {
+   "case": "javascript/async",
+   "ok": true
+  },
+  {
+   "case": "javascript/syntax",
+   "ok": true
+  },
+  {
+   "case": "javascript/module",
+   "ok": true
+  },
+  {
+   "case": "javascript/caught",
+   "ok": true
+  },
+  {
+   "case": "javascript/custom",
+   "ok": true
+  },
+  {
+   "case": "typescript/undefined",
+   "ok": true
+  },
+  {
+   "case": "typescript/range",
+   "ok": true
+  },
+  {
+   "case": "php/null",
+   "ok": true
+  },
+  {
+   "case": "php/arguments",
+   "ok": true
+  },
+  {
+   "case": "php/parse",
+   "ok": true
+  },
+  {
+   "case": "php/warning",
+   "ok": true
+  },
+  {
+   "case": "php/type",
+   "ok": true
+  },
+  {
+   "case": "php/wrapped",
+   "ok": true
+  },
+  {
+   "case": "ruby/nil",
+   "ok": true
+  },
+  {
+   "case": "ruby/arguments",
+   "ok": true
+  },
+  {
+   "case": "ruby/raise",
+   "ok": true
+  },
+  {
+   "case": "ruby/name",
+   "ok": true
+  },
+  {
+   "case": "go/nil",
+   "ok": true
+  },
+  {
+   "case": "go/index",
+   "ok": true
+  },
+  {
+   "case": "go/build",
+   "ok": true
+  },
+  {
+   "case": "go/custom",
+   "ok": true
+  },
+  {
+   "case": "java/null",
+   "ok": true
+  },
+  {
+   "case": "java/cause",
+   "ok": true
+  },
+  {
+   "case": "java/index",
+   "ok": true
+  },
+  {
+   "case": "java/build",
+   "ok": true
+  },
+  {
+   "case": "csharp/null",
+   "ok": true
+  },
+  {
+   "case": "csharp/inner",
+   "ok": true
+  }
+ ]
+}
