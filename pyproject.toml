@@ -7,7 +7,7 @@ name = "brokewhy"
 version = "0.3.1"
 description = "Find the broken file, and the commit behind the error."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Carl Justin Lumanglas" }]
 license = "MIT"
 dependencies = []

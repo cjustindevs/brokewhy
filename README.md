@@ -20,7 +20,7 @@ An error message tells you where your program stopped. It does not tell you what
 
 ## Install
 
-**With Python 3.9 or newer**
+**With Python 3.10 or newer**
 
 ```
 pip install git+https://github.com/cjustindevs/brokewhy
