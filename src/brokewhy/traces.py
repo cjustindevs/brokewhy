@@ -187,7 +187,7 @@ def _php(L: List[str], i: int) -> Got:
         while j < len(L) and not L[j].startswith("Stack trace:") and j < i + 12 and not re.search(r" in /?\S+:\d+$", text):
             text += "\n" + L[j]
             j += 1
-        m = re.search(r"Uncaught ([\w\\]+)(?:: (.*?))? in (/?[^\s:][^:]*?):(\d+)$", text, re.S)
+        m = re.search(r"Uncaught ([\w\\]+)(?:: (.*))? in ((?:[A-Za-z]:)?[^\s:][^:]*?):(\d+)$", text, re.S)
         if not m:
             return None
         frames = [Frame(m.group(3), int(m.group(4)))]

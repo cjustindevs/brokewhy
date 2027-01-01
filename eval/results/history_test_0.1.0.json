@@ -1,0 +1,530 @@
+{
+ "set": "TEST",
+ "n": 29,
+ "read": 29,
+ "top1": 17,
+ "top3": 24,
+ "blame": 4,
+ "last": 1,
+ "newest": 0,
+ "strong": 16,
+ "strong_right": 12,
+ "rows": [
+  {
+   "case": "null check removed",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.php:5",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.php"
+   ]
+  },
+  {
+   "case": "controller method renamed",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.php:5",
+   "pick": 1,
+   "why": [
+    "removed or renamed export"
+   ]
+  },
+  {
+   "case": "array key renamed",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.php:6",
+   "pick": 1,
+   "why": [
+    "removed or renamed total"
+   ]
+  },
+  {
+   "case": "extra argument",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.php:4",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.php"
+   ]
+  },
+  {
+   "case": "missing include",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.php:4",
+   "pick": 0,
+   "why": [
+    "wrote the line that failed",
+    "is the latest change to format.php"
+   ]
+  },
+  {
+   "case": "default removed then reformatted",
+   "lang": "php",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": true,
+   "last": false,
+   "newest": false,
+   "file": "main.php:4",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.php"
+   ]
+  },
+  {
+   "case": "nil guard removed",
+   "lang": "rb",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.rb:4",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.rb"
+   ]
+  },
+  {
+   "case": "method removed in cleanup",
+   "lang": "rb",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.rb:4",
+   "pick": 1,
+   "why": [
+    "removed or renamed to_pesos"
+   ]
+  },
+  {
+   "case": "helper returns nil",
+   "lang": "rb",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.rb:4",
+   "pick": 1,
+   "why": [
+    "changed what rate() in rates.rb returns",
+    "is the latest change to rates.rb"
+   ]
+  },
+  {
+   "case": "wrong constant",
+   "lang": "rb",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": true,
+   "last": false,
+   "newest": false,
+   "file": "main.rb:3",
+   "pick": 1,
+   "why": [
+    "wrote the line that failed",
+    "added Settings"
+   ]
+  },
+  {
+   "case": "fewer arguments",
+   "lang": "rb",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": true,
+   "last": true,
+   "newest": false,
+   "file": "tax.rb:1",
+   "pick": 1,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to tax.rb"
+   ]
+  },
+  {
+   "case": "nil pointer from finder",
+   "lang": "go",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": false,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.go:7",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.go"
+   ]
+  },
+  {
+   "case": "length check removed",
+   "lang": "go",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.go:6",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.go"
+   ]
+  },
+  {
+   "case": "function renamed",
+   "lang": "go",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.go:6",
+   "pick": 1,
+   "why": [
+    "removed or renamed area"
+   ]
+  },
+  {
+   "case": "map not created",
+   "lang": "go",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.go:8",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.go"
+   ]
+  },
+  {
+   "case": "null from map",
+   "lang": "java",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": false,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "Main.java:4",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to Main.java"
+   ]
+  },
+  {
+   "case": "null check removed",
+   "lang": "java",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "Main.java:5",
+   "pick": 2,
+   "why": [
+    "wrote the line that failed",
+    "is the latest change to Main.java"
+   ]
+  },
+  {
+   "case": "method renamed",
+   "lang": "java",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "Main.java:3",
+   "pick": 1,
+   "why": [
+    "removed or renamed area"
+   ]
+  },
+  {
+   "case": "bad index written",
+   "lang": "java",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": true,
+   "last": false,
+   "newest": false,
+   "file": "Main.java:3",
+   "pick": 1,
+   "why": [
+    "edited the line that failed",
+    "is a recent change to Main.java"
+   ]
+  },
+  {
+   "case": "optional field removed",
+   "lang": "ts",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.ts:4",
+   "pick": 1,
+   "why": [
+    "changed what find() in store.ts returns",
+    "is the latest change to store.ts"
+   ]
+  },
+  {
+   "case": "guard removed",
+   "lang": "ts",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.ts:3",
+   "pick": 2,
+   "why": [
+    "wrote the line that failed",
+    "is the latest change to main.ts"
+   ]
+  },
+  {
+   "case": "event renamed",
+   "lang": "ts",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.ts:3",
+   "pick": 1,
+   "why": [
+    "removed or renamed emit"
+   ]
+  },
+  {
+   "case": "number became text",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:4",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.js"
+   ]
+  },
+  {
+   "case": "await removed",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": true,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:6",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.js"
+   ]
+  },
+  {
+   "case": "data file changed",
+   "lang": "js",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": false,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.js:3",
+   "pick": 2,
+   "why": [
+    "edited the line that failed",
+    "is the latest change to main.js"
+   ]
+  },
+  {
+   "case": "circular call",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:2",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.py"
+   ]
+  },
+  {
+   "case": "type changed in settings",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": false,
+   "strong": false,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:5",
+   "pick": 2,
+   "why": [
+    "changed main.py:5",
+    "is the latest change to main.py"
+   ]
+  },
+  {
+   "case": "decorator loses result",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": false,
+   "top3": false,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:9",
+   "pick": 2,
+   "why": [
+    "changed load() in main.py",
+    "is the latest change to main.py"
+   ]
+  },
+  {
+   "case": "merge of two lists",
+   "lang": "py",
+   "truth": 1,
+   "read": true,
+   "top1": true,
+   "top3": true,
+   "strong": true,
+   "blame": false,
+   "last": false,
+   "newest": false,
+   "file": "main.py:2",
+   "pick": 1,
+   "why": [
+    "removed a check that was there before",
+    "is a recent change to main.py"
+   ]
+  }
+ ]
+}

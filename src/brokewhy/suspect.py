@@ -25,6 +25,10 @@ COMMON = set("""if else elif for foreach while return def function func fn class
     of to the a an on no such at with type object value call member line file name must be given expected got cannot read
     property properties reading has attribute undefined method for instance variable constant array key index out bounds
     length get NoneType NullPointerException Object String Integer""".split())
+ENGLISH = {"of", "to", "a", "an", "on", "no", "at", "such", "with", "by", "for", "the", "method", "value", "object", "name", "file",
+           "line", "key", "index", "length", "property", "call", "member", "array", "constant", "variable", "instance", "given", "expected"}
+KEYWORD = COMMON - ENGLISH            # words that are never the name of a variable or a function
+SET = r"(?<![\w$.]){}\s*(?:,\s*\w+\s*)*(?::\s*[\w<>\[\]]+\s*)?:?=(?!=)|(?:var|let|const)\s+{}\b"
 GUARD = re.compile(r"(?<![\w$])(if|unless|isset|empty|is_null|try|catch|except|rescue|guard|require_once|assert|optional|"
                    r"Optional|default|fallback|getOrDefault|orElse|findOrFail|firstOrFail|firstOrCreate|dig|presence)(?![\w$])"
                    r"|\?\?|\?->|\?\.|&\.|\|\||!==? ?(?:null|undefined|nil)|!= ?nil|is not None|\bor\b|\.get\(|\.fetch\(")
@@ -168,6 +172,7 @@ def places_of(ev: Event, repo: Repo, names: List[str]) -> Tuple[List[Place], Lis
     shown: List[str] = []
     calls: List[str] = []
     tested: List[str] = []
+    constants: List[str] = []
     k = 0
     live = ev.time is None and repo.rev == "HEAD"        # the error comes from the files on disk
     seen = set()
@@ -204,11 +209,14 @@ def places_of(ev: Event, repo: Repo, names: List[str]) -> Tuple[List[Place], Lis
             tested += [c for t in now[x:y] for c in CALL.findall(t) if c not in COMMON and c not in tested]
         elif k < 2:
             crash = text[line - 1]
-            ids = {w for w in WORD.findall(crash) if w not in COMMON}
+            ids = {w for w in WORD.findall(crash) if w not in KEYWORD}
             src = [crash] + [t for t in text[a - 1:line - 1] if (m := re.match(r"^\s*(?:const |let |var |\w+ )?\$?([\w$]+)(?:\s*,\s*\w+)*\s*:?=(?!=)", t))
                              and m.group(1) in ids]
             for s in src:
-                calls += [c for c in CALL.findall(s) if c not in COMMON and c not in calls]
+                calls += [c for c in CALL.findall(s) if c not in KEYWORD and c not in calls]
+                constants += [c for c in re.findall(r"\b[A-Z][A-Z0-9_]{2,}\b", s) if c not in constants]
+            owner = [o for n in names for o in re.findall(rf"([A-Za-z_]\w*)\)?\s*(?:\??\.|->|&\.)\s*{re.escape(n)}\b", crash)]
+            names += [o for o in owner if o not in names and o not in KEYWORD and len(o) > 1][:2]   # in a.b.c, b was empty
         k += 1
         if k == 5:
             break
@@ -225,10 +233,25 @@ def places_of(ev: Event, repo: Repo, names: List[str]) -> Tuple[List[Place], Lis
                         seen.add((file, a))
                         w = (0.85 if null or c in names else 0.55) * share / len(defs)
                         new.append(Place(file, a, b, 0, w, f"{c}() in {file}"))
+                        up, body = a - 2, repo.text(file)
+                        while up >= 0 and re.match(r"^\s*@\w", body[up]):      # a decorator can change the result
+                            wraps.append(re.match(r"^\s*@([\w.]+)", body[up]).group(1).split(".")[-1])
+                            up -= 1
         places.extend(new)
         return new
 
+    wraps: List[str] = []
     follow(list(dict.fromkeys(names + calls))[:8], 1.0)
+    follow([w for w in dict.fromkeys(wraps)][:3], 0.9)
+    for c in constants[:3]:
+        try:
+            hits = git(repo.root, "grep", "-nIE", rf"^[[:space:]]*((export|const|let|var|final|static|public|private)[[:space:]]+)*([A-Za-z]+[[:space:]]+)?{c}[[:space:]]*(:[^=]*)?=", repo.rev, "--").splitlines()
+        except RuntimeError:
+            continue
+        for h in hits[:2]:
+            m = re.match(rf"^{re.escape(repo.rev)}:(.+?):(\d+):", h)
+            if m and not SKIP.search(m.group(1)) and not TEST.search(m.group(1)):
+                places.append(Place(m.group(1), int(m.group(2)), int(m.group(2)), 0, 0.8, f"{c} in {m.group(1)}"))
     if tested:
         for p in follow(tested[:10], 1.0)[:6]:            # and one step further
             body = "\n".join(repo.text(p.file)[p.start:p.end])
@@ -315,7 +338,7 @@ def rank(ev: Event, repo: Repo, limit: int = 25) -> Verdict:
             if crash and any(_flat([x]) == _flat([crash]) for x in plus) and \
                     not any(_flat([x]) == _flat([crash]) for x in minus):
                 twin = max((_same(crash, x) for x in minus), default=0.0)
-                fresh = {w for w in WORD.findall(crash) if w not in COMMON and w not in before}
+                fresh = {w for w in WORD.findall(crash) if w not in KEYWORD and w not in before}
                 if born:
                     pts, why = 1.0, "wrote the line that failed"
                 elif twin < 0.5 or fresh & set(names):
@@ -328,7 +351,7 @@ def rank(ev: Event, repo: Repo, limit: int = 25) -> Verdict:
                 gone = [x for x in minus if GUARD.search(x) and not any(_flat([x]) == _flat([y]) for y in plus)]
                 kept = [x for x in plus if GUARD.search(x)]
                 if gone and len(kept) < len(gone):
-                    near = not crash or any({w for w in WORD.findall(x) if w not in COMMON} & (set(WORD.findall(crash)) | set(names)) for x in gone)
+                    near = not crash or any({w for w in WORD.findall(x) if w not in KEYWORD} & (set(WORD.findall(crash)) | set(names)) for x in gone)
                     pts += 3.0 if near else 1.0
                     why = "removed a check that was there before"
                 if p.line == 0:
@@ -338,6 +361,12 @@ def rank(ev: Event, repo: Repo, limit: int = 25) -> Verdict:
                                  or EMPTY.search("\n".join(plus)) or _count(minus).get("return", 0) and delta):
                         pts += 1.5
                         why = f"changed what {p.label} returns" if not why.startswith("removed") else why
+                mine = {w for w in WORD.findall(crash) if w not in KEYWORD}
+                moved = [x for x in minus + plus if _flat([x]) != _flat([crash])]
+                sets = [w for w in mine if any(re.search(SET.replace("{}", re.escape(w)), x) for x in moved)]
+                if sets and not gone:
+                    pts += 1.8
+                    why = f"changed how {sorted(sets, key=len)[-1]} is set"
                 hit = [n for n in names if n in delta]
                 if hit:
                     pts += 1.2
