@@ -1,4 +1,9 @@
-<h1 align="center">brokewhy</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-mascot-dark.svg">
+    <img src="docs/brand/logo-mascot-light.svg" alt="brokewhy" width="440">
+  </picture>
+</h1>
 
 <p align="center"><b>Find the broken file, and the commit behind the error.</b></p>
 

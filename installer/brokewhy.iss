@@ -10,6 +10,8 @@ ChangesEnvironment=yes
 OutputDir=..\dist
 OutputBaseFilename=brokewhy-setup
 UninstallDisplayName=brokewhy
+UninstallDisplayIcon={app}\brokewhy.exe
+SetupIconFile=brokewhy.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -23,8 +25,10 @@ Name: "menu"; Description: "Add ""Scan with brokewhy"" when I right-click a fold
 [Registry]
 Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; ValueData: "{olddata};{app}"; Check: NeedsPath('{app}')
 Root: HKCU; Subkey: "Software\Classes\Directory\shell\brokewhy"; ValueType: string; ValueData: "Scan with brokewhy"; Flags: uninsdeletekey; Tasks: menu
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\brokewhy"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\brokewhy.exe"; Tasks: menu
 Root: HKCU; Subkey: "Software\Classes\Directory\shell\brokewhy\command"; ValueType: string; ValueData: """{app}\brokewhy.exe"" ""%1"""; Tasks: menu
 Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\brokewhy"; ValueType: string; ValueData: "Scan with brokewhy"; Flags: uninsdeletekey; Tasks: menu
+Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\brokewhy"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\brokewhy.exe"; Tasks: menu
 Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\brokewhy\command"; ValueType: string; ValueData: """{app}\brokewhy.exe"" ""%V"""; Tasks: menu
 
 [Code]
