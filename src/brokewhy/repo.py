@@ -24,7 +24,7 @@ class Commit:
     body: str = ""
 
 
-SEP = "\x1e"
+SEP = "\x1e<brokewhy>\x1e"      # must not appear in any file of the project
 FMT = f"--format={SEP}%H%x1f%ct%x1f%cs%x1f%s%x1f%b%x1f"
 
 

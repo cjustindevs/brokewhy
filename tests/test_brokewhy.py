@@ -157,3 +157,9 @@ def test_plain_words():
     assert "null" in explain(Event("php", "Error", "Call to a member function name() on null"))[0]
     assert explain(Event("python", "Strange", "???")) == ("", "")
     assert shape("User 12 a@b.co") == shape("User 99 z@y.co")
+
+
+def test_separator_characters_inside_files_do_no_harm(proj):
+    proj.write("a.py", "S = '\x1e\x1f'\ndef f(u):\n    return u.name  # \x1e\x1f\n"); proj.commit("one")
+    p = cli.analyze(parse(py_trace("a.py", 3, "f", "AttributeError: 'NoneType' object has no attribute 'name'")), proj.root)[0]
+    assert p.verdict.suspects

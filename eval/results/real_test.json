@@ -1,0 +1,774 @@
+{
+ "all": {
+  "top1": 2,
+  "top3": 5,
+  "top5": 6,
+  "blame": 0,
+  "blame_new": 0,
+  "last": 0,
+  "newest": 0,
+  "strong": 0,
+  "n": 16,
+  "strong_right": 0
+ },
+ "crash": {
+  "top1": 0,
+  "top3": 2,
+  "top5": 3,
+  "blame": 0,
+  "blame_new": 0,
+  "last": 0,
+  "newest": 0,
+  "strong": 0,
+  "n": 3,
+  "strong_right": 0
+ },
+ "test_only": {
+  "top1": 2,
+  "top3": 3,
+  "top5": 3,
+  "blame": 0,
+  "blame_new": 0,
+  "last": 0,
+  "newest": 0,
+  "strong": 0,
+  "n": 13,
+  "strong_right": 0
+ },
+ "rows": [
+  {
+   "project": "astroid",
+   "origin": "0f9dfa6ba8",
+   "subject": "Fix AssertionError when inferring a property consisting of a partial function. (#2458)",
+   "behind": 53,
+   "kind": "AssertionError",
+   "secs": 2.58,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_inference.py:4434",
+   "message": "assert not True",
+   "picks": [
+    [
+     "e5f7488f93",
+     0.92,
+     "Finish typing of ``astroid.builder.py`` (#1807)",
+     [
+      "changed extract_node() in astroid/builder.py"
+     ]
+    ],
+    [
+     "cf8763a2b8",
+     0.73,
+     "Use the inference cache when no context is provided (#2257)",
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "d616f2b08b",
+     0.71,
+     "Update typing for Python 3.7 (1) (#1555)",
+     [
+      "changed extract_node() in astroid/builder.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "click",
+   "origin": "19fd4d6e18",
+   "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+   "behind": 80,
+   "kind": "AssertionError",
+   "secs": 0.29,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_shell_completion.py:372",
+   "message": "assert 'plain\\na\\n_\\nplain\\nb\\nbee\\n' == 'plain,a\\nplain,b\\tbee\\n'",
+   "picks": [
+    [
+     "a3321c9ca1",
+     0.06,
+     "Implement Unix line endings for shell completion output to e",
+     [
+      "added tests/test_shell_completion.py:372"
+     ]
+    ],
+    [
+     "7029307f9c",
+     0.04,
+     "tests for new shell completion system",
+     [
+      "wrote the line that failed"
+     ]
+    ],
+    [
+     "7e4a27fc27",
+     0.04,
+     "swap order of instruction string",
+     [
+      "changed tests/test_shell_completion.py:372"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "click",
+   "origin": "80efdf6c10",
+   "subject": "Raise an exception on end of input in CliRunner",
+   "behind": 8,
+   "kind": "AssertionError",
+   "secs": 1.45,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_chain.py:166",
+   "message": "assert not SystemExit(1)",
+   "picks": [
+    [
+     "ec258fef82",
+     1.78,
+     "use modern typing features",
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "238ee070af",
+     1.21,
+     "remove mentions of deprecated base classes",
+     [
+      "changed process_pipeline() in docs/commands.rst",
+      "changed make_uppercase() in docs/commands.rst"
+     ]
+    ],
+    [
+     "471c20a595",
+     1.17,
+     "update dev dependencies",
+     [
+      "changed result_callback() in src/click/core.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "click",
+   "origin": "61abbef7ce",
+   "subject": "Skip progressbar rendering when `is_hidden` is True",
+   "behind": 826,
+   "kind": "AssertionError",
+   "secs": 0.7,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_termui.py:88",
+   "message": "assert '' == 'working\\n'",
+   "picks": [
+    [
+     "c4659126f7",
+     0.68,
+     "add command_class and group_class to Group",
+     [
+      "changed command() in src/click/core.py"
+     ]
+    ],
+    [
+     "7bc26d2e7c",
+     0.59,
+     "Harmonize inline documentation text w/ param text",
+     [
+      "changed command() in src/click/decorators.py"
+     ]
+    ],
+    [
+     "00883dd3d0",
+     0.56,
+     "remove py2 parts of _compat module",
+     [
+      "changed _make_command() in src/click/decorators.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "mako",
+   "origin": "f37777c14a",
+   "subject": "Support passing custom filters with the same name as built-in flags",
+   "behind": 3,
+   "kind": "AssertionError",
+   "secs": 0.66,
+   "crash": true,
+   "top1": false,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "mako/testing/assertions.py:8",
+   "message": "{'__DEFAULT_ESCAPE_x', 'context'} != {'context', 'x'}",
+   "picks": [
+    [
+     "8c4ce94b7d",
+     0.59,
+     "Fix exception causes in lookup.py",
+     [
+      "wrote the line that failed"
+     ]
+    ],
+    [
+     "7e52b60b7d",
+     0.39,
+     "Refactor test.util into mako.testing",
+     [
+      "is a recent change to mako/testing/assertions.py",
+      "added mako/testing/assertions.py:8"
+     ]
+    ],
+    [
+     "f37777c14a",
+     0.35,
+     "Support passing custom filters with the same name as built-i",
+     [
+      "wrote the line that failed"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "markdown",
+   "origin": "f9253495f5",
+   "subject": "More HTML fixes",
+   "behind": 1,
+   "kind": "AssertionError",
+   "secs": 1.48,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "markdown/test_tools.py:77",
+   "message": "'<tab[14 chars]so]>-->\\n<td>foo</td>\\n</table>' != '<tab[14 chars]so]>-->\\n<td>foo</td>\\n<!--<!endif",
+   "picks": [
+    [
+     "07cbf0a053",
+     0.94,
+     "Add API docs to documentation",
+     [
+      "changed convert() in markdown/core.py",
+      "changed parseDocument() in markdown/blockparser.py"
+     ]
+    ],
+    [
+     "07b8b2c90a",
+     0.62,
+     "Use pyspelling to check spelling.",
+     [
+      "changed convert() in markdown/core.py"
+     ]
+    ],
+    [
+     "99425b47bc",
+     0.52,
+     "Improve type annotations (add more and fix wrong ones)",
+     [
+      "changed parseDocument() in markdown/blockparser.py",
+      "is the latest change to markdown/blockparser.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "peewee",
+   "origin": "4654fe84a2",
+   "subject": "Additional cleanups of some dead code.",
+   "behind": 2,
+   "kind": "AssertionError",
+   "secs": 0.4,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/fields.py:526",
+   "message": "unexpectedly identical: ['%Y-%m-%d %H:%M:%S.%f', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M:%S.%f%z', '%Y-",
+   "picks": [
+    [
+     "eb77d18db6",
+     0.21,
+     "Clean up unused helpers.",
+     [
+      "wrote the line that failed"
+     ]
+    ],
+    [
+     "17cc2f54a6",
+     0.18,
+     "Reorganize classes within modules (fields and models).",
+     [
+      "changed tests/fields.py:523"
+     ]
+    ],
+    [
+     "3d983bc57c",
+     0.0,
+     "More tests for database and fields.",
+     [
+      "added tests/fields.py:523"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "pint",
+   "origin": "86f37c022b",
+   "subject": "2256 as ratio (#2268)",
+   "behind": 12,
+   "kind": "AssertionError",
+   "secs": 1.38,
+   "crash": false,
+   "top1": false,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "pint/testsuite/test_formatting.py:67",
+   "message": "assert '1 m' == '1 <formatted unit>'",
+   "picks": [
+    [
+     "bdf7d7bb10",
+     2.15,
+     "refactor: run 'pyupgrade --py310-plus **/*.py'",
+     [
+      "removed a check that was there before",
+      "is a recent change to pint/registry_helpers.py"
+     ]
+    ],
+    [
+     "86f37c022b",
+     2.1,
+     "2256 as ratio (#2268)",
+     [
+      "changed register_unit_format() in pint/delegates/formatter/_to_register.py",
+      "is the latest change to pint/delegates/formatter/_to_register.py"
+     ]
+    ],
+    [
+     "5d533d6a84",
+     0.83,
+     "Improve wraps performances (#1866)",
+     [
+      "changed raises() in pint/registry_helpers.py",
+      "changed wraps() in pint/registry_helpers.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "pluggy",
+   "origin": "c1c39fee94",
+   "subject": "Discover hooks via inspect.getattr_static instead of getattr",
+   "behind": 2,
+   "kind": "AssertionError",
+   "secs": 0.54,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "testing/test_pluginmanager.py:226",
+   "message": "assert [[<test_plugi...fa0769b9400>]] == [[1]]",
+   "picks": [
+    [
+     "c1c39fee94",
+     2.4,
+     "Discover hooks via inspect.getattr_static instead of getattr",
+     [
+      "changed register() in src/pluggy/_manager.py",
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "dd20a85e38",
+     1.59,
+     "Warn from varnames for hookspec methods missing self",
+     [
+      "removed a check that was there before",
+      "is a recent change to testing/benchmark.py"
+     ]
+    ],
+    [
+     "0673c99034",
+     1.36,
+     "Use `from __future__ import annotations`",
+     [
+      "removed a check that was there before"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "python-prompt-toolkit",
+   "origin": "7776bf9b73",
+   "subject": "Fix memoryleak in filters.",
+   "behind": 13,
+   "kind": "AssertionError",
+   "secs": 0.17,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_filter.py:76",
+   "message": "assert Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)&Cond",
+   "picks": [
+    [
+     "7bed17255e",
+     0.15,
+     "Don't pass 'Application' around anymore. Store it in a globa",
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "26a6274f3f",
+     0.02,
+     "prompt_toolkit 2.0 refactoring: rewrite of the architecture ",
+     [
+      "changed tests/test_filter.py:62"
+     ]
+    ],
+    [
+     "310b3f7454",
+     0.01,
+     "Reorganize tests to be collected by py.test",
+     [
+      "added tests/test_filter.py:62"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "python-prompt-toolkit",
+   "origin": "81c3015742",
+   "subject": "Implemented a generic FuzzyCompleter that wraps around any other Completer.",
+   "behind": 7,
+   "kind": "AssertionError",
+   "secs": 1.77,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_completion.py:270",
+   "message": "assert [] == ['abc', 'def', 'aaa']",
+   "picks": [
+    [
+     "3d944a46ee",
+     3.37,
+     "Removed prompt_toolkit/reactive.py. This is no longer needed",
+     [
+      "removed or renamed abc"
+     ]
+    ],
+    [
+     "96188752c2",
+     1.18,
+     "Cleanup of unit tests.",
+     [
+      "removed or renamed aaa"
+     ]
+    ],
+    [
+     "15a716e207",
+     0.96,
+     "Refactoring of the event loop input handling + support for m",
+     [
+      "removed or renamed abc"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "rich",
+   "origin": "1586c3e628",
+   "subject": "Use `reversed` instead of `[::-1]` to reverse in chop_cells",
+   "behind": 940,
+   "kind": "AssertionError",
+   "secs": 8.39,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_cells.py:49",
+   "message": "assert ['kji', 'hgf', 'edc', 'ba'] == ['abc', 'def', 'ghi', 'jk']",
+   "picks": [
+    [
+     "7dc5f95f68",
+     3.12,
+     "Remove unused `Sized` import",
+     [
+      "removed or renamed abc"
+     ]
+    ],
+    [
+     "0dc3985ea8",
+     1.05,
+     "Fix wrapping issue",
+     [
+      "changed chop_cells() in rich/cells.py"
+     ]
+    ],
+    [
+     "e4c9fc22d7",
+     0.93,
+     "test reset height",
+     [
+      "removed or renamed abc"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "tornado",
+   "origin": "9b52526e0a",
+   "subject": "iostream: Report errors to a pending read_until_close",
+   "behind": 6,
+   "kind": "StreamClosedError",
+   "secs": 3.19,
+   "crash": true,
+   "top1": false,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tornado/gen.py:767",
+   "message": "Stream is closed",
+   "picks": [
+    [
+     "b55dd46749",
+     2.55,
+     "*: Update type annotations to use python 3.10 features",
+     [
+      "removed a check that was there before",
+      "changed read_until_close() in tornado/iostream.py"
+     ]
+    ],
+    [
+     "3251ead307",
+     0.94,
+     "*: Rewrite imports with isort",
+     [
+      "is the latest change to tornado/gen.py",
+      "is a recent change to tornado/iostream.py"
+     ]
+    ],
+    [
+     "9b52526e0a",
+     0.55,
+     "iostream: Report errors to a pending read_until_close",
+     [
+      "is the latest change to tornado/iostream.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "voluptuous",
+   "origin": "41bc53df12",
+   "subject": "Allow error reporting on keys (#479)",
+   "behind": 24,
+   "kind": "MultipleInvalid",
+   "secs": 0.18,
+   "crash": true,
+   "top1": false,
+   "top3": false,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "voluptuous/schema_builder.py:458",
+   "message": "voluptuous.error.MultipleInvalid: Key starts with . @ data['.remove']",
+   "picks": [
+    [
+     "c5189d2b6f",
+     1.26,
+     "Add linters configuration, reformat whole code (#503)",
+     [
+      "changed voluptuous/schema_builder.py:458",
+      "changed voluptuous/schema_builder.py:625"
+     ]
+    ],
+    [
+     "dec0fcb641",
+     1.24,
+     "refactor(tests): fix few tests, use pytest.raises, extend ra",
+     [
+      "edited the line that failed"
+     ]
+    ],
+    [
+     "b1b1090bd9",
+     0.99,
+     "Only calculate hash once for Marker objects (#513)",
+     [
+      "is the latest change to voluptuous/schema_builder.py"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "w3lib",
+   "origin": "cb7e28c1e9",
+   "subject": "Fix base URL extraction after script end tags",
+   "behind": 1,
+   "kind": "AssertionError",
+   "secs": 0.24,
+   "crash": false,
+   "top1": false,
+   "top3": false,
+   "top5": false,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_html.py:1474",
+   "message": "assert 'http://example.org/found' == 'https://example.org/'",
+   "picks": [
+    [
+     "df9d423327",
+     0.27,
+     "Keep a tag whole when the cut falls inside a quoted value",
+     [
+      "removed a check that was there before"
+     ]
+    ],
+    [
+     "4f321310f9",
+     0.16,
+     "Add a max_scan parameter to get_base_url() and get_meta_refr",
+     [
+      "wrote the line that failed"
+     ]
+    ],
+    [
+     "4d8be60d22",
+     0.05,
+     "Fix where a tag ends, in the scan and in the max_scan cut",
+     [
+      "added tests/test_html.py:1499"
+     ]
+    ]
+   ]
+  },
+  {
+   "project": "wcwidth",
+   "origin": "04d6d90ca4",
+   "subject": "Bugfixes for zero-width characters (#91)",
+   "behind": 55,
+   "kind": "AssertionError",
+   "secs": 0.34,
+   "crash": false,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": false,
+   "blame_new": false,
+   "last": false,
+   "newest": false,
+   "file": "tests/test_core.py:408",
+   "message": "assert 0 == 1",
+   "picks": [
+    [
+     "04d6d90ca4",
+     1.99,
+     "Bugfixes for zero-width characters (#91)",
+     [
+      "removed a check that was there before",
+      "is a recent change to wcwidth/wcwidth.py"
+     ]
+    ],
+    [
+     "69dc30cf6c",
+     0.62,
+     "Optimize wcwidth()",
+     [
+      "removed a check that was there before",
+      "changed _bisearch() in wcwidth/wcwidth.py"
+     ]
+    ],
+    [
+     "f4cd505fc2",
+     0.4,
+     "Improve coverage",
+     [
+      "changed _wcmatch_version() in wcwidth/wcwidth.py"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1492 @@
+{
+ "projects": {
+  "arrow": {
+   "stats": {
+    "tried": 2,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "astroid": {
+   "stats": {
+    "tried": 7,
+    "failing": 7,
+    "never": 6,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "astroid",
+     "fix": "3840ff6ee550873aac770c7804eaec01e90da54b",
+     "before": "5eae215faba239c6bc9eca2e08b3855411595fd4",
+     "origin": "0f9dfa6ba8e10fe46494797989711e853323f222",
+     "test": "tests/test_inference.py::InferenceTest::test_infer_property_setter",
+     "files": [
+      "tests/test_inference.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n___________________________________________________________ InferenceTest.test_infer_property_setter ___________________________________________________________\n\nself = <tests.test_inference.InferenceTest testMethod=test_infer_property_setter>\n\n    def test_infer_property_setter(self) -> None:\n        node = extract_node(\n            \"\"\"\n        class PropertyWithSetter:\n            @property\n            def host(self):\n                return self._host\n    \n            @host.setter\n            def host(self, value: str):\n                self._host = value\n    \n        PropertyWithSetter().host #@\n        \"\"\"\n        )\n>       assert not isinstance(next(node.infer()), Instance)\nE       assert not True\nE        +  where True = isinstance(<Instance of .PropertyWithSetter at 0x140637236029616>, Instance)\nE        +    where <Instance of .PropertyWithSetter at 0x140637236029616> = next(<generator object NodeNG.infer at 0x7fe8a9212680>)\nE        +      where <generator object NodeNG.infer at 0x7fe8a9212680> = infer()\nE        +        where infer = <Attribute.host l.11 at 0x7fe8a8266b50>.infer\n\ntests/test_inference.py:4434: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_inference.py::InferenceTest::test_infer_property_setter - assert not True\n1 failed in 0.82s\n",
+     "subject": "Fix AssertionError when inferring a property consisting of a partial function. (#2458)",
+     "behind": 53,
+     "dates": [
+      "2024-07-08",
+      "2024-09-19"
+     ]
+    }
+   ]
+  },
+  "attrs": {
+   "stats": {
+    "tried": 7,
+    "failing": 5,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "attrs",
+     "fix": "85d9c2cbc6d45b7ef2f853bc32f926c8a3e1b6fc",
+     "before": "49e38e515ebad429c53acb37b09f394bfb83dd48",
+     "origin": "9b98a730bf71cabae9bcedb8a3aac72289c23733",
+     "test": "tests/test_converters.py::TestOptional::test_string_annotations",
+     "files": [
+      "tests/test_converters.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_____________________________________________________________ TestOptional.test_string_annotations _____________________________________________________________\n\nself = <tests.test_converters.TestOptional object at 0x7f218862f9b0>\n\n    def test_string_annotations(self):\n        \"\"\"\n        String annotations of the wrapped converter are made optional, too.\n        \"\"\"\n    \n        def conv(x: \"str\") -> \"int\":\n            return int(x)\n    \n>       c = optional(conv)\n            ^^^^^^^^^^^^^^\n\ntests/test_converters.py:183: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nconverter = <function TestOptional.test_string_annotations.<locals>.conv at 0x7f2188642480>\n\n    def optional(converter):\n        \"\"\"\n        A converter that allows an attribute to be optional. An optional attribute\n        is one which can be set to `None`.\n    \n        Type annotations will be inferred from the wrapped converter, if it has\n        any.\n    \n        Args:\n            converter (typing.Callable):\n                the converter that is used for non-`None` values.\n    \n        .. versionadded:: 17.1.0\n        \"\"\"\n    \n        if isinstance(converter, Converter):\n    \n            def optional_converter(val, inst, field):\n                if val is None:\n                    return None\n                return converter(val, inst, field)\n    \n        else:\n    \n            def optional_converter(val):\n                if val is None:\n                    return None\n                return converter(val)\n    \n        xtr = _AnnotationExtractor(converter)\n    \n        t = xtr.get_first_param_type()\n        if t:\n>           optional_converter.__annotations__[\"val\"] = t | None\n                                                        ^^^^^^^^\nE           TypeError: unsupported operand type(s) for |: 'str' and 'NoneType'\n\nsrc/attr/converters.py:52: TypeError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_converters.py::TestOptional::test_string_annotations - TypeError: unsupported operand type(s) for |: 'str' and 'NoneType'\n1 failed in 0.06s\n",
+     "subject": "Drop Python 3.9 (#1603)",
+     "behind": 78,
+     "dates": [
+      "2026-08-02",
+      "2026-12-31"
+     ]
+    },
+    {
+     "project": "attrs",
+     "fix": "3b0378dd66d33ebddb52be85b8c4aac6a914b1a2",
+     "before": "19943b775d40c018e844f2cb1728442f58112a3b",
+     "origin": "e048efcb395443608d184a149c0adbca166cb833",
+     "test": "tests/test_hooks.py::TestTransformHook::test_hook_generator",
+     "files": [
+      "tests/test_hooks.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________________ TestTransformHook.test_hook_generator _____________________________________________________________\n\nself = <tests.test_hooks.TestTransformHook object at 0x7fa17c101a90>\n\n    def test_hook_generator(self):\n        \"\"\"\n        Ensure that `attrs.fields` are correctly recorded when field_transformer is a generator\n    \n        Regression test for #1417\n        \"\"\"\n    \n        def hook(cls, attribs):\n            yield from attribs\n    \n        @attr.s(auto_attribs=True, field_transformer=hook)\n        class Base:\n            x: int\n    \n>       assert [\"x\"] == [a.name for a in attr.fields(Base)]\nE       AssertionError: assert ['x'] == []\nE         \nE         Left contains one more item: 'x'\nE         Use -v to get more diff\n\ntests/test_hooks.py:234: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_hooks.py::TestTransformHook::test_hook_generator - AssertionError: assert ['x'] == []\n1 failed in 0.03s\n",
+     "subject": "Perform attr order checks after field transformer. (#1401)",
+     "behind": 11,
+     "dates": [
+      "2025-02-09",
+      "2025-03-13"
+     ]
+    },
+    {
+     "project": "attrs",
+     "fix": "f10d05086417b2e2c3f88ae61384ca4c282c0acc",
+     "before": "24a2c1e7a5b1b1b979a647de2ef36a35ff4c39a1",
+     "origin": "fe6eb3120013833d1927374eb5e826b72815a775",
+     "test": "tests/test_funcs.py::TestEvolve::test_regression_attrs_classes",
+     "files": [
+      "tests/test_funcs.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n___________________________________________________________ TestEvolve.test_regression_attrs_classes ___________________________________________________________\n\nself = <tests.test_funcs.TestEvolve object at 0x7f040265c250>\n\n    def test_regression_attrs_classes(self):\n        \"\"\"\n        evolve() can evolve fields that are instances of attrs classes.\n    \n        Regression test for #804\n        \"\"\"\n    \n        @attr.s\n        class Cls1(object):\n            param1 = attr.ib()\n    \n        @attr.s\n        class Cls2(object):\n            param2 = attr.ib()\n    \n        obj2a = Cls2(param2=\"a\")\n        obj2b = Cls2(param2=\"b\")\n    \n        obj1a = Cls1(param1=obj2a)\n    \n>       assert Cls1(param1=Cls2(param2=\"b\")) == attr.evolve(\n            obj1a, param1=obj2b\n        )\n\ntests/test_funcs.py:621: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ninst = Cls1(param1=Cls2(param2='a')), changes = {'param1': Cls2(param2='b')}\n\n    def evolve(inst, **changes):\n        \"\"\"\n        Create a new instance, based on *inst* with *changes* applied.\n    \n        :param inst: Instance of a class with ``attrs`` attributes.\n        :param changes: Keyword changes in the new copy.  Nested ``attrs`` classes\n           can be updated by passing (nested) dicts of values.\n    \n        :return: A copy of inst with *changes* incorporated.\n    \n        :raise TypeError: If *attr_name* couldn't be found in the class\n            ``__init__``.\n        :raise attr.exceptions.NotAnAttrsClassError: If *cls* is not an ``attrs``\n            class.\n    \n        ..  versionadded:: 17.1.0\n        \"\"\"\n        cls = inst.__class__\n        attrs = fields(cls)\n        for a in attrs:\n            if not a.init:\n                continue\n            attr_name = a.name  # To deal with private attributes.\n            init_name = attr_name if attr_name[0] != \"_\" else attr_name[1:]\n            value = getattr(inst, attr_name)\n            if init_name not in changes:\n                # Add original value to changes\n                changes[init_name] = value\n            elif has(value):\n                # Evolve nested attrs classes\n>               changes[init_name] = evolve(value, **changes[init_name])\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE               TypeError: attr._funcs.evolve() argument after ** must be a mapping, not Cls2\n\nsrc/attr/_funcs.py:347: TypeError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_funcs.py::TestEvolve::test_regression_attrs_classes - TypeError: attr._funcs.evolve() argument after ** must be a mapping, not Cls2\n1 failed in 0.10s\n",
+     "subject": "Recursively evolve nested attrs classes (#759)",
+     "behind": 48,
+     "dates": [
+      "2021-02-19",
+      "2021-05-06"
+     ]
+    }
+   ]
+  },
+  "autopep8": {
+   "stats": {
+    "tried": 2,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "babel": {
+   "stats": {
+    "tried": 2,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "bandit": {
+   "stats": {
+    "tried": 2,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "bidict": {
+   "stats": {
+    "tried": 7,
+    "failing": 6,
+    "never": 5,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "bidict",
+     "fix": "d9581e27860976df059c0eac07868f14439dc4b3",
+     "before": "7f56e47c8467467ebdcd37c15e430e2f995200d8",
+     "origin": "77ade420ab2274b11e75d68fd45ec789b6ca0bc6",
+     "test": "tests/test_bidict.py::test_views_set_ops_match_dict_views_when_backing_has_own_views[and_-keys-UserBiBackedBySortedDict]",
+     "files": [
+      "tests/bidict_test_fixtures.py",
+      "tests/test_bidict.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n______________________________ test_views_set_ops_match_dict_views_when_backing_has_own_views[and_-keys-UserBiBackedBySortedDict] ______________________________\n\nbi_t = <class 'bidict_test_fixtures.UserBiBackedBySortedDict'>, viewname = 'keys', set_op = <built-in function and_>\n\n    @pytest.mark.parametrize('bi_t', [UserBiBackedBySortedDict, UserOrderedBiBackedBySortedDict])\n    @pytest.mark.parametrize('viewname', ['keys', 'values', 'items'])\n    @pytest.mark.parametrize('set_op', SET_OPS)\n    def test_views_set_ops_match_dict_views_when_backing_has_own_views(\n        bi_t: BT[t.Any, t.Any], viewname: str, set_op: t.Any\n    ) -> None:\n        \"\"\"Set operations on a bidict's views must give what a dict's views give, down to the type of the result,\n        even when its backing mapping is a dict subclass with views of its own.\n    \n        SortedDict's are an example: their set operations return a SortedSet, which raises TypeError for\n        elements that cannot be ordered against each other, so the operand here includes such an element.\n        \"\"\"\n        bi = bi_t({1: 'one', 2: 'two'})\n        for b in (bi, bi.inverse):\n            d = dict(b)\n            # A dict's values() is not set-like, so compare with its inverse's keys().\n            expect = invdict(d).keys() if viewname == 'values' else getattr(d, viewname)()\n            # One element in common, and one that cannot be ordered against the others (a pair, for items()).\n            other = {next(iter(expect)), (None, None) if viewname == 'items' else None}\n            got, want = set_op(getattr(b, viewname)(), other), set_op(expect, other)\n>           assert (type(got), got) == (type(want), want)\nE           AssertionError: assert (<class 'sort...ortedSet([1])) == (<class 'set'>, {1})\nE             \nE             At index 0 diff: <class 'sortedcontainers.sortedset.SortedSet'> != <class 'set'>\nE             Use -v to get more diff\n\ntests/test_bidict.py:1188: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_bidict.py::test_views_set_ops_match_dict_views_when_backing_has_own_views[and_-keys-UserBiBackedBySortedDict] - AssertionError: assert (<cl...\n1 failed in 0.34s\n",
+     "subject": "Let a subclass regain reversibility from its own backing mappings",
+     "behind": 95,
+     "dates": [
+      "2026-08-18",
+      "2026-10-03"
+     ]
+    }
+   ]
+  },
+  "black": {
+   "stats": {
+    "tried": 15,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "bleach": {
+   "stats": {
+    "tried": 2,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "boltons": {
+   "stats": {
+    "tried": 8,
+    "failing": 7,
+    "never": 7,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "cattrs": {
+   "stats": {
+    "tried": 5,
+    "failing": 3,
+    "never": 3,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "chardet": {
+   "stats": {
+    "tried": 17,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "click": {
+   "stats": {
+    "tried": 6,
+    "failing": 6,
+    "never": 2,
+    "unclear": 0,
+    "same": 1
+   },
+   "cases": [
+    {
+     "project": "click",
+     "fix": "b7e5fd4cc7de70280eccd39f2bb956df617e5519",
+     "before": "5b1aba82745cbde04c75e0bab995e5ddf0804196",
+     "origin": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+     "test": "tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\\nplain,b\\tbee\\n]",
+     "files": [
+      "tests/test_shell_completion.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________ test_full_complete[fish-env4-plain,a\\nplain,b\\tbee\\n] _____________________________________________________\n\nrunner = <click.testing.CliRunner object at 0x7ff244eb4050>, shell = 'fish', env = {'COMP_WORDS': '', 'COMP_CWORD': '', '_CLI_COMPLETE': 'fish_complete'}\nexpect = 'plain,a\\nplain,b\\tbee\\n'\n\n    @pytest.mark.parametrize(\n        (\"shell\", \"env\", \"expect\"),\n        [\n            (\"bash\", {\"COMP_WORDS\": \"\", \"COMP_CWORD\": \"0\"}, \"plain,a\\nplain,b\\n\"),\n            (\"bash\", {\"COMP_WORDS\": \"a b\", \"COMP_CWORD\": \"1\"}, \"plain,b\\n\"),\n            (\"zsh\", {\"COMP_WORDS\": \"\", \"COMP_CWORD\": \"0\"}, \"plain\\na\\n_\\nplain\\nb\\nbee\\n\"),\n            (\"zsh\", {\"COMP_WORDS\": \"a b\", \"COMP_CWORD\": \"1\"}, \"plain\\nb\\nbee\\n\"),\n            (\"fish\", {\"COMP_WORDS\": \"\", \"COMP_CWORD\": \"\"}, \"plain,a\\nplain,b\\tbee\\n\"),\n            (\"fish\", {\"COMP_WORDS\": \"a b\", \"COMP_CWORD\": \"b\"}, \"plain,b\\tbee\\n\"),\n            (\"fish\", {\"COMP_WORDS\": 'a \"b', \"COMP_CWORD\": '\"b'}, \"plain,b\\tbee\\n\"),\n        ],\n    )\n    @pytest.mark.usefixtures(\"_patch_for_completion\")\n    def test_full_complete(runner, shell, env, expect):\n        cli = Group(\"cli\", commands=[Command(\"a\"), Command(\"b\", help=\"bee\")])\n        env[\"_CLI_COMPLETE\"] = f\"{shell}_complete\"\n        result = runner.invoke(cli, env=env)\n>       assert result.output == expect\nE       AssertionError: assert 'plain\\na\\n_\\nplain\\nb\\nbee\\n' == 'plain,a\\nplain,b\\tbee\\n'\nE         \nE         - plain,a\nE         ?      --\nE         + plain\nE         - plain,b\tbee\nE         + a\nE         + _...\nE         \nE         ...Full output truncated, use '-vv' to show\n\ntests/test_shell_completion.py:372: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_shell_completion.py::test_full_complete[fish-env4-plain,a\\nplain,b\\tbee\\n] - AssertionError: assert 'plain\\na\\n_\\nplain\\nb\\nbee\\n' == 'plai...\n1 failed in 0.06s\n",
+     "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+     "behind": 80,
+     "dates": [
+      "2026-04-30",
+      "2026-05-23"
+     ]
+    },
+    {
+     "project": "click",
+     "fix": "93c6966eb3a575c2b600434d1cc9f4b3aee505ac",
+     "before": "b63239d657aab7c4e04667a62e7177f617b37230",
+     "origin": "80efdf6c10c51884416d11b3b575f61157af77fa",
+     "test": "tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0]",
+     "files": [
+      "tests/test_chain.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________________ test_pipeline[args0-foo\\nbar-expect0] _____________________________________________________________\n\nrunner = <click.testing.CliRunner object at 0x7f9e38047770>, args = ['-f', '-'], input = 'foo\\nbar', expect = ['foo', 'bar']\n\n    @pytest.mark.parametrize(\n        (\"args\", \"input\", \"expect\"),\n        [\n            ([\"-f\", \"-\"], \"foo\\nbar\", [\"foo\", \"bar\"]),\n            ([\"-f\", \"-\", \"strip\"], \"foo \\n bar\", [\"foo\", \"bar\"]),\n            ([\"-f\", \"-\", \"strip\", \"uppercase\"], \"foo \\n bar\", [\"FOO\", \"BAR\"]),\n        ],\n    )\n    def test_pipeline(runner, args, input, expect):\n        @click.group(chain=True, invoke_without_command=True)\n        @click.option(\"-f\", type=click.File(\"r\"))\n        def cli(f):\n            pass\n    \n        @cli.result_callback()\n        def process_pipeline(processors, f):\n            iterator = (x.rstrip(\"\\r\\n\") for x in f)\n            for processor in processors:\n                iterator = processor(iterator)\n            for item in iterator:\n                click.echo(item)\n    \n        @cli.command(\"uppercase\")\n        def make_uppercase():\n            def processor(iterator):\n                for line in iterator:\n                    yield line.upper()\n    \n            return processor\n    \n        @cli.command(\"strip\")\n        def make_strip():\n            def processor(iterator):\n                for line in iterator:\n                    yield line.strip()\n    \n            return processor\n    \n        result = runner.invoke(cli, args, input=input)\n>       assert not result.exception\nE       assert not SystemExit(1)\nE        +  where SystemExit(1) = <Result SystemExit(1)>.exception\n\ntests/test_chain.py:166: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_chain.py::test_pipeline[args0-foo\\nbar-expect0] - assert not SystemExit(1)\n1 failed in 0.02s\n",
+     "subject": "Raise an exception on end of input in CliRunner",
+     "behind": 8,
+     "dates": [
+      "2025-05-20",
+      "2025-05-28"
+     ]
+    },
+    {
+     "project": "click",
+     "fix": "e74508119a1e8ba59bf96a45fa1a149cd292a79d",
+     "before": "69a25da0c0a8a78564f0fef700e1d6e5b21c1e8a",
+     "origin": "61abbef7cec63a9dcd15ec471d866271933e45bb",
+     "test": "tests/test_termui.py::test_progressbar_hidden",
+     "files": [
+      "tests/test_termui.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n___________________________________________________________________ test_progressbar_hidden ____________________________________________________________________\n\nrunner = <click.testing.CliRunner object at 0x7f6ce0b57770>, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6ce0b0f230>\n\n    def test_progressbar_hidden(runner, monkeypatch):\n        fake_clock = FakeClock()\n    \n        @click.command()\n        def cli():\n            with _create_progress(label=\"working\") as progress:\n                for _ in progress:\n                    fake_clock.advance_time()\n    \n        monkeypatch.setattr(time, \"time\", fake_clock.time)\n        monkeypatch.setattr(click._termui_impl, \"isatty\", lambda _: False)\n>       assert runner.invoke(cli, []).output == \"working\\n\"\nE       AssertionError: assert '' == 'working\\n'\nE         \nE         - working\n\ntests/test_termui.py:88: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_termui.py::test_progressbar_hidden - AssertionError: assert '' == 'working\\n'\n1 failed in 0.04s\n",
+     "subject": "Skip progressbar rendering when `is_hidden` is True",
+     "behind": 826,
+     "dates": [
+      "2017-10-10",
+      "2021-03-03"
+     ]
+    }
+   ]
+  },
+  "construct": {
+   "stats": {
+    "tried": 3,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "cookiecutter": {
+   "stats": {
+    "tried": 2,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "coveragepy": {
+   "stats": {
+    "tried": 11,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "dateutil": {
+   "stats": {
+    "tried": 4,
+    "failing": 2,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "django-rest-framework": {
+   "stats": {
+    "tried": 15,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "docker-py": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "dulwich": {
+   "stats": {
+    "tried": 8,
+    "failing": 6,
+    "never": 5,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "dulwich",
+     "fix": "f489f7d1f9108b942b324c23b57f86e95379b3a2",
+     "before": "c93ab9ba019c7691d170253f557252030a6e0981",
+     "origin": "43dfeb5ec00137eb69219695113da55e04d3b5ce",
+     "test": "tests/test_objects.py::ShaFileTests::test_legacy_from_file_large",
+     "files": [
+      "tests/test_objects.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n___________________________________________________________ ShaFileTests.test_legacy_from_file_large ___________________________________________________________\n\nself = <tests.test_objects.ShaFileTests testMethod=test_legacy_from_file_large>\n\n    def test_legacy_from_file_large(self) -> None:\n        # Regression (#2292): a loose object whose content inflates past the\n        # 8192-byte header scan window must still parse; only the header, not\n        # the whole payload, is bounded by that window.\n        b1 = Blob.from_string(b\"x\" * 200000)\n>       b2 = ShaFile.from_file(BytesIO(b1.as_legacy_object()))\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_objects.py:347: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ndulwich/objects.py:743: in from_file\n    obj = cls._parse_file(f, object_format=object_format, max_size=max_size)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndulwich/objects.py:693: in _parse_file\n    obj = cls._parse_legacy_object_header(map, f)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nmagic = b'x\\x9c\\xed\\xc11\\r\\x00 \\x0c\\x00\\xb0I\\x99\\x84\\x05I\\xbbIx\\x91O\\x90\\xb0\\xbfm\\xef\\xd3\\xb9\\xea\\x8b\\x0b\\x00\\x00\\x00\\x00\\x00\\...x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x8c=\\x85\\xd5NT'\nf = <_io.BytesIO object at 0x7f2328d1c8b0>\n\n    @staticmethod\n    def _parse_legacy_object_header(\n        magic: bytes, f: BufferedIOBase | IO[bytes] | \"_GitFile\"\n    ) -> \"ShaFile\":\n        \"\"\"Parse a legacy object, creating it but not reading the file.\"\"\"\n        bufsize = 1024\n        # Legitimate loose object headers are at most a few dozen bytes; a\n        # larger inflated prefix indicates corruption or a decompression bomb.\n        header_max = 8192\n        decomp = zlib.decompressobj()\n        header = decomp.decompress(magic, header_max)\n        if decomp.unconsumed_tail:\n>           raise zlib.error(\"object header exceeds maximum size\")\nE           zlib.error: object header exceeds maximum size\n\ndulwich/objects.py:509: error\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_objects.py::ShaFileTests::test_legacy_from_file_large - zlib.error: object header exceeds maximum size\n1 failed in 0.28s\n",
+     "subject": "Bound zlib decompression against decompression-bomb DoS",
+     "behind": 31,
+     "dates": [
+      "2026-07-06",
+      "2026-07-07"
+     ]
+    }
+   ]
+  },
+  "factory_boy": {
+   "stats": {
+    "tried": 2,
+    "failing": 1,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "factory_boy",
+     "fix": "8b018a0576dd907de6fdf10d8674b951d9c2e77f",
+     "before": "3c9039ea96e67875802e5f95fb8f5d55bd74909b",
+     "origin": "6f202077a5c8156fe96f8a028f883c14962f5b95",
+     "test": "tests/test_using.py::PostGenerationTestCase::test_post_generation_extraction_lambda",
+     "files": [
+      "tests/test_using.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n________________________________________________ PostGenerationTestCase.test_post_generation_extraction_lambda _________________________________________________\n\nself = <tests.test_using.PostGenerationTestCase testMethod=test_post_generation_extraction_lambda>\n\n    def test_post_generation_extraction_lambda(self):\n    \n        def my_lambda(obj, create, extracted, **kwargs):\n            self.assertTrue(isinstance(obj, TestObject))\n            self.assertFalse(create)\n            self.assertEqual(extracted, 42)\n            self.assertEqual(kwargs, {'foo': 13})\n    \n        class TestObjectFactory(factory.Factory):\n            class Meta:\n                model = TestObject\n    \n            bar = factory.PostGeneration(my_lambda)\n    \n>       obj = TestObjectFactory.build(bar=42, bar__foo=13)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_using.py:1961: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nfactory/base.py:556: in build\n    return cls._generate(BUILD_STRATEGY, kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nfactory/base.py:510: in _generate\n    return step.build()\n           ^^^^^^^^^^^^\nfactory/builder.py:256: in build\n    postgen_results[declaration_name] = declaration.declaration.call(\nfactory/declarations.py:559: in call\n    return self.function(\ntests/test_using.py:1951: in my_lambda\n    self.assertFalse(create)\nE   AssertionError: <factory.builder.BuildStep object at 0x7f0d63ecc980> is not false\n-------------------------------------------------------------------- Captured stderr setup ---------------------------------------------------------------------\nCreating test database for alias 'default'...\nCreating test database for alias 'replica'...\n------------------------------------------------------------------- Captured stderr teardown -------------------------------------------------------------------\nDestroying test database for alias 'default'...\nDestroying test database for alias 'replica'...\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_using.py::PostGenerationTestCase::test_post_generation_extraction_lambda - AssertionError: <factory.builder.BuildStep object at 0x7f0d63ecc...\n1 failed in 0.82s\n",
+     "subject": "[refactor] Add BuildStep, remove AttributeBuilder",
+     "behind": 4,
+     "dates": [
+      "2017-04-07",
+      "2017-04-07"
+     ]
+    }
+   ]
+  },
+  "faker": {
+   "stats": {
+    "tried": 9,
+    "failing": 7,
+    "never": 7,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "flake8": {
+   "stats": {
+    "tried": 4,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "flask": {
+   "stats": {
+    "tried": 2,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "fonttools": {
+   "stats": {
+    "tried": 20,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "glom": {
+   "stats": {
+    "tried": 2,
+    "failing": 2,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "gunicorn": {
+   "stats": {
+    "tried": 8,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "h2": {
+   "stats": {
+    "tried": 6,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "html5lib-python": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "httpx": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "humanize": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "hypothesis": {
+   "stats": {
+    "tried": 10,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "inflect": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "invoke": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "ipython": {
+   "stats": {
+    "tried": 15,
+    "failing": 2,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "isort": {
+   "stats": {
+    "tried": 14,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "itemloaders": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "jedi": {
+   "stats": {
+    "tried": 3,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "jinja": {
+   "stats": {
+    "tried": 5,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "jmespath.py": {
+   "stats": {
+    "tried": 1,
+    "failing": 1,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "jmespath.py",
+     "fix": "b893fc2bdd52fdd227a8cec3b7a26574de813e67",
+     "before": "de035093b7e52c6a6ea4411f41d2aec10d499dcb",
+     "origin": "abdb6ec10a19ea8a935e7f0a538c8b2ae80c20c8",
+     "test": "tests/test_search.py::TestPythonSpecificCases::test_can_compare_strings",
+     "files": [
+      "tests/test_search.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_______________________________________________________ TestPythonSpecificCases.test_can_compare_strings _______________________________________________________\n\nself = <tests.test_search.TestPythonSpecificCases testMethod=test_can_compare_strings>\n\n    def test_can_compare_strings(self):\n        # This is python specific behavior that's not in the official spec\n        # yet, but this was regression from 0.9.0 so it's been added back.\n>       self.assertTrue(jmespath.search('a < b', {'a': '2016', 'b': '2017'}))\nE       AssertionError: None is not true\n\ntests/test_search.py:45: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_search.py::TestPythonSpecificCases::test_can_compare_strings - AssertionError: None is not true\n1 failed in 0.02s\n",
+     "subject": "Properly handle non numerical ordering operators",
+     "behind": 4,
+     "dates": [
+      "2016-12-06",
+      "2017-03-09"
+     ]
+    }
+   ]
+  },
+  "jsonschema": {
+   "stats": {
+    "tried": 4,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "jsonschema",
+     "fix": "52c2419625e875e7e7c8124bcbfae8cde92bbda3",
+     "before": "90ea77961987da03188f5b9972631f89d20c4798",
+     "origin": "90ea77961987da03188f5b9972631f89d20c4798",
+     "test": "jsonschema/tests/test_validators.py::TestRefResolver::test_refresolver_with_pointer_in_schema_with_no_id",
+     "files": [
+      "jsonschema/tests/test_validators.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n______________________________________________ TestRefResolver.test_refresolver_with_pointer_in_schema_with_no_id ______________________________________________\n\nself = <jsonschema.validators._RefResolver object at 0x7f140b5e3250>, url = b''\n\n    def resolve_from_url(self, url):\n        \"\"\"\n        Resolve the given URL.\n        \"\"\"\n        url, fragment = urldefrag(url)\n        if not url:\n            url = self.base_uri\n    \n        try:\n>           document = self.store[url]\n                       ^^^^^^^^^^^^^^^\n\njsonschema/validators.py:1087: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = {'https://json-schema.org/draft/2020-12/meta/applicator': {'$schema': 'https://json-schema.org/draft/2020-12/schema', ... 'uri-reference'}}}, '': {'properties': {'x': {'$ref': '#/definitions/x'}}, 'definitions': {'x': {'type': 'integer'}}}}\nuri = b''\n\n    def __getitem__(self, uri):\n>       return self.store[self.normalize(uri)]\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: b''\n\njsonschema/_utils.py:20: KeyError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <jsonschema.validators._RefResolver object at 0x7f140b5e3250>, url = b''\n\n    def resolve_from_url(self, url):\n        \"\"\"\n        Resolve the given URL.\n        \"\"\"\n        url, fragment = urldefrag(url)\n        if not url:\n            url = self.base_uri\n    \n        try:\n            document = self.store[url]\n        except KeyError:\n            try:\n>               document = self.resolve_remote(url)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^\n\njsonschema/validators.py:1090: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \njsonschema/validators.py:1194: in resolve_remote\n    with urlopen(uri) as url:\n         ^^^^^^^^^^^^\n/usr/local/lib/python3.13/urllib/request.py:189: in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <urllib.request.OpenerDirector object at 0x7f140b196510>, fullurl = b'', data = None, timeout = <object object at 0x7f140c981610>\n\n    def open(self, fullurl, data=None, timeout=socket._GLOBAL_DEFAULT_TIMEOUT):\n        # accept a URL or a Request object\n        if isinstance(fullurl, str):\n            req = Request(fullurl, data)\n        else:\n            req = fullurl\n            if data is not None:\n                req.data = data\n    \n>       req.timeout = timeout\n        ^^^^^^^^^^^\nE       AttributeError: 'bytes' object has no attribute 'timeout' and no __dict__ for setting new attributes\n\n/usr/local/lib/python3.13/urllib/request.py:479: AttributeError\n\nDuring handling of the above exception, another exception occurred:\n\nself = <jsonschema.tests.test_validators.TestRefResolver testMethod=test_refresolver_with_pointer_in_schema_with_no_id>\n\n    def test_refresolver_with_pointer_in_schema_with_no_id(self):\n        \"\"\"\n        See https://github.com/python-jsonschema/jsonschema/issues/1124#issuecomment-1632574249.\n        \"\"\"  # noqa: E501\n    \n        schema = {\n            \"properties\": {\"x\": {\"$ref\": \"#/definitions/x\"}},\n            \"definitions\": {\"x\": {\"type\": \"integer\"}},\n        }\n    \n        validator = validators.Draft202012Validator(\n            schema,\n            resolver=validators._RefResolver(\"\", schema),\n        )\n        self.assertEqual(\n>           (validator.is_valid({\"x\": \"y\"}), validator.is_valid({\"x\": 37})),\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            (False, True),\n        )\n\njsonschema/tests/test_validators.py:2412: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \njsonschema/validators.py:474: in is_valid\n    error = next(self.iter_errors(instance), None)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\njsonschema/validators.py:359: in iter_errors\n    for error in errors:\n                 ^^^^^^\njsonschema/_validators.py:305: in properties\n    yield from validator.descend(\njsonschema/validators.py:407: in descend\n    for error in errors:\n                 ^^^^^^\njsonschema/_validators.py:284: in ref\n    yield from validator._validate_reference(ref=ref, instance=instance)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\njsonschema/validators.py:452: in _validate_reference\n    scope, resolved = resolve(ref)\n                      ^^^^^^^^^^^^\njsonschema/validators.py:1076: in resolve\n    return url, self._remote_cache(url)\n                ^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <jsonschema.validators._RefResolver object at 0x7f140b5e3250>, url = b''\n\n    def resolve_from_url(self, url):\n        \"\"\"\n        Resolve the given URL.\n        \"\"\"\n        url, fragment = urldefrag(url)\n        if not url:\n            url = self.base_uri\n    \n        try:\n            document = self.store[url]\n        except KeyError:\n            try:\n                document = self.resolve_remote(url)\n            except Exception as exc:\n>               raise exceptions._RefResolutionError(exc)\nE               jsonschema.exceptions._RefResolutionError: 'bytes' object has no attribute 'timeout' and no __dict__ for setting new attributes\n\njsonschema/validators.py:1092: _RefResolutionError\n=================================================================== short test summary info ====================================================================\nFAILED jsonschema/tests/test_validators.py::TestRefResolver::test_refresolver_with_pointer_in_schema_with_no_id - jsonschema.exceptions._RefResolutionError: ...\n1 failed in 0.26s\n",
+     "subject": "Fix a regression with RefResolver-based resolution in newly created drafts",
+     "behind": 0,
+     "dates": [
+      "2023-07-12",
+      "2023-07-12"
+     ]
+    }
+   ]
+  },
+  "kombu": {
+   "stats": {
+    "tried": 17,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "lark": {
+   "stats": {
+    "tried": 3,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "lark",
+     "fix": "2b3fabd01cec3f6803ec7d255bf0436476c2b812",
+     "before": "e16bb35576cfbcd0c4c2ae0c1c5d03370697a0da",
+     "origin": "8e7c05a8f6e58c3e7c1ce34956dccc15f68880bc",
+     "test": "tests/test_trees.py::TestTrees::test_discard",
+     "files": [
+      "tests/test_trees.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________________________ TestTrees.test_discard ____________________________________________________________________\n\ncls = <tests.test_trees.TestTrees.test_discard.<locals>.MyTransformer object at 0x7f1953cad010>, args = []\n\n    def b(cls, args):\n>       raise Discard()\nE       lark.visitors.Discard\n\ntests/test_trees.py:153: Discard\n\nDuring handling of the above exception, another exception occurred:\n\nself = <tests.test_trees.TestTrees testMethod=test_discard>\n\n    def test_discard(self):\n        class MyTransformer(Transformer):\n            def a(self, args):\n                return 1 # some code here\n    \n            def b(cls, args):\n                raise Discard()\n    \n        t = Tree('root', [\n            Tree('b', []),\n            Tree('a', []),\n            Tree('b', []),\n            Tree('c', []),\n            Tree('b', []),\n        ])\n        t2 = Tree('root', [1, Tree('c', [])])\n    \n>       x = MyTransformer().transform( t )\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_trees.py:164: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nlark/visitors.py:60: in transform\n    return self._transform_tree(tree)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nlark/visitors.py:56: in _transform_tree\n    children = list(self._transform_children(tree.children))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nlark/visitors.py:51: in _transform_children\n    yield self._transform_tree(c) if isinstance(c, Tree) else c\n          ^^^^^^^^^^^^^^^^^^^^^^^\nlark/visitors.py:57: in _transform_tree\n    return self._call_userfunc(tree, children)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tests.test_trees.TestTrees.test_discard.<locals>.MyTransformer object at 0x7f1953cad010>, tree = Tree(b, []), new_children = []\n\n    def _call_userfunc(self, tree, new_children=None):\n        # Assumes tree is already transformed\n        children = new_children if new_children is not None else tree.children\n        try:\n            f = getattr(self, tree.data)\n        except AttributeError:\n            return self.__default__(tree.data, children, tree.meta)\n        else:\n            try:\n                if getattr(f, 'meta', False):\n                    return f(children, tree.meta)\n                elif getattr(f, 'inline', False):\n                    return f(*children)\n                elif getattr(f, 'whole_tree', False):\n                    if new_children is not None:\n                        raise NotImplementedError(\"Doesn't work with the base Transformer class\")\n                    return f(tree)\n                else:\n                    return f(children)\n            except GrammarError:\n                raise\n            except Exception as e:\n>               raise VisitError(tree, e)\nE               lark.exceptions.VisitError: Error trying to process rule \"b\":\n\nlark/visitors.py:46: VisitError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_trees.py::TestTrees::test_discard - lark.exceptions.VisitError: Error trying to process rule \"b\":\n1 failed in 0.05s\n",
+     "subject": "Added VisitError for transformers",
+     "behind": 83,
+     "dates": [
+      "2018-12-30",
+      "2019-03-09"
+     ]
+    }
+   ]
+  },
+  "mako": {
+   "stats": {
+    "tried": 3,
+    "failing": 3,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "mako",
+     "fix": "4e2de73912edba747260ab8e18c30ca255a3355c",
+     "before": "fbfb8126308ca6ef6a14cdf9a72d91d61af810e2",
+     "origin": "f37777c14a111bbb021755903a8b11da3af6c11f",
+     "test": "test/test_ast.py::AstParseTest::test_argument_list",
+     "files": [
+      "test/test_ast.py",
+      "test/test_filters.py",
+      "test/test_lexer.py",
+      "test/test_template.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_______________________________________________________________ AstParseTest.test_argument_list ________________________________________________________________\n\nself = <test.test_ast.AstParseTest object at 0x7f7fcea36750>\n\n    def test_argument_list(self):\n        parsed = ast.ArgumentList(\n            \"3, 5, 'hi', x+5, \" \"context.get('lala')\", **exception_kwargs\n        )\n>       eq_(parsed.undeclared_identifiers, {\"x\", \"context\"})\n\ntest/test_ast.py:290: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\na = {'__DEFAULT_ESCAPE_x', 'context'}, b = {'context', 'x'}, msg = None\n\n    def eq_(a, b, msg=None):\n        \"\"\"Assert a == b, with repr messaging on failure.\"\"\"\n>       assert a == b, msg or \"%r != %r\" % (a, b)\n               ^^^^^^\nE       AssertionError: {'__DEFAULT_ESCAPE_x', 'context'} != {'context', 'x'}\n\nmako/testing/assertions.py:8: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED test/test_ast.py::AstParseTest::test_argument_list - AssertionError: {'__DEFAULT_ESCAPE_x', 'context'} != {'context', 'x'}\n1 failed in 0.14s\n",
+     "subject": "Support passing custom filters with the same name as built-in flags",
+     "behind": 3,
+     "dates": [
+      "2024-12-03",
+      "2024-12-07"
+     ]
+    }
+   ]
+  },
+  "markdown": {
+   "stats": {
+    "tried": 9,
+    "failing": 5,
+    "never": 4,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "markdown",
+     "fix": "c4386475a6b6daea43b7d7717add4271adc9a3c1",
+     "before": "e5fa5b86e8ec380cbc520cfc637d72c779e5c601",
+     "origin": "f9253495f5d9919f2fdd5e147832b5fc21330f65",
+     "test": "tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_issue_1590",
+     "files": [
+      "tests/test_syntax/blocks/test_html_blocks.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n________________________________________________________________ TestHTMLBlocks.test_issue_1590 ________________________________________________________________\n\nself = <tests.test_syntax.blocks.test_html_blocks.TestHTMLBlocks testMethod=test_issue_1590>\n\n    def test_issue_1590(self):\n        \"\"\"Test case with comments in table for issue #1590.\"\"\"\n    \n>       self.assertMarkdownRenders(\n            self.dedent(\n                '''\n                <table>\n                <!--[if mso]>-->\n                <td>foo</td>\n                <!--<!endif]-->\n                <td>bar</td>\n                </table>\n                '''\n            ),\n            self.dedent(\n                '''\n                <table>\n                <!--[if mso]>-->\n                <td>foo</td>\n                <!--<!endif]-->\n                <td>bar</td>\n                </table>\n                '''\n            )\n        )\n\ntests/test_syntax/blocks/test_html_blocks.py:1713: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nmarkdown/test_tools.py:77: in assertMarkdownRenders\n    self.assertMultiLineEqual(output, expected)\nE   AssertionError: '<tab[14 chars]so]>-->\\n<td>foo</td>\\n</table>' != '<tab[14 chars]so]>-->\\n<td>foo</td>\\n<!--<!endif]-->\\n<td>bar</td>\\n</table>'\nE     <table>\nE     <!--[if mso]>-->\nE     <td>foo</td>\nE   + <!--<!endif]-->\nE   + <td>bar</td>\nE     </table>\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_syntax/blocks/test_html_blocks.py::TestHTMLBlocks::test_issue_1590 - AssertionError: '<tab[14 chars]so]>-->\\n<td>foo</td>\\n</table>' != '<t...\n1 failed in 0.05s\n",
+     "subject": "More HTML fixes",
+     "behind": 1,
+     "dates": [
+      "2026-01-21",
+      "2026-02-02"
+     ]
+    }
+   ]
+  },
+  "marshmallow": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "mistune": {
+   "stats": {
+    "tried": 2,
+    "failing": 2,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "more-itertools": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "nbformat": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "networkx": {
+   "stats": {
+    "tried": 24,
+    "failing": 7,
+    "never": 4,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "networkx",
+     "fix": "139259c6c5479b35ddde9318203ae715b25a3192",
+     "before": "8751d1cfaacd8ca60f0a648abe4ecc13e5dc6b0c",
+     "origin": "3a7f729bfb6b80cb682371d4f5e8f66d2bab3159",
+     "test": "networkx/algorithms/isomorphism/tests/test_ismags.py::TestSubgraphIsomorphism::test_edgeless_subgraph_with_edge_match",
+     "files": [
+      "networkx/algorithms/isomorphism/tests/test_ismags.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n________________________________________________ TestSubgraphIsomorphism.test_edgeless_subgraph_with_edge_match ________________________________________________\n\nself = <networkx.algorithms.isomorphism.tests.test_ismags.TestSubgraphIsomorphism object at 0x7fd679a1fd10>\n\n    def test_edgeless_subgraph_with_edge_match(self):\n        # gh-8738: A subgraph should give the same for edge_match=None (all edges\n        # equal) or a callable that accepts all edges.\n        graph = nx.Graph([(0, 1)])\n        subgraph = nx.Graph()\n        subgraph.add_node(0)\n    \n        expected = _matches_to_sets([{0: 0}, {1: 0}])\n        none_matches = iso.ISMAGS(graph, subgraph, edge_match=None)\n        assert _matches_to_sets(none_matches.find_isomorphisms()) == expected\n    \n        all_matches = iso.ISMAGS(graph, subgraph, edge_match=lambda e1, e2: True)\n>       assert _matches_to_sets(all_matches.find_isomorphisms()) == expected\nE       assert set() == {frozenset({(...set({(1, 0)})}\nE         \nE         Extra items in the right set:\nE         frozenset({(0, 0)})\nE         frozenset({(1, 0)})\nE         Use -v to get more diff\n\nnetworkx/algorithms/isomorphism/tests/test_ismags.py:288: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED networkx/algorithms/isomorphism/tests/test_ismags.py::TestSubgraphIsomorphism::test_edgeless_subgraph_with_edge_match - assert set() == {frozenset({(....\n1 failed in 0.12s\n",
+     "subject": "ENH: adds ISMAGS support for directed and multigraph with tests and refactor (#8274)",
+     "behind": 241,
+     "dates": [
+      "2025-10-13",
+      "2026-08-04"
+     ]
+    },
+    {
+     "project": "networkx",
+     "fix": "e1193f66d97d45f814616562c052af36526d97af",
+     "before": "bf130bfec4c4a708c11d7b7d9557788c489913fd",
+     "origin": "d8081795e1344c576590b214c2e4f264b5e87244",
+     "test": "networkx/algorithms/connectivity/tests/test_kcomponents.py::test_reconstruct_k_components_drops_nested_candidate",
+     "files": [
+      "networkx/algorithms/connectivity/tests/test_kcomponents.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_____________________________________________________ test_reconstruct_k_components_drops_nested_candidate _____________________________________________________\n\n    def test_reconstruct_k_components_drops_nested_candidate():\n        # A single _consolidate pass merges on pairwise overlaps of its input\n        # sets only. A propagated (k+1)-level component that shares fewer than\n        # k nodes with each of two level-k candidates is not merged with\n        # either, yet when the two candidates merge with each other it ends up\n        # a strict subset of their union. A nested set is never a maximal\n        # k-connected subgraph, so reconstruction must drop it.\n        A = set(range(1, 9))  # {1..8}\n        B = set(range(5, 13))  # {5..12}, shares {5, 6, 7, 8} with A\n        c = {2, 3, 4, 9, 10, 11}  # inside A | B, shares only 3 with each\n        result = _reconstruct_k_components({4: [A, B], 5: [c]})\n        assert result[5] == [c]\n>       assert result[4] == [A | B]\nE       assert [{1, 2, 3, 4,...4, 9, 10, 11}] == [{1, 2, 3, 4, 5, 6, ...}]\nE         \nE         Left contains one more item: {2, 3, 4, 9, 10, 11}\nE         Use -v to get more diff\n\nnetworkx/algorithms/connectivity/tests/test_kcomponents.py:395: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED networkx/algorithms/connectivity/tests/test_kcomponents.py::test_reconstruct_k_components_drops_nested_candidate - assert [{1, 2, 3, 4,...4, 9, 10, 11...\n1 failed in 0.09s\n",
+     "subject": "BUG: Fix k_components losing or truncating k-components (#8734)",
+     "behind": 14,
+     "dates": [
+      "2026-07-07",
+      "2026-07-24"
+     ]
+    },
+    {
+     "project": "networkx",
+     "fix": "772c8dcf1f615e239511277ee90241f3396c7648",
+     "before": "dba6e0fade37fc8a649ae31a9ec4f27a78773482",
+     "origin": "dba6e0fade37fc8a649ae31a9ec4f27a78773482",
+     "test": "networkx/algorithms/shortest_paths/tests/test_dense.py::TestFloyd::test_zero_distance[floyd_warshall_predecessor_and_distance]",
+     "files": [
+      "networkx/algorithms/shortest_paths/tests/test_dense.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________ TestFloyd.test_zero_distance[floyd_warshall_predecessor_and_distance] _____________________________________________\n\nself = <networkx.algorithms.shortest_paths.tests.test_dense.TestFloyd object at 0x7fd0580b6430>\nfloyd_fn = <function floyd_warshall_predecessor_and_distance at 0x7fd05891bba0>\n\n    def test_zero_distance(self, floyd_fn):\n        XG = nx.DiGraph()\n        XG.add_weighted_edges_from(\n            [\n                (\"s\", \"u\", 10),\n                (\"s\", \"x\", 5),\n                (\"u\", \"v\", 1),\n                (\"u\", \"x\", 2),\n                (\"v\", \"y\", 1),\n                (\"x\", \"u\", 3),\n                (\"x\", \"v\", 5),\n                (\"x\", \"y\", 2),\n                (\"y\", \"s\", 7),\n                (\"y\", \"v\", 6),\n                (\"x\", \"x\", 3),  # added a positive self loop\n            ]\n        )\n        path, dist = floyd_fn(XG)\n    \n        for u in XG:\n>           assert dist[u][u] == 0\nE           assert 3 == 0\n\nnetworkx/algorithms/shortest_paths/tests/test_dense.py:195: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED networkx/algorithms/shortest_paths/tests/test_dense.py::TestFloyd::test_zero_distance[floyd_warshall_predecessor_and_distance] - assert 3 == 0\n1 failed in 0.11s\n",
+     "subject": "Floyd Warshall: Adding support for weight parameter as a callable (#8386)",
+     "behind": 0,
+     "dates": [
+      "2025-12-23",
+      "2025-12-23"
+     ]
+    }
+   ]
+  },
+  "packaging": {
+   "stats": {
+    "tried": 13,
+    "failing": 7,
+    "never": 6,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "packaging",
+     "fix": "5c163f5382fb6cba408b7c42efb8a03ffa041f4b",
+     "before": "20262cf73c9a3b55eea0ce305fb5a8111911ef3c",
+     "origin": "48a8a069805291186522de3eff73ea80a8ca96ad",
+     "test": "tests/test_requirements.py::test_pickle_requirement_preserves_prereleases[True]",
+     "files": [
+      "tests/test_requirements.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_____________________________________________________ test_pickle_requirement_preserves_prereleases[True] ______________________________________________________\n\nprereleases = True\n\n    @pytest.mark.parametrize(\"prereleases\", [None, True, False])\n    def test_pickle_requirement_preserves_prereleases(prereleases: bool | None) -> None:\n        # The specifier's explicit prereleases override is not captured by the\n        # requirement string, so it must be preserved separately across a pickle\n        # round trip.  See https://github.com/pypa/packaging/issues/1204.\n        r = Requirement(\"foo>=1.0\")\n        r.specifier.prereleases = prereleases\n        loaded = pickle.loads(pickle.dumps(r))\n>       assert loaded.specifier._prereleases == prereleases\nE       AssertionError: assert None == True\nE        +  where None = <SpecifierSet('>=1.0')>._prereleases\nE        +    where <SpecifierSet('>=1.0')> = <Requirement('foo>=1.0')>.specifier\n\ntests/test_requirements.py:740: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_requirements.py::test_pickle_requirement_preserves_prereleases[True] - AssertionError: assert None == True\n1 failed in 0.14s\n",
+     "subject": "fix: make Requirements/Markers pickle-safe (#1171)",
+     "behind": 30,
+     "dates": [
+      "2026-04-24",
+      "2026-06-01"
+     ]
+    }
+   ]
+  },
+  "parse": {
+   "stats": {
+    "tried": 2,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "parse",
+     "fix": "421c19919fbca4c61ec20c2f8292d19d93eecbc8",
+     "before": "9a4a5558fe314effb47d17bc64ada56221ec9a66",
+     "origin": "55467d28c2cf433c5fb5f4bafdd67a45803c879a",
+     "test": "test_parse.py::TestBugs::test_unused_centered_alignment_bug",
+     "files": [
+      "test_parse.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_________________________________________________________ TestBugs.test_unused_centered_alignment_bug __________________________________________________________\n\nself = <test_parse.TestBugs testMethod=test_unused_centered_alignment_bug>\n\n    def test_unused_centered_alignment_bug(self):\n        r = parse.parse(\"{:^2S}\", \"foo\")\n>       self.assertEqual(r[0], \"foo\")\n                         ^^^^\nE       TypeError: 'NoneType' object is not subscriptable\n\ntest_parse.py:881: TypeError\n=================================================================== short test summary info ====================================================================\nFAILED test_parse.py::TestBugs::test_unused_centered_alignment_bug - TypeError: 'NoneType' object is not subscriptable\n1 failed in 0.04s\n",
+     "subject": "Make left- and center-aligned search consume up to next space",
+     "behind": 10,
+     "dates": [
+      "2020-08-29",
+      "2021-06-04"
+     ]
+    }
+   ]
+  },
+  "parsel": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "parso": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "peewee": {
+   "stats": {
+    "tried": 9,
+    "failing": 6,
+    "never": 5,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "peewee",
+     "fix": "5667cf9627e179315d8d5ac2f2b33b1c959b29e3",
+     "before": "eb77d18db6b54b40222f58eff651dcf1b415658e",
+     "origin": "4654fe84a247a85f9bb1b92ed3951e854b7b2797",
+     "test": "tests/fields.py::TestTimestampField::test_formats_not_shared",
+     "files": [
+      "tests/fields.py",
+      "tests/schema.py",
+      "tests/sql.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n__________________________________________________________ TestTimestampField.test_formats_not_shared __________________________________________________________\n\nself = <tests.fields.TestTimestampField testMethod=test_formats_not_shared>\n\n    def test_formats_not_shared(self):\n>       self.assertIsNot(TimestampField.formats, DateTimeField.formats)\nE       AssertionError: unexpectedly identical: ['%Y-%m-%d %H:%M:%S.%f', '%Y-%m-%d %H:%M:%S', '%Y-%m-%d %H:%M:%S.%f%z', '%Y-%m-%d %H:%M:%S%z', '%Y-%m-%d']\n\ntests/fields.py:526: AssertionError\n---------------------------------------------------------------------- Captured log call -----------------------------------------------------------------------\nDEBUG    peewee:peewee.py:3760 ('DROP TABLE IF EXISTS \"ts_model\"', [])\nDEBUG    peewee:peewee.py:3760 ('CREATE TABLE IF NOT EXISTS \"ts_model\" (\"id\" INTEGER NOT NULL PRIMARY KEY, \"ts_s\" INTEGER NOT NULL, \"ts_us\" INTEGER NOT NULL, \"ts_ms\" INTEGER NOT NULL, \"ts_u\" INTEGER)', [])\nDEBUG    peewee:peewee.py:3760 ('DROP TABLE IF EXISTS \"ts_model\"', [])\n=================================================================== short test summary info ====================================================================\nFAILED tests/fields.py::TestTimestampField::test_formats_not_shared - AssertionError: unexpectedly identical: ['%Y-%m-%d %H:%M:%S.%f', '%Y-%m-%d %H:%M:%S', '...\n1 failed in 0.84s\n",
+     "subject": "Additional cleanups of some dead code.",
+     "behind": 2,
+     "dates": [
+      "2026-07-10",
+      "2026-07-11"
+     ]
+    }
+   ]
+  },
+  "pendulum": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pint": {
+   "stats": {
+    "tried": 9,
+    "failing": 4,
+    "never": 3,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "pint",
+     "fix": "907619ff98efb82933978c35c918d89654ed2bd7",
+     "before": "5f981b3badf385f57dca7deec645c7add3f86f46",
+     "origin": "86f37c022b2c16f3f5afdb3dfcaf8072dee4ed1e",
+     "test": "pint/testsuite/test_formatting.py::test_register_unit_format",
+     "files": [
+      "pint/testsuite/test_formatting.py",
+      "pint/testsuite/test_issues.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n__________________________________________________________________ test_register_unit_format ___________________________________________________________________\n\nfunc_registry = <pint.registry.UnitRegistry object at 0x7f729737b380>\n\n    def test_register_unit_format(func_registry):\n        @fmt.register_unit_format(\"custom\")\n        def format_custom(unit, registry, **options):\n            # Ensure the registry is correct..\n            registry.Unit(unit)\n            return \"<formatted unit>\"\n    \n        quantity = 1.0 * func_registry.meter\n>       assert f\"{quantity:g#~custom}\" == \"1 <formatted unit>\"\nE       AssertionError: assert '1 m' == '1 <formatted unit>'\nE         \nE         - 1 <formatted unit>\nE         + 1 m\n\npint/testsuite/test_formatting.py:67: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED pint/testsuite/test_formatting.py::test_register_unit_format - AssertionError: assert '1 m' == '1 <formatted unit>'\n1 failed in 0.16s\n",
+     "subject": "2256 as ratio (#2268)",
+     "behind": 12,
+     "dates": [
+      "2026-02-26",
+      "2026-03-27"
+     ]
+    }
+   ]
+  },
+  "pluggy": {
+   "stats": {
+    "tried": 7,
+    "failing": 4,
+    "never": 3,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "pluggy",
+     "fix": "aa6e1f43a240b4aea292c576994d214d5aa1d4ff",
+     "before": "21186ba2b7146ef20b1c2f8fe95d4cd138235da3",
+     "origin": "c1c39fee9484b806271e74d7024a7ecb53c468cf",
+     "test": "testing/test_pluginmanager.py::test_register_instance_attribute_function_is_not_bound[spec-is-class]",
+     "files": [
+      "testing/test_pluginmanager.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________ test_register_instance_attribute_function_is_not_bound[spec-is-class] _____________________________________________\n\nhe_pm = <pluggy._manager.PluginManager object at 0x7fa0769b92b0>\n\n    def test_register_instance_attribute_function_is_not_bound(\n        he_pm: PluginManager,\n    ) -> None:\n        \"\"\"A function stored on the instance is called unbound, as ``getattr`` does.\"\"\"\n    \n        class Plugin:\n            def __init__(self) -> None:\n                @hookimpl\n                def he_method1(arg: object) -> list[object]:\n                    return [arg]\n    \n                # Instance attributes bypass the descriptor protocol, so no ``self``\n                # is injected and the hook must keep its declared signature.\n                self.he_method1 = he_method1\n    \n        he_pm.register(Plugin())\n>       assert he_pm.hook.he_method1(arg=1) == [[1]]\nE       assert [[<test_plugi...fa0769b9400>]] == [[1]]\nE         \nE         At index 0 diff: [<test_pluginmanager.test_register_instance_attribute_function_is_not_bound.<locals>.Plugin object at 0x7fa0769b9400>] != [1]\nE         Use -v to get more diff\n\ntesting/test_pluginmanager.py:226: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED testing/test_pluginmanager.py::test_register_instance_attribute_function_is_not_bound[spec-is-class] - assert [[<test_plugi...fa0769b9400>]] == [[1]]\n1 failed in 0.11s\n",
+     "subject": "Discover hooks via inspect.getattr_static instead of getattr",
+     "behind": 2,
+     "dates": [
+      "2026-09-12",
+      "2026-09-12"
+     ]
+    }
+   ]
+  },
+  "poetry-core": {
+   "stats": {
+    "tried": 3,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "prettytable": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pycodestyle": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pydantic-core": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pyflakes": {
+   "stats": {
+    "tried": 3,
+    "failing": 2,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pygments": {
+   "stats": {
+    "tried": 12,
+    "failing": 12,
+    "never": 11,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "pygments",
+     "fix": "4587a7e80145d79ef49de1c15ca58a1a13cc9987",
+     "before": "8305c649ebcf55ab1f66586651da5c4888ab78e2",
+     "origin": "9514e794e0c2a5c7c048df97fcfef4a099e05ac3",
+     "test": "tests/test_data.py::test_basic_json",
+     "files": [
+      "tests/test_data.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_______________________________________________________________________ test_basic_json ________________________________________________________________________\n\nlexer_json = <pygments.lexers.JsonLexer>\n\n    def test_basic_json(lexer_json):\n        fragment = '{\"foo\": \"bar\", \"foo2\": [1, 2, 3], \"\\\\u0123\": \"\\\\u0123\"}\\n'\n        tokens = [\n            (Token.Punctuation, '{'),\n            (Token.Name.Tag, '\"foo\"'),\n            (Token.Punctuation, ':'),\n            (Token.Text, ' '),\n            (Token.Literal.String.Double, '\"bar\"'),\n            (Token.Punctuation, ','),\n            (Token.Text, ' '),\n            (Token.Name.Tag, '\"foo2\"'),\n            (Token.Punctuation, ':'),\n            (Token.Text, ' '),\n            (Token.Punctuation, '['),\n            (Token.Literal.Number.Integer, '1'),\n            (Token.Punctuation, ','),\n            (Token.Text, ' '),\n            (Token.Literal.Number.Integer, '2'),\n            (Token.Punctuation, ','),\n            (Token.Text, ' '),\n            (Token.Literal.Number.Integer, '3'),\n            (Token.Punctuation, ']'),\n            (Token.Punctuation, ','),\n            (Token.Text, ' '),\n            (Token.Name.Tag, '\"\\\\u0123\"'),\n            (Token.Punctuation, ':'),\n            (Token.Text, ' '),\n            (Token.Literal.String.Double, '\"\\\\u0123\"'),\n            (Token.Punctuation, '}'),\n            (Token.Text, '\\n'),\n        ]\n>       assert list(lexer_json.get_tokens(fragment)) == tokens\nE       assert [(Token.Punct...on, ','), ...] == [(Token.Punct...on, ','), ...]\nE         \nE         At index 21 diff: (Token.Error, '\"') != (Token.Name.Tag, '\"\\\\u0123\"')\nE         Left contains 9 more items, first extra item: (Token.Error, '3')\nE         Use -v to get more diff\n\ntests/test_data.py:62: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_data.py::test_basic_json - assert [(Token.Punct...on, ','), ...] == [(Token.Punct...on, ','), ...]\n1 failed in 0.02s\n",
+     "subject": "more explicitly define escape sequencies in JsonLexer (fix #1065) (#1528)",
+     "behind": 32,
+     "dates": [
+      "2020-08-31",
+      "2020-09-17"
+     ]
+    }
+   ]
+  },
+  "pylint": {
+   "stats": {
+    "tried": 38,
+    "failing": 2,
+    "never": 0,
+    "unclear": 0,
+    "same": 1
+   },
+   "cases": [
+    {
+     "project": "pylint",
+     "fix": "4a8f61ca7c216f8cde5b98faca5590154487eb00",
+     "before": "41fa1c4ccf7f24ff7e653846a76305500df9ae66",
+     "origin": "dd073057ea000581f170cd1b3677c8f677b6b540",
+     "test": "tests/test_similar.py::TestSymilarCodeChecker::test_min_similarity_lines_zero_disables_checker",
+     "files": [
+      "tests/test_similar.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________ TestSymilarCodeChecker.test_min_similarity_lines_zero_disables_checker ____________________________________________\n\nself = <test_similar.TestSymilarCodeChecker object at 0x7fee9b021d10>\n\n    def test_min_similarity_lines_zero_disables_checker(self) -> None:\n        \"\"\"Setting min-similarity-lines to 0 disables the checker instead of crashing.\n    \n        Regression test for https://github.com/pylint-dev/pylint/issues/11625.\n        \"\"\"\n        path = join(DATA, \"raw_strings_all\")\n>       self._runtest(\n            [\n                path,\n                \"--disable=all\",\n                \"--enable=duplicate-code\",\n                \"--min-similarity-lines=0\",\n            ],\n            code=0,\n        )\n\ntests/test_similar.py:75: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_similar.py:29: in _runtest\n    pylint_code = self._run_pylint(args, out=out)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_similar.py:50: in _run_pylint\n    Run(args)\npylint/testutils/_run.py:41: in __init__\n    super().__init__(args, reporter, exit)\npylint/lint/run.py:253: in __init__\n    linter.check(linter.config.files)\npylint/lint/pylinter.py:838: in check\n    with self._astroid_module_checker() as check_astroid_module:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.13/contextlib.py:148: in __exit__\n    next(self.gen)\npylint/lint/pylinter.py:1115: in _astroid_module_checker\n    checker.close()\npylint/checkers/symilar.py:853: in close\n    for num, couples in self._compute_sims():\n                        ^^^^^^^^^^^^^^^^^^^^\npylint/checkers/symilar.py:392: in _compute_sims\n    for commonality in self._iter_sims():\n                       ^^^^^^^^^^^^^^^^^\npylint/checkers/symilar.py:542: in _iter_sims\n    cache[key1] = hash_lineset(lineset1, min_lines)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nlineset = <pylint.checkers.symilar.LineSet object at 0x7fee99f678c0>, min_common_lines = 0\n\n    def hash_lineset(\n        lineset: LineSet, min_common_lines: int = DEFAULT_MIN_SIMILARITY_LINE\n    ) -> LineSetHashResult:\n        \"\"\"Return pre-computed hash data for a lineset.\n    \n        The result contains two dicts:\n        - hash_to_index: maps the hash of successive stripped lines to the starting\n          indices (in lineset's stripped lines) of the chunks that produced that hash.\n        - index_to_lines: maps the index of the starting line in the lineset's stripped\n          lines to the start and end line numbers in the corresponding file.\n    \n        :param lineset: lineset object (i.e the lines in a file)\n        :param min_common_lines: number of successive lines that are used to compute the hash\n        :return: a LineSetHashResult with hash-to-index and index-to-lines mappings\n        \"\"\"\n        hash_to_index: HashToIndex_T = defaultdict(list)\n        index_to_lines: IndexToLines_T = {}\n        stripped = lineset.stripped_lines\n        num_lines = len(stripped)\n        if num_lines < min_common_lines:\n            return LineSetHashResult(hash_to_index, index_to_lines)\n    \n        # Pre-compute per-line hashes for the rolling window\n        line_hashes = [hash(spec.text) for spec in stripped]\n    \n        # Seed the rolling hash with the first window\n        window_hash = sum(line_hashes[:min_common_lines])\n    \n        last_index = num_lines - 1\n        for i in range(num_lines - min_common_lines + 1):\n>           start_linenumber = LineNumber(stripped[i].line_number)\n                                          ^^^^^^^^^^^\nE           IndexError: list index out of range\n\npylint/checkers/symilar.py:211: IndexError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_similar.py::TestSymilarCodeChecker::test_min_similarity_lines_zero_disables_checker - IndexError: list index out of range\n1 failed in 0.19s\n",
+     "subject": "Speed up duplicate-code checker with rolling hash and caching",
+     "behind": 319,
+     "dates": [
+      "2026-06-02",
+      "2026-10-10"
+     ]
+    }
+   ]
+  },
+  "pyparsing": {
+   "stats": {
+    "tried": 5,
+    "failing": 3,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "pyparsing",
+     "fix": "f1889c0692598a2b3fc72ac92939528158d873c6",
+     "before": "ebe7bb9b6eeeedaf41b15fe588c1e211bfa68b89",
+     "origin": "e266043733fdc83a51c5f961fb4f8027230b75e3",
+     "test": "tests/test_unit.py::Test02_WithoutPackrat::testNestedExpressionIgnoreMethod",
+     "files": [
+      "tests/test_unit.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________ Test02_WithoutPackrat.testNestedExpressionIgnoreMethod ____________________________________________________\n\nself = <tests.test_unit.Test02_WithoutPackrat testMethod=testNestedExpressionIgnoreMethod>\n\n    def testNestedExpressionIgnoreMethod(self):\n        expr = pp.nested_expr(\"[\", \"]\", pp.Word(pp.alphas)).ignore(\n            pp.cpp_style_comment\n        )\n>       result = expr.parse_string(\n            \"[alpha /* before nested */ [beta] /* before closer */]\", parse_all=True\n        )\n\ntests/test_unit.py:5784: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \npyparsing/core.py:1334: in parse_string\n    loc, tokens = self._parse(instring, 0)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^\npyparsing/core.py:960: in _parseNoCache\n    loc, tokens = self.parseImpl(instring, pre_loc, do_actions)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = nested [W:(A-Za-z)] expression, instring = '[alpha /* before nested */ [beta] /* before closer */]', loc = 6, do_actions = True\n\n    def parseImpl(self, instring, loc, do_actions=True):\n        loc, _ = self.opener._parse(instring, loc, do_actions=do_actions)\n        stack = [[]]\n        while stack:\n            # 1. try ignore_expr\n            if self.ignore_expr is not None:\n                try:\n                    loc, toks = self.ignore_expr._parse(\n                        instring, loc, do_actions=do_actions\n                    )\n                    stack[-1].extend(toks)\n                    continue\n                except ParseException:\n                    pass\n            # 2. try opener\n            try:\n                loc, _ = self.opener._parse(instring, loc, do_actions=do_actions)\n                stack.append([])\n                continue\n            except ParseException:\n                pass\n            # 3. try content\n            try:\n                next_loc, toks = self.content._parse(\n                    instring, loc, do_actions=do_actions\n                )\n                if next_loc > loc:\n                    loc = next_loc\n                    stack[-1].extend(toks)\n                    continue\n            except ParseException:\n                pass\n            # 4. try closer\n            try:\n                loc, _ = self.closer._parse(instring, loc, do_actions=do_actions)\n                top = ParseResults(stack.pop())\n                if stack:\n                    stack[-1].append(top)\n                else:\n                    return loc, ParseResults([top])\n                continue\n            except ParseException:\n                pass\n    \n>           raise ParseException(instring, loc, f\"Expected {self.closer_raw!r}\")\nE           pyparsing.exceptions.ParseException: Expected ']', found ' '  (at char 6), (line:1, col:7)\n\npyparsing/helpers.py:686: ParseException\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_unit.py::Test02_WithoutPackrat::testNestedExpressionIgnoreMethod - pyparsing.exceptions.ParseException: Expected ']', found ' '  (at char 6...\n1 failed in 0.62s\n",
+     "subject": "Reworked internal recursive implementations to use local stack vars or iterative implementation",
+     "behind": 4,
+     "dates": [
+      "2026-08-27",
+      "2026-11-22"
+     ]
+    }
+   ]
+  },
+  "pypdf": {
+   "stats": {
+    "tried": 6,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "pypdf",
+     "fix": "06317683225c0aef9991e1958952e1e1de04821f",
+     "before": "52c3a2c29aeced69a8dce42e88d81739a7fef418",
+     "origin": "8cd1b7948f479a85a1483f2f4f1996dbdce776a3",
+     "test": "tests/test_encryption.py::test_encrypt_keeps_merged_page_content[None-False]",
+     "files": [
+      "tests/test_encryption.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n______________________________________________________ test_encrypt_keeps_merged_page_content[None-False] ______________________________________________________\n\nalgorithm = None, encrypt_before_merging = False\n\n    @pytest.mark.parametrize(\"encrypt_before_merging\", [False, True])\n    @pytest.mark.parametrize(\n        \"algorithm\",\n        [None, pytest.param(\"AES-256\", marks=pytest.mark.skipif(not HAS_AES, reason=\"No AES implementation\"))],\n    )\n    def test_encrypt_keeps_merged_page_content(algorithm, encrypt_before_merging):\n        \"\"\"\n        Encrypting a stamped page preserves the stamp and the original text.\n    \n        This is a regression test for issue #4476, based on the maintainer's reproducer.\n        \"\"\"\n        stamp_page = PdfReader(RESOURCE_ROOT / \"jpeg.pdf\").pages[0]\n        original = PdfReader(RESOURCE_ROOT / \"crazyones.pdf\")\n        original_text = original.pages[0].extract_text()\n        writer = PdfWriter(clone_from=original)\n        if encrypt_before_merging:\n            writer.encrypt(\"\", algorithm=algorithm)\n        writer.pages[0].merge_transformed_page(stamp_page, Transformation().scale(0.5))\n        if not encrypt_before_merging:\n            writer.encrypt(\"\", algorithm=algorithm)\n        output = BytesIO()\n        writer.write(output)\n    \n        reader = PdfReader(output, password=\"\")\n        assert reader.is_encrypted\n        page = reader.pages[0]\n>       assert b\"Do\" in [operator for _, operator in page.get_contents().operations]\nE       AssertionError: assert b'Do' in [b'q', b'q', b'cm', b'BT', b'Tf', b'Td', ...]\n\ntests/test_encryption.py:359: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_encryption.py::test_encrypt_keeps_merged_page_content[None-False] - AssertionError: assert b'Do' in [b'q', b'q', b'cm', b'BT', b'Tf', b'Td'...\n1 failed in 0.89s\n",
+     "subject": "SEC: Make file identifiers non-deterministic (#4366)",
+     "behind": 102,
+     "dates": [
+      "2026-11-06",
+      "2026-11-25"
+     ]
+    }
+   ]
+  },
+  "pyrsistent": {
+   "stats": {
+    "tried": 3,
+    "failing": 1,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "pytest": {
+   "stats": {
+    "tried": 55,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "python-prompt-toolkit": {
+   "stats": {
+    "tried": 3,
+    "failing": 2,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "python-prompt-toolkit",
+     "fix": "0b4f04e8c606199e0c6a4784dbeaddf65d2e5b21",
+     "before": "0e7b3e0322fa9714aed329b4c05b09c75e3d9fbd",
+     "origin": "7776bf9b737768eb479910d20b88cdcf5343a3a6",
+     "test": "tests/test_filter.py::test_filter_cache_regression_1",
+     "files": [
+      "tests/test_filter.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n________________________________________________________________ test_filter_cache_regression_1 ________________________________________________________________\n\n    def test_filter_cache_regression_1():\n        # See: https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1729\n    \n        cond = Condition(lambda: True)\n    \n        # The use of a `WeakValueDictionary` caused this following expression to\n        # fail. The problem is that the nested `(a & a)` expression gets garbage\n        # collected between the two statements and is removed from our cache.\n        x = (cond & cond) & cond\n        y = (cond & cond) & cond\n>       assert x == y\nE       assert Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)&Condition(<function test_filt...>.<lambda> at 0x7f14dc91ec00>)&Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>) == Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)&Condition(<function test_filt...>.<lambda> at 0x7f14dc91ec00>)&Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)\n\ntests/test_filter.py:76: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_filter.py::test_filter_cache_regression_1 - assert Condition(<function test_filter_cache_regression_1.<locals>.<lambda> at 0x7f14dc91ec00>)...\n1 failed in 0.36s\n",
+     "subject": "Fix memoryleak in filters.",
+     "behind": 13,
+     "dates": [
+      "2023-02-01",
+      "2023-02-28"
+     ]
+    },
+    {
+     "project": "python-prompt-toolkit",
+     "fix": "df2db735ae6f634eba02434dea21aab588403494",
+     "before": "327956a0e042a70a247fc43469559d6cdcd5060d",
+     "origin": "81c30157422989957c8a56b333b17ba35ab1a223",
+     "test": "tests/test_completion.py::test_word_completer_static_word_list",
+     "files": [
+      "tests/test_completion.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_____________________________________________________________ test_word_completer_static_word_list _____________________________________________________________\n\n    def test_word_completer_static_word_list():\n        completer = WordCompleter(['abc', 'def', 'aaa'])\n    \n        # Static list on empty input.\n        completions = completer.get_completions(Document(''), CompleteEvent())\n        assert [c.text for c in completions] == ['abc', 'def', 'aaa']\n    \n        # Static list on non-empty input.\n        completions = completer.get_completions(Document('a'), CompleteEvent())\n        assert [c.text for c in completions] == ['abc', 'aaa']\n    \n        completions = completer.get_completions(Document('A'), CompleteEvent())\n        assert [c.text for c in completions] == []\n    \n        # Multiple words ending with space. (Accept all options)\n        completions = completer.get_completions(Document('test '), CompleteEvent())\n>       assert [c.text for c in completions] == ['abc', 'def', 'aaa']\nE       AssertionError: assert [] == ['abc', 'def', 'aaa']\nE         \nE         Right contains 3 more items, first extra item: 'abc'\nE         Use -v to get more diff\n\ntests/test_completion.py:270: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_completion.py::test_word_completer_static_word_list - AssertionError: assert [] == ['abc', 'def', 'aaa']\n1 failed in 0.34s\n",
+     "subject": "Implemented a generic FuzzyCompleter that wraps around any other Completer.",
+     "behind": 7,
+     "dates": [
+      "2019-01-25",
+      "2019-02-17"
+     ]
+    }
+   ]
+  },
+  "python-sortedcontainers": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "python-tabulate": {
+   "stats": {
+    "tried": 7,
+    "failing": 6,
+    "never": 6,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "rich": {
+   "stats": {
+    "tried": 2,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "rich",
+     "fix": "59b1aca63bf9ec69ada93af960d8b2a7bd920477",
+     "before": "b32e42bda00c6275d4e18dcbe298268094359549",
+     "origin": "1586c3e628f7b3e87d37f87d0b03a8b1710a0790",
+     "test": "tests/test_cells.py::test_chop_cells",
+     "files": [
+      "tests/test_cells.py",
+      "tests/test_text.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_______________________________________________________________________ test_chop_cells ________________________________________________________________________\n\n    def test_chop_cells():\n        \"\"\"Simple example of splitting cells into lines of width 3.\"\"\"\n        text = \"abcdefghijk\"\n>       assert chop_cells(text, 3) == [\"abc\", \"def\", \"ghi\", \"jk\"]\nE       AssertionError: assert ['kji', 'hgf', 'edc', 'ba'] == ['abc', 'def', 'ghi', 'jk']\nE         \nE         At index 0 diff: 'kji' != 'abc'\nE         Use -v to get more diff\n\ntests/test_cells.py:49: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_cells.py::test_chop_cells - AssertionError: assert ['kji', 'hgf', 'edc', 'ba'] == ['abc', 'def', 'ghi', 'jk']\n1 failed in 0.02s\n",
+     "subject": "Use `reversed` instead of `[::-1]` to reverse in chop_cells",
+     "behind": 940,
+     "dates": [
+      "2022-03-17",
+      "2023-11-14"
+     ]
+    }
+   ]
+  },
+  "rope": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "scrapy": {
+   "stats": {
+    "tried": 7,
+    "failing": 3,
+    "never": 3,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "setuptools": {
+   "stats": {
+    "tried": 4,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "sphinx": {
+   "stats": {
+    "tried": 17,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "sqlparse": {
+   "stats": {
+    "tried": 8,
+    "failing": 8,
+    "never": 8,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "starlette": {
+   "stats": {
+    "tried": 1,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "sympy": {
+   "stats": {
+    "tried": 4,
+    "failing": 4,
+    "never": 4,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "tldextract": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "tomli": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "tomlkit": {
+   "stats": {
+    "tried": 8,
+    "failing": 7,
+    "never": 7,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "toolz": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "tornado": {
+   "stats": {
+    "tried": 14,
+    "failing": 4,
+    "never": 3,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "tornado",
+     "fix": "f6659b2cba4f19bab5bb2f463534d1e220e52a9c",
+     "before": "1413aaefb4953ccba63d5a3378a498ef81cc6e79",
+     "origin": "9b52526e0aa0d9ed24d2420605e6cc938085bb0f",
+     "test": "tornado/test/iostream_test.py::TestIOStream::test_read_until_close_after_connection_reset",
+     "files": [
+      "tornado/test/iostream_test.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n__________________________________________________ TestIOStream.test_read_until_close_after_connection_reset ___________________________________________________\n\nself = <tornado.test.iostream_test.TestIOStream testMethod=test_read_until_close_after_connection_reset>\n\n    @gen_test\n    def test_read_until_close_after_connection_reset(self):\n        # A connection reset is treated as a normal close throughout\n        # IOStream: on some platforms (notably windows) a peer that closes\n        # cleanly may be reported to us as a reset, so a pending\n        # read_until_close must still return the buffered data instead of\n        # failing.\n        rs, ws = yield self.make_iostream_pair()\n        try:\n            real_read_from_fd = rs.read_from_fd\n    \n            def read_from_fd(buf):\n                result = real_read_from_fd(buf)\n                if result == 0:\n                    # Report the EOF as a reset instead.\n                    raise ConnectionResetError(errno.ECONNRESET, \"Connection reset\")\n                return result\n    \n            rs.read_from_fd = read_from_fd  # type: ignore[method-assign]\n            ws.write(b\"1234\")\n            data = yield rs.read_bytes(1)\n            self.assertEqual(data, b\"1\")\n            ws.close()\n>           data = yield rs.read_until_close()\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntornado/test/iostream_test.py:873: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <tornado.gen.Runner object at 0x7fdd4a1a6c10>\n\n    def run(self) -> None:\n        \"\"\"Starts or resumes the generator, running until it reaches a\n        yield point that is not ready.\n        \"\"\"\n        if self.running or self.finished:\n            return\n        try:\n            self.running = True\n            while True:\n                future = self.future\n                if future is None:\n                    raise Exception(\"No pending future\")\n                if not future.done():\n                    return\n                self.future = None\n                try:\n                    try:\n>                       value = future.result()\n                                ^^^^^^^^^^^^^^^\nE                       tornado.iostream.StreamClosedError: Stream is closed\n\ntornado/gen.py:767: StreamClosedError\n=================================================================== short test summary info ====================================================================\nFAILED tornado/test/iostream_test.py::TestIOStream::test_read_until_close_after_connection_reset - tornado.iostream.StreamClosedError: Stream is closed\n1 failed in 0.24s\n",
+     "subject": "iostream: Report errors to a pending read_until_close",
+     "behind": 6,
+     "dates": [
+      "2026-09-15",
+      "2026-09-15"
+     ]
+    }
+   ]
+  },
+  "tox": {
+   "stats": {
+    "tried": 2,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "tqdm": {
+   "stats": {
+    "tried": 1,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "traitlets": {
+   "stats": {
+    "tried": 3,
+    "failing": 3,
+    "never": 2,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "trio": {
+   "stats": {
+    "tried": 4,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "typeguard": {
+   "stats": {
+    "tried": 1,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "virtualenv": {
+   "stats": {
+    "tried": 5,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "voluptuous": {
+   "stats": {
+    "tried": 8,
+    "failing": 5,
+    "never": 4,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "voluptuous",
+     "fix": "ca4006a6838be83f682c594bc15f7ea3d79cc80f",
+     "before": "2232c0e556bc68343388fa8499bdbf13196a7514",
+     "origin": "41bc53df12c078a2fc9ea586a280605c53db5ea1",
+     "test": "voluptuous/tests/tests.py::test_remove_with_error",
+     "files": [
+      "voluptuous/tests/tests.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n____________________________________________________________________ test_remove_with_error ____________________________________________________________________\n\n    def test_remove_with_error():\n        def starts_with_dot(key: str) -> str:\n            \"\"\"Check if key starts with dot.\"\"\"\n            if not key.startswith(\".\"):\n                raise Invalid(\"Key does not start with .\")\n            return key\n    \n        def does_not_start_with_dot(key: str) -> str:\n            \"\"\"Check if key does not start with dot.\"\"\"\n            if key.startswith(\".\"):\n                raise Invalid(\"Key starts with .\")\n            return key\n    \n        schema = Schema(\n            {\n                Remove(All(str, starts_with_dot)): object,\n                does_not_start_with_dot: Any(None),\n            }\n        )\n>       out_ = schema({\".remove\": None, \"ok\": None})\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nvoluptuous/tests/tests.py:198: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nvoluptuous/schema_builder.py:281: in __call__\n    return self._compiled([], data)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nvoluptuous/schema_builder.py:625: in validate_dict\n    return base_validate(path, data.items(), out)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = [], iterable = dict_items([('.remove', None), ('ok', None)]), out = {'ok': None}\n\n    def validate_mapping(path, iterable, out):\n        required_keys = all_required_keys.copy()\n    \n        # Build a map of all provided key-value pairs.\n        # The type(out) is used to retain ordering in case a ordered\n        # map type is provided as input.\n        key_value_map = type(out)()\n        for key, value in iterable:\n            key_value_map[key] = value\n    \n        # Insert default values for non-existing keys.\n        for key in all_default_keys:\n            if (\n                not isinstance(key.default, Undefined)\n                and key.schema not in key_value_map\n            ):\n                # A default value has been specified for this missing\n                # key, insert it.\n                key_value_map[key.schema] = key.default()\n    \n        errors = []\n        for key, value in key_value_map.items():\n            key_path = path + [key]\n            remove_key = False\n    \n            # Optimization. Validate against the matching key first, then fallback to the rest\n            relevant_candidates = itertools.chain(\n                candidates_by_key.get(key, []), additional_candidates\n            )\n    \n            # compare each given key/value against all compiled key/values\n            # schema key, (compiled key, compiled value)\n            error = None\n            for skey, (ckey, cvalue) in relevant_candidates:\n                try:\n                    new_key = ckey(key_path, key)\n                except er.Invalid as e:\n                    if len(e.path) > len(key_path):\n                        raise\n                    if not error or len(e.path) > len(error.path):\n                        error = e\n                    continue\n                # Backtracking is not performed once a key is selected, so if\n                # the value is invalid we immediately throw an exception.\n                exception_errors = []\n                # check if the key is marked for removal\n                is_remove = new_key is Remove\n                try:\n                    cval = cvalue(key_path, value)\n                    # include if it's not marked for removal\n                    if not is_remove:\n                        out[new_key] = cval\n                    else:\n                        remove_key = True\n                        continue\n                except er.MultipleInvalid as e:\n                    exception_errors.extend(e.errors)\n                except er.Invalid as e:\n                    exception_errors.append(e)\n    \n                if exception_errors:\n                    if is_remove or remove_key:\n                        continue\n                    for err in exception_errors:\n                        if len(err.path) <= len(key_path):\n                            err.error_type = invalid_msg\n                        errors.append(err)\n                    # If there is a validation error for a required\n                    # key, this means that the key was provided.\n                    # Discard the required key so it does not\n                    # create an additional, noisy exception.\n                    required_keys.discard(skey)\n                    break\n    \n                # Key and value okay, mark as found in case it was\n                # a Required() field.\n                required_keys.discard(skey)\n    \n                break\n            else:\n                if error:\n                    errors.append(error)\n                elif remove_key:\n                    # remove key\n                    continue\n                elif self.extra == ALLOW_EXTRA:\n                    out[key] = value\n                elif self.extra != REMOVE_EXTRA:\n                    errors.append(er.Invalid('extra keys not allowed', key_path))\n                    # else REMOVE_EXTRA: ignore the key so it's removed from output\n    \n        # for any required keys left that weren't found and don't have defaults:\n        for key in required_keys:\n            msg = (\n                key.msg\n                if hasattr(key, 'msg') and key.msg\n                else 'required key not provided'\n            )\n            errors.append(er.RequiredFieldInvalid(msg, path + [key]))\n        if errors:\n>           raise er.MultipleInvalid(errors)\nE           voluptuous.error.MultipleInvalid: Key starts with . @ data['.remove']\n\nvoluptuous/schema_builder.py:458: MultipleInvalid\n=================================================================== short test summary info ====================================================================\nFAILED voluptuous/tests/tests.py::test_remove_with_error - voluptuous.error.MultipleInvalid: Key starts with . @ data['.remove']\n1 failed in 0.17s\n",
+     "subject": "Allow error reporting on keys (#479)",
+     "behind": 24,
+     "dates": [
+      "2023-06-13",
+      "2024-06-24"
+     ]
+    }
+   ]
+  },
+  "w3lib": {
+   "stats": {
+    "tried": 3,
+    "failing": 2,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "w3lib",
+     "fix": "7a0df9e8b2a6012e07bfd64bfd0375a6f2661ee4",
+     "before": "068401bde9121d66c346d235289023e33e4b8aa9",
+     "origin": "cb7e28c1e913b31a0860aa4554407fa88776705a",
+     "test": "tests/test_html.py::TestIgnoredTagEnd::test_false_end_tag[\\x0bx>-script-base]",
+     "files": [
+      "tests/test_html.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n___________________________________________________ TestIgnoredTagEnd.test_false_end_tag[\\x0bx>-script-base] ___________________________________________________\n\nself = <tests.test_html.TestIgnoredTagEnd object at 0x7f707c0c9910>, func = <function base at 0x7f707bcda0c0>, tag = '<base href=\"http://example.org/found\">'\nfound = 'http://example.org/found', missing = 'https://example.org/', ignored = 'script', end = '\\x0bx>'\n\n    @pytest.mark.parametrize(\"end\", [\"x>\", \"\\vx>\"])\n    def test_false_end_tag(self, func, tag, found, missing, ignored, end):\n        text = f\"<{ignored}></{ignored}{end}{tag}\"\n>       assert func(text) == missing\nE       AssertionError: assert 'http://example.org/found' == 'https://example.org/'\nE         \nE         - https://example.org/\nE         ?     -\nE         + http://example.org/found\nE         ?                    +++++\n\ntests/test_html.py:1474: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_html.py::TestIgnoredTagEnd::test_false_end_tag[\\x0bx>-script-base] - AssertionError: assert 'http://example.org/found' == 'https://example....\n1 failed in 0.87s\n",
+     "subject": "Fix base URL extraction after script end tags",
+     "behind": 1,
+     "dates": [
+      "2026-10-15",
+      "2026-10-15"
+     ]
+    }
+   ]
+  },
+  "wcwidth": {
+   "stats": {
+    "tried": 8,
+    "failing": 5,
+    "never": 4,
+    "unclear": 0
+   },
+   "cases": [
+    {
+     "project": "wcwidth",
+     "fix": "b1c16aaf2974d4630ee4b0c259bb7b1ca48d02fb",
+     "before": "e76d32ab9bc1f8b746bad1636c986e825f170c6f",
+     "origin": "04d6d90ca4a7c3aef1a5a156b277ac9da79abb3a",
+     "test": "tests/test_core.py::test_soft_hyphen",
+     "files": [
+      "tests/test_core.py"
+     ],
+     "trace": "F                                                                                                                                                        [100%]\n=========================================================================== FAILURES ===========================================================================\n_______________________________________________________________________ test_soft_hyphen _______________________________________________________________________\n\n    def test_soft_hyphen():\n        # Test SOFT HYPHEN, category 'Cf' usually are zero-width, but most\n        # implementations agree to draw it was '1' cell, visually\n        # indistinguishable from a space, ' ' in Konsole, for example.\n>       assert wcwidth.wcwidth(unichr(0x000ad)) == 1\nE       AssertionError: assert 0 == 1\nE        +  where 0 = <functools._lru_cache_wrapper object at 0x7fd4cd4380f0>('\\xad')\nE        +    where <functools._lru_cache_wrapper object at 0x7fd4cd4380f0> = wcwidth.wcwidth\nE        +    and   '\\xad' = unichr(173)\n\ntests/test_core.py:408: AssertionError\n=================================================================== short test summary info ====================================================================\nFAILED tests/test_core.py::test_soft_hyphen - AssertionError: assert 0 == 1\n1 failed in 0.11s\n",
+     "subject": "Bugfixes for zero-width characters (#91)",
+     "behind": 55,
+     "dates": [
+      "2023-10-30",
+      "2025-09-18"
+     ]
+    }
+   ]
+  },
+  "werkzeug": {
+   "stats": {
+    "tried": 5,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "yapf": {
+   "stats": {
+    "tried": 0,
+    "failing": 0,
+    "never": 0,
+    "unclear": 0
+   },
+   "cases": []
+  },
+  "yarl": {
+   "stats": {
+    "tried": 1,
+    "failing": 1,
+    "never": 1,
+    "unclear": 0
+   },
+   "cases": []
+  }
+ }
+}

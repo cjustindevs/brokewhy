@@ -1,27 +1,27 @@
 {
  "all": {
-  "top1": 8,
-  "top3": 10,
-  "top5": 10,
-  "blame": 3,
-  "blame_new": 3,
-  "last": 1,
+  "top1": 10,
+  "top3": 11,
+  "top5": 12,
+  "blame": 5,
+  "blame_new": 5,
+  "last": 2,
   "newest": 2,
-  "strong": 3,
-  "n": 16,
-  "strong_right": 3
+  "strong": 4,
+  "n": 18,
+  "strong_right": 4
  },
  "crash": {
-  "top1": 4,
-  "top3": 6,
-  "top5": 6,
-  "blame": 3,
-  "blame_new": 3,
-  "last": 1,
+  "top1": 6,
+  "top3": 7,
+  "top5": 8,
+  "blame": 5,
+  "blame_new": 5,
+  "last": 2,
   "newest": 1,
-  "strong": 3,
-  "n": 6,
-  "strong_right": 3
+  "strong": 4,
+  "n": 8,
+  "strong_right": 4
  },
  "test_only": {
   "top1": 4,
@@ -42,7 +42,7 @@
    "subject": "Drop Python 3.9 (#1603)",
    "behind": 78,
    "kind": "TypeError",
-   "secs": 1.05,
+   "secs": 0.68,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -65,21 +65,21 @@
      ]
     ],
     [
+     "e21793e90a",
+     1.99,
+     "Allow converter.optional to take a Converter such as convert",
+     [
+      "changed how optional_converter is set",
+      "is a recent change to src/attr/converters.py"
+     ]
+    ],
+    [
      "44b6c98f80",
      1.12,
      "docs: fix typos",
      [
       "is the latest change to src/attr/converters.py",
       "is the latest change to src/attr/_compat.py"
-     ]
-    ],
-    [
-     "e21793e90a",
-     1.01,
-     "Allow converter.optional to take a Converter such as convert",
-     [
-      "changed src/attr/converters.py:52",
-      "is a recent change to src/attr/converters.py"
      ]
     ]
    ]
@@ -90,7 +90,7 @@
    "subject": "Perform attr order checks after field transformer. (#1401)",
    "behind": 11,
    "kind": "AssertionError",
-   "secs": 1.33,
+   "secs": 0.54,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -135,7 +135,7 @@
    "subject": "Recursively evolve nested attrs classes (#759)",
    "behind": 48,
    "kind": "TypeError",
-   "secs": 1.11,
+   "secs": 0.55,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -150,10 +150,10 @@
    "picks": [
     [
      "fe6eb31200",
-     6.22,
+     7.92,
      "Recursively evolve nested attrs classes (#759)",
      [
-      "wrote the line that failed",
+      "changed how value is set",
       "added evolve"
      ]
     ],
@@ -182,7 +182,7 @@
    "subject": "Let a subclass regain reversibility from its own backing mappings",
    "behind": 95,
    "kind": "AssertionError",
-   "secs": 2.17,
+   "secs": 0.99,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -225,12 +225,60 @@
    ]
   },
   {
+   "project": "dulwich",
+   "origin": "43dfeb5ec0",
+   "subject": "Bound zlib decompression against decompression-bomb DoS",
+   "behind": 31,
+   "kind": "error",
+   "secs": 0.81,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": true,
+   "blame": true,
+   "blame_new": true,
+   "last": true,
+   "newest": false,
+   "file": "dulwich/objects.py:509",
+   "message": "zlib.error: object header exceeds maximum size",
+   "picks": [
+    [
+     "43dfeb5ec0",
+     8.06,
+     "Bound zlib decompression against decompression-bomb DoS",
+     [
+      "changed how header is set",
+      "changed how map is set"
+     ]
+    ],
+    [
+     "846756c6da",
+     1.06,
+     "Rename hash to object_format",
+     [
+      "changed how object_format is set",
+      "changed dulwich/objects.py:693"
+     ]
+    ],
+    [
+     "d2953dbeed",
+     0.99,
+     "Add --objectformat option to dulwich init command",
+     [
+      "changed how object_format is set",
+      "changed dulwich/objects.py:693"
+     ]
+    ]
+   ]
+  },
+  {
    "project": "factory_boy",
    "origin": "6f202077a5",
    "subject": "[refactor] Add BuildStep, remove AttributeBuilder",
    "behind": 4,
    "kind": "AssertionError",
-   "secs": 0.53,
+   "secs": 0.24,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -245,10 +293,10 @@
    "picks": [
     [
      "6f202077a5",
-     1.91,
+     2.45,
      "[refactor] Add BuildStep, remove AttributeBuilder",
      [
-      "wrote the line that failed",
+      "changed how step is set",
       "changed factory/declarations.py:559"
      ]
     ],
@@ -278,7 +326,7 @@
    "subject": "Properly handle non numerical ordering operators",
    "behind": 4,
    "kind": "AssertionError",
-   "secs": 0.48,
+   "secs": 0.19,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -326,10 +374,10 @@
    "subject": "Fix a regression with RefResolver-based resolution in newly created drafts",
    "behind": 0,
    "kind": "KeyError",
-   "secs": 2.71,
+   "secs": 1.45,
    "crash": true,
    "top1": false,
-   "top3": true,
+   "top3": false,
    "top5": true,
    "strong": false,
    "blame": false,
@@ -357,11 +405,11 @@
      ]
     ],
     [
-     "90ea779619",
-     1.0,
-     "Fix a regression with RefResolver-based resolution in newly ",
+     "a39e5c953a",
+     1.1,
+     "Move Validator._resolver to _ref_resolver.",
      [
-      "is the latest change to jsonschema/validators.py"
+      "changed how resolved is set"
      ]
     ]
    ]
@@ -372,7 +420,7 @@
    "subject": "Added VisitError for transformers",
    "behind": 83,
    "kind": "Discard",
-   "secs": 0.32,
+   "secs": 0.14,
    "crash": true,
    "top1": false,
    "top3": true,
@@ -395,21 +443,21 @@
      ]
     ],
     [
+     "3abf16bf67",
+     2.66,
+     "Added support for v_args(tree=True)",
+     [
+      "changed how tree is set",
+      "edited the line that failed"
+     ]
+    ],
+    [
      "8e7c05a8f6",
      1.89,
      "Added VisitError for transformers",
      [
       "changed lark/visitors.py:46",
       "is a recent change to lark/visitors.py"
-     ]
-    ],
-    [
-     "6bfc27c11d",
-     1.76,
-     "New transformers near completion",
-     [
-      "removed a check that was there before",
-      "changed lark/visitors.py:57"
      ]
     ]
    ]
@@ -420,7 +468,7 @@
    "subject": "ENH: adds ISMAGS support for directed and multigraph with tests and refactor (#8274)",
    "behind": 241,
    "kind": "AssertionError",
-   "secs": 10.73,
+   "secs": 5.1,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -467,7 +515,7 @@
    "subject": "BUG: Fix k_components losing or truncating k-components (#8734)",
    "behind": 14,
    "kind": "AssertionError",
-   "secs": 4.36,
+   "secs": 1.85,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -514,7 +562,7 @@
    "subject": "Floyd Warshall: Adding support for weight parameter as a callable (#8386)",
    "behind": 0,
    "kind": "AssertionError",
-   "secs": 7.56,
+   "secs": 3.18,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -528,19 +576,19 @@
    "message": "assert 3 == 0",
    "picks": [
     [
+     "0d3fe6ac99",
+     0.69,
+     "Adding the Tree Optimization in Floyd Warshall (#8361)",
+     [
+      "changed how dist is set"
+     ]
+    ],
+    [
      "75bdd737ca",
      0.54,
      "Fix: allow graph subclasses to have additional arguments (#8",
      [
       "is the latest change to networkx/classes/graph.py"
-     ]
-    ],
-    [
-     "0d3fe6ac99",
-     0.42,
-     "Adding the Tree Optimization in Floyd Warshall (#8361)",
-     [
-      "edited the line that failed"
      ]
     ],
     [
@@ -559,7 +607,7 @@
    "subject": "fix: make Requirements/Markers pickle-safe (#1171)",
    "behind": 30,
    "kind": "AssertionError",
-   "secs": 0.43,
+   "secs": 0.17,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -588,7 +636,7 @@
    "subject": "Make left- and center-aligned search consume up to next space",
    "behind": 10,
    "kind": "TypeError",
-   "secs": 0.67,
+   "secs": 0.3,
    "crash": false,
    "top1": true,
    "top3": true,
@@ -636,7 +684,7 @@
    "subject": "more explicitly define escape sequencies in JsonLexer (fix #1065) (#1528)",
    "behind": 32,
    "kind": "AssertionError",
-   "secs": 9.29,
+   "secs": 3.31,
    "crash": false,
    "top1": false,
    "top3": false,
@@ -651,11 +699,11 @@
    "picks": [
     [
      "9f5672672b",
-     1.14,
+     1.18,
      "all: remove \"u\" string prefix (#1536)",
      [
       "changed get_tokens() in pygments/lexer.py",
-      "is the latest change to pygments/lexer.py"
+      "changed how fragment is set"
      ]
     ],
     [
@@ -679,12 +727,59 @@
    ]
   },
   {
+   "project": "pylint",
+   "origin": "dd073057ea",
+   "subject": "Speed up duplicate-code checker with rolling hash and caching",
+   "behind": 319,
+   "kind": "IndexError",
+   "secs": 1.49,
+   "crash": true,
+   "top1": true,
+   "top3": true,
+   "top5": true,
+   "strong": false,
+   "blame": true,
+   "blame_new": true,
+   "last": false,
+   "newest": false,
+   "file": "pylint/checkers/symilar.py:211",
+   "message": "list index out of range",
+   "picks": [
+    [
+     "dd073057ea",
+     2.68,
+     "Speed up duplicate-code checker with rolling hash and cachin",
+     [
+      "edited the line that failed",
+      "changed how min_lines is set"
+     ]
+    ],
+    [
+     "285a2e4419",
+     2.2,
+     "Introduce LineSetHashResult and make hash params required in",
+     [
+      "edited the line that failed",
+      "changed pylint/checkers/symilar.py:211"
+     ]
+    ],
+    [
+     "1453abcf3b",
+     0.9,
+     "Cap hash bucket Cartesian product to prevent quadratic blow-",
+     [
+      "is the latest change to pylint/checkers/symilar.py"
+     ]
+    ]
+   ]
+  },
+  {
    "project": "pyparsing",
    "origin": "e266043733",
    "subject": "Reworked internal recursive implementations to use local stack vars or iterative implementation",
    "behind": 4,
    "kind": "ParseException",
-   "secs": 3.67,
+   "secs": 2.28,
    "crash": true,
    "top1": true,
    "top3": true,
@@ -731,7 +826,7 @@
    "subject": "SEC: Make file identifiers non-deterministic (#4366)",
    "behind": 102,
    "kind": "AssertionError",
-   "secs": 41.42,
+   "secs": 22.99,
    "crash": false,
    "top1": false,
    "top3": false,
