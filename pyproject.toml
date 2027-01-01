@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,7 @@ description = "Find the broken file, and the commit behind the error."
 readme = "README.md"
 requires-python = ">=3.9"
 authors = [{ name = "Carl Justin Lumanglas" }]
-license = { text = "MIT" }
+license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
