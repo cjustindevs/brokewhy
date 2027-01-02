@@ -171,3 +171,22 @@ def test_attribute_renamed_where_it_is_set(proj):
     proj.write("a.py", "class A:\n    def __init__(self, tags):\n        self.tags_list = tags\n\n    def show(self):\n        # all tags\n        return self.tags\n"); proj.commit("Comment")
     p = cli.analyze(parse(py_trace("a.py", 7, "show", "AttributeError: 'A' object has no attribute 'tags'")), proj.root)[0]
     assert p.verdict.suspects[0].commit.sha == bad
+
+
+# ---------- the name in big letters ----------
+def test_the_name_fits_in_the_terminal():
+    from brokewhy import banner
+    for room, bold, face in banner.SIZES:
+        for out in (0, 2, 3):
+            at = banner.picture(bold, face, out)
+            assert min(y for _, y in at) >= 0 and max(y for _, y in at) < banner.HEIGHT
+            assert all("\033" not in l and len(l) < room for l in banner.lines(at, False))
+
+
+@pytest.mark.parametrize("columns,big", [(120, True), (80, True), (50, False)])
+def test_no_command_shows_the_name_and_what_to_type(monkeypatch, capsys, columns, big):
+    monkeypatch.setenv("COLUMNS", str(columns))
+    assert cli.main([]) == 0
+    out = capsys.readouterr().out
+    assert ("█" in out) is big and "brokewhy scan" in out and "\033" not in out
+    assert all(len(l) < max(columns, 70) for l in out.splitlines())

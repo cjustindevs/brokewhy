@@ -10,7 +10,7 @@ import tempfile
 import webbrowser
 from typing import List, Optional
 
-from . import __version__, report
+from . import __version__, banner, report
 from .build import parse_build
 from .checks import check
 from .group import Problem, group, sort
@@ -113,6 +113,9 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")              # old Windows terminals lack some characters
     argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv:
+        banner.show(__version__, banner.colors())
+        return 0
     if argv and argv[0] not in ("scan", "run") and os.path.isdir(argv[0]):
         argv = ["scan", "--open", *argv]                  # "brokewhy ." works like "code ."
     a = ap.parse_args(argv)
@@ -180,5 +183,5 @@ def main(argv=None) -> int:
     elif a.format == "sarif":
         print(report.as_sarif(problems))
     else:
-        print(report.text(shown, sys.stdout.isatty() and "NO_COLOR" not in os.environ, notes))
+        print(report.text(shown, banner.colors(), notes))
     return int(any(p.status == "FIX NOW" for p in problems) or bool(code))
